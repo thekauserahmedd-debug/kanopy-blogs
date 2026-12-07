@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devanahalli Next | Ultra-Premium Living by Kanopy Ventures</title>
+<link rel="canonical" href="https://blogs.kanopyventures.com/devanahalli-next/">
+    <meta name="description" content="Invest in premium 2, 2.5 & 3 BHK flats near Bangalore International Airport. A dynamic, high ROI corridor.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --dark-base: #060913;
+            --blue-glow: #1a365d;
+            --gold-accent: #e5b850;
+            --gold-light: #fff3d6;
+            --text-main: #f0f4f8;
+            --text-muted: #a0aec0;
+            --font-head: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-display: 'Playfair Display', serif;
+            --font-data: 'Space Grotesk', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--dark-base);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Ambient Animated Mesh Background */
+        .ambient-bg {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(26, 54, 93, 0.4), transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(229, 184, 80, 0.15), transparent 50%);
+            z-index: -2;
+            animation: breathe 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        h1, h2, h3 { font-family: var(--font-head); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; }
+        h1 { font-size: clamp(3rem, 6vw, 5.5rem); letter-spacing: -2px; }
+        h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); letter-spacing: -1px; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--gold-accent), var(--gold-light), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 6s linear infinite;
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 8rem 5%; position: relative; }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 40px rgba(229,184,80,0.1);
+            border-color: rgba(229,184,80,0.3);
+            z-index: 10;
+        }
+
+        /* Buttons */
+        .btn-glow {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, var(--gold-accent), #c4992e);
+            color: var(--dark-base);
+            font-family: var(--font-head); font-weight: 800; font-size: 1.1rem;
+            text-transform: uppercase; letter-spacing: 2px;
+            padding: 1.2rem 2.5rem; border-radius: 50px; text-decoration: none;
+            position: relative; overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(229,184,80,0.3);
+            cursor: pointer; border: none;
+        }
+        .btn-glow::after {
+            content: ''; position: absolute; top:0; left:-100%; width:50%; height:100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg); animation: swipe 3s infinite;
+        }
+        @keyframes swipe { 0% {left: -100%} 20% {left: 200%} 100% {left: 200%} }
+        .btn-glow:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(229,184,80,0.5); }
+
+        /* Floating Nav & WhatsApp */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1.5rem 5%;
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+            transition: all 0.4s ease;
+        }
+        nav.scrolled { background: rgba(6, 9, 19, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1rem 5%; }
+        .nav-brand { font-family: var(--font-display); font-size: 1.8rem; font-style: italic; font-weight: 600; color: #fff; }
+        .nav-links a { color: var(--text-main); text-decoration: none; margin-left: 2.5rem; font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--gold-accent); }
+
+        .whatsapp-float {
+            position: fixed; bottom: 40px; right: 40px;
+            background: linear-gradient(135deg, #25D366, #128C7E); color: white;
+            width: 70px; height: 70px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 2.2rem; text-decoration: none; z-index: 1000;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .whatsapp-float:hover { transform: scale(1.15) rotate(-5deg); }
+
+        /* Section Specifics */
+        .hero { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow:hidden;}
+        .hero-img { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 150%; 
+            object-fit: cover; z-index: -1; opacity: 0.4;
+            /* Parallax achieved in JS */
+        }
+        .hero-gradient { position:absolute; bottom:0; left:0; width:100%; height:50%; background: linear-gradient(to top, var(--dark-base), transparent); z-index:-1;}
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+
+        .statistic { font-family: var(--font-data); font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 700; color: var(--gold-accent); line-height: 1; margin-bottom: 0.5rem; }
+        
+        /* Interactive Calculator Components */
+        input[type=range] { -webkit-appearance: none; width: 100%; background: rgba(255,255,255,0.1); height: 6px; border-radius: 3px; outline: none; margin: 1.5rem 0; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; background: var(--gold-accent); border-radius: 50%; cursor: pointer; box-shadow: 0 0 15px rgba(229,184,80,0.5); transition: transform 0.2s; }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        select { width: 100%; padding: 1.2rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 12px; font-family: var(--font-body); font-size: 1.1rem; appearance: none; outline:none; cursor:pointer;}
+
+        /* Scroll Animations */
+        .reveal { opacity: 0; transform: translateY(60px); transition: all 1s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Image Masks */
+        .img-mask { border-radius: 24px; overflow: hidden; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .img-mask img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; display:block; }
+        .img-mask:hover img { transform: scale(1.05); }
+
+        /* Accordion */
+        details { background: rgba(255,255,255,0.02); border-radius: 16px; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.05); transition: background 0.3s; }
+        details:hover { background: rgba(255,255,255,0.05); }
+        summary { padding: 1.5rem 2rem; font-weight: 600; font-size: 1.2rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; color: var(--gold-light);}
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '→'; font-size: 1.5rem; transition: transform 0.3s; color: var(--gold-accent); }
+        details[open] summary::after { transform: rotate(90deg); }
+        details p { padding: 0 2rem 1.5rem 2rem; color: var(--text-muted); font-size: 1.1rem; }
+
+        @media (max-width: 992px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 3rem; }
+            .nav-links { display: none; }
+            .glass-panel { padding: 2rem; }
+            .hero-img { height: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <a href="https://wa.me/919120825825" class="whatsapp-float">💬</a>
+
+    <nav id="navbar">
+        <div class="nav-brand">Kanopy <span style="color:var(--gold-accent)">Ventures</span></div>
+        <div class="nav-links">
+            <a href="#nagesh">The ROI Story</a>
+            <a href="#vibe">The Lifestyle</a>
+            <a href="#calculators">Data & ROI</a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <header class="hero">
+        <img src="./assets/hero.png" alt="Luxury Real Estate Facade" class="hero-img" id="heroImg">
+        <div class="hero-gradient"></div>
+        
+        <div class="container reveal" style="transform:translateY(0); opacity:1;">
+            <div style="display:inline-block; padding:0.5rem 1.5rem; background:rgba(229,184,80,0.1); border:1px solid var(--gold-accent); border-radius:30px; margin-bottom:2rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--gold-light);">The Future of North Bengaluru</div>
+            <h1>Don't Just Buy Real Estate.<br><span class="gradient-text">Capture An Era.</span></h1>
+            <p style="font-size: 1.4rem; color: var(--text-muted); max-width: 800px; margin: 2rem auto; font-weight:400;">15 Minutes from Kempegowda Intl. Airport. Adjacent to Brigade Orchards. Premium 2, 2.5 & 3 BHK residences situated inside the ₹7.5 Lakh Crore growth corridor.</p>
+            <div style="margin-top: 3rem;">
+                <a href="https://wa.me/919120825825" class="btn-glow">Access Exclusive Pricing</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. MR NAGESH CASE STUDY (THE PROOF) -->
+    <section id="nagesh" class="container">
+        <div class="glass-panel grid-2 reveal" style="padding: 4rem; overflow:hidden; position:relative;">
+            <!-- Glow Orb inside glass panel -->
+            <div style="position:absolute; top:-30%; right:-10%; width:500px; height:500px; background:var(--gold-accent); filter:blur(150px); opacity:0.15; z-index:-1; border-radius:50%;"></div>
+            
+            <div style="z-index: 1;">
+                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold-accent); margin-bottom: 1.5rem; font-weight: 800;">Real World Financials</div>
+                <h2 style="margin-bottom:1.5rem;">Mr. Nagesh Bought in 2022.<br><span class="gradient-text">He Won.</span></h2>
+                <p style="font-size:1.2rem; color:var(--text-muted); margin-bottom:2rem;">In 2022, Mr. Nagesh bypassed the saturated zones and trusted the Devanahalli growth story. He secured a plot at ₹2,500/sq ft. Today, just three years later, institutional demand has pushed that valuation past ₹4,500/sq ft.</p>
+                <div style="font-family:var(--font-display); font-size:1.6rem; font-style:italic; border-left: 3px solid var(--gold-accent); padding-left:1.5rem; color:var(--gold-light);">"The best time to buy was 2022. The exact next best time is today."</div>
+            </div>
+            
+            <div style="text-align:center; z-index:1; display:flex; flex-direction:column; gap:1.5rem;">
+                <div style="background:rgba(0,0,0,0.4); border-radius:24px; padding:2.5rem; border:1px solid rgba(255,255,255,0.05);">
+                    <div style="color:var(--text-muted); text-transform:uppercase; letter-spacing:2px; font-weight:600; font-size:0.9rem; margin-bottom:0.5rem;">2022 Entry Price</div>
+                    <div class="statistic" style="color:#555; text-decoration:line-through;">₹2,500</div>
+                    <div style="font-size:1rem; color:#555;">per sq ft</div>
+                </div>
+                
+                <div style="background:linear-gradient(135deg, rgba(229,184,80,0.1), rgba(0,0,0,0.4)); border-radius:24px; padding:3rem; border:1px solid rgba(229,184,80,0.4); position:relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                    <div style="position:absolute; top:-15px; left:50%; transform:translateX(-50%); background:var(--gold-accent); color:var(--dark-base); font-weight:800; padding:0.4rem 1.5rem; border-radius:20px; font-size:0.9rem; text-transform:uppercase; letter-spacing:2px; box-shadow:0 5px 15px rgba(229,184,80,0.4);">+80% Raw Capital Gain</div>
+                    <div style="color:var(--gold-light); text-transform:uppercase; letter-spacing:2px; font-weight:600; font-size:0.9rem; margin-bottom:0.5rem;">2025 Current Value</div>
+                    <div class="statistic">₹4,500<span style="font-size:1.5rem; color:var(--gold-light);">/sqft</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MASSIVE WHY DEVANAHALLI -->
+    <section class="container reveal">
+        <div class="grid-3">
+            <div class="glass-panel text-center">
+                <div style="font-size:3rem; margin-bottom:1rem;">✈️</div>
+                <h3 style="font-size:1.6rem; color:var(--gold-light);">Global Connectivity</h3>
+                <p style="color:var(--text-muted);">Directly linked to KIA. Seamless international travel for NRIs and frictionless commutes for multinational executives.</p>
+            </div>
+            <div class="glass-panel text-center">
+                <div style="font-size:3rem; margin-bottom:1rem;">🛣️</div>
+                <h3 style="font-size:1.6rem; color:var(--gold-light);">Master-Planned Infra</h3>
+                <p style="color:var(--text-muted);">100-ft wide perfectly paved roads. Dedicated power grids. None of the chaotic organic growth of older IT belts.</p>
+            </div>
+            <div class="glass-panel text-center">
+                <div style="font-size:3rem; margin-bottom:1rem;">📈</div>
+                <h3 style="font-size:1.6rem; color:var(--gold-light);">The Metro Catalyst</h3>
+                <p style="color:var(--text-muted);">The 2026 Metro Blue Line completion is geometrically proven to cause a 25-30% hard jump in surrounding land values.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CORPORATE POWERHOUSE (IMAGE INTEGRATION) -->
+    <section class="container reveal">
+        <div class="grid-2 align-items-center">
+            <div class="img-mask">
+                <img src="./assets/tech_park.png" alt="Futuristic Tech Park Devanahalli">
+            </div>
+            <div>
+                <h2>Your Neighbours Code for <span class="gradient-text">Boeing, Foxconn & SAP.</span></h2>
+                <p style="font-size:1.2rem; color:var(--text-muted); margin-bottom:2rem;">The structural shift is happening. Whitefield is saturated. The ₹7.5 Lakh Crore industrial injection is funneling exclusively into North Bengaluru.</p>
+                
+                <div style="display:flex; flex-direction:column; gap:1.5rem;">
+                    <div style="border-left:2px solid var(--gold-accent); padding-left:1.5rem;">
+                        <h4 style="font-size:1.3rem; color:var(--gold-light); margin-bottom:0.3rem;">500,000+ Total Direct Employees Expected (2030)</h4>
+                        <p style="color:var(--text-muted);">A workforce migration unlike anything since 2005.</p>
+                    </div>
+                    <div style="border-left:2px solid rgba(255,255,255,0.1); padding-left:1.5rem; transition:border 0.3s;" onmouseover="this.style.borderColor='var(--gold-accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'">
+                        <h4 style="font-size:1.3rem; color:white; margin-bottom:0.3rem;">The Aerospace Belt</h4>
+                        <p style="color:var(--text-muted);">Boeing BIETC (6,500 engineers), Airbus, Collins Aerospace, HAL.</p>
+                    </div>
+                    <div style="border-left:2px solid rgba(255,255,255,0.1); padding-left:1.5rem; transition:border 0.3s;" onmouseover="this.style.borderColor='var(--gold-accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'">
+                        <h4 style="font-size:1.3rem; color:white; margin-bottom:0.3rem;">Manufacturing & GCCs</h4>
+                        <p style="color:var(--text-muted);">Foxconn's 50,000-employee iPhone plant. Prestige Tech Cloud hosting Adobe, Google, SAP Labs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. LIFESTYLE (IMAGE INTEGRATION) -->
+    <section id="vibe" class="container reveal">
+        <div class="grid-2" style="direction:rtl;">
+            <div class="img-mask" style="direction:ltr;">
+                <img src="./assets/plot.png" alt="Premium Layout Vibe">
+            </div>
+            <div style="direction:ltr;">
+                <h2 style="font-size:3rem;"><span class="gradient-text">Breathe.</span> Live without compromise.</h2>
+                <p style="font-size:1.2rem; color:var(--text-muted); margin-bottom:2rem;">Unlike congested central zones, Devanahalli offers pristine air quality, zero gridlocks, and a resort-like lifestyle right outside your door.</p>
+                
+                <div class="grid-2" style="gap:2rem;">
+                    <div class="glass-panel" style="padding:2rem;">
+                        <h3 style="font-size:1.2rem; color:var(--gold-light);">🎓 World-Class Academics</h3>
+                        <p style="color:var(--text-muted); font-size:0.95rem;">Minutes away from Canadian International School, Stonehill, and DPS.</p>
+                    </div>
+                    <div class="glass-panel" style="padding:2rem;">
+                        <h3 style="font-size:1.2rem; color:var(--gold-light);">🌿 Tourism & Resorts</h3>
+                        <p style="color:var(--text-muted); font-size:0.95rem;">Nandi Hills escapes. Devanahalli Fort history. Signature Club resort luxury.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CALCULATORS & APARTMENT VS PLOT -->
+    <section id="calculators" class="container reveal">
+        <h2 style="text-align:center; margin-bottom:4rem;">Stop Guessing. <span class="gradient-text">Run The Numbers.</span></h2>
+        
+        <div class="grid-2">
+            <!-- ROI Calculator -->
+            <div class="glass-panel">
+                <h3 style="font-size:1.8rem; margin-bottom:2rem;">Interactive Modeler</h3>
+                
+                <div style="margin-bottom:2rem;">
+                    <div style="display:flex; justify-content:space-between; color:var(--gold-light); font-weight:600; margin-bottom:0.5rem;">
+                        <span>Initial Capital</span>
+                        <span id="valDisplay" style="font-family:var(--font-data);">₹1,00,00,000</span>
+                    </div>
+                    <input type="range" id="invAmount" min="5000000" max="50000000" step="1000000" value="10000000">
+                </div>
+
+                <div style="margin-bottom:2rem;">
+                    <div style="display:flex; justify-content:space-between; color:var(--gold-light); font-weight:600; margin-bottom:0.5rem;">
+                        <span>Hold Period</span>
+                        <span id="yearDisplay" style="font-family:var(--font-data);">5 Years</span>
+                    </div>
+                    <input type="range" id="invYears" min="5" max="15" step="1" value="5">
+                </div>
+
+                <div style="margin-bottom:3rem;">
+                    <label style="color:var(--text-muted); font-weight:600; font-size:0.9rem; margin-bottom:0.5rem; display:block; text-transform:uppercase; letter-spacing:1px;">Asset Class Trajectory</label>
+                    <select id="reRate">
+                        <option value="0.09">Apartment - Conservative (9% Appr.)</option>
+                        <option value="0.125" selected>Apartment - Moderate (9% Appr. + 3.5% Yield)</option>
+                        <option value="0.2043">Premium Land Plot (20% CAGR)</option>
+                    </select>
+                </div>
+
+                <div style="background:rgba(0,0,0,0.3); border-radius:16px; padding:2rem; border:1px solid rgba(255,255,255,0.05);">
+                    <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); margin-bottom:0.5rem;">Projected Final Value</div>
+                    <div class="statistic" id="reFinal">₹1.80 Cr</div>
+                    <div style="height:1px; background:rgba(255,255,255,0.1); margin:1.5rem 0;"></div>
+                    <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); margin-bottom:0.5rem;">Stock Market (12% Nifty) - Post LTCG</div>
+                    <div style="font-family:var(--font-data); font-size:1.8rem; color:#888;" id="stockFinal">₹1.68 Cr</div>
+                </div>
+            </div>
+
+            <!-- Chart Verdict -->
+            <div style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div class="glass-panel" style="padding:2.5rem; background:linear-gradient(135deg, rgba(229,184,80,0.05), transparent); border-color:rgba(229,184,80,0.2);">
+                    <h3 style="color:var(--gold-accent);">The Verdict: Apartment or Plot?</h3>
+                    <p style="color:var(--text-muted); font-size:1.1rem; line-height:1.7;"><strong>Plots</strong> offer explosive raw capital appreciation (expected 20% CAGR) but generate essentially zero monthly income. <br><br><strong>Apartments</strong> offer steady structural appreciation (9-12%) combined with highly lucrative rental yields (3.5%+) paid by high-salary tech executives. <br><br><span style="color:white; font-weight:600;">Want cash flow now? Buy an apartment. Want raw land wealth in 10 years? Buy a plot.</span></p>
+                </div>
+                
+                <div class="glass-panel" style="margin-top:2rem; flex-grow:1; display:flex; align-items:center;">
+                    <canvas id="roiChart" width="100%" height="60"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. DEVELOPERS & WHY KANOPY -->
+    <section class="container reveal">
+        <div class="grid-2">
+            <div>
+                <h2>The Big Brands Are Already Here.</h2>
+                <p style="font-size:1.2rem; color:var(--text-muted); margin-bottom:2rem;">Devanahalli has been thoroughly validated. The sharpest capital in India has already moved in:</p>
+                <div class="grid-2">
+                    <div class="glass-panel" style="padding:2rem;">
+                        <h4 style="font-size:1.4rem; margin-bottom:0.5rem; color:white;">Prestige Group</h4>
+                        <p style="color:var(--text-muted); font-size:0.9rem;">Prestige Tech Cloud</p>
+                    </div>
+                    <div class="glass-panel" style="padding:2rem;">
+                        <h4 style="font-size:1.4rem; margin-bottom:0.5rem; color:white;">Brigade Group</h4>
+                        <p style="color:var(--text-muted); font-size:0.9rem;">Brigade Orchards</p>
+                    </div>
+                    <div class="glass-panel" style="padding:2rem;">
+                        <h4 style="font-size:1.4rem; margin-bottom:0.5rem; color:white;">Birla Estates</h4>
+                        <p style="color:var(--text-muted); font-size:0.9rem;">Birla Trimaya</p>
+                    </div>
+                    <div class="glass-panel" style="padding:2rem;">
+                        <h4 style="font-size:1.4rem; margin-bottom:0.5rem; color:white;">Godrej</h4>
+                        <p style="color:var(--text-muted); font-size:0.9rem;">Godrej Reserve</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-panel" style="background:linear-gradient(to bottom, rgba(229,184,80,0.1), rgba(0,0,0,0.5)); border: 1px solid var(--gold-accent);">
+                <h2 style="font-size:2.5rem; margin-bottom:2rem;"><span class="gradient-text">Why Kanopy Ventures?</span></h2>
+                
+                <div style="margin-bottom:1.5rem; display:flex; gap:1.5rem; align-items:flex-start;">
+                    <div style="font-size:2rem;">🛡️</div>
+                    <div>
+                        <h4 style="font-size:1.3rem; color:white; margin-bottom:0.3rem;">Pure Objective Advisory</h4>
+                        <p style="color:var(--text-muted);">Direct builders are forced to aggressively push their own inventory. We analyze the entire macro market and only allocate you where the mathematical fundamentals are strongest.</p>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom:1.5rem; display:flex; gap:1.5rem; align-items:flex-start;">
+                    <div style="font-size:2rem;">💰</div>
+                    <div>
+                        <h4 style="font-size:1.3rem; color:white; margin-bottom:0.3rem;">Bypass the "Brand Tax"</h4>
+                        <p style="color:var(--text-muted);">Big brands mathematically charge a 20-30% markup on name alone. We secure RERA-certified, tier-1 amenity assets from focused developers at ₹20L-30L strict discounts.</p>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:1.5rem; align-items:flex-start;">
+                    <div style="font-size:2rem;">📜</div>
+                    <div>
+                        <h4 style="font-size:1.3rem; color:white; margin-bottom:0.3rem;">Zero Legal Friction</h4>
+                        <p style="color:var(--text-muted);">Every asset we touch is 100% RERA compliant with flawless legal titles, ensuring a completely hermetic, institutional-grade transaction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FAQ HUB -->
+    <section class="container reveal">
+        <h2 style="text-align:center; margin-bottom:3rem;">High-Frequency Inquiries</h2>
+        <div class="grid-3">
+            <div>
+                <h3 style="font-size:1.4rem; color:var(--gold-accent); margin-bottom:1rem;">End-User Math</h3>
+                <details>
+                    <summary>Ready-to-move access?</summary>
+                    <p>Yes. Kanopy Ventures tracks select premium inventory nearing completion, allowing you to bypass long gestation periods while securing early-phase valuations.</p>
+                </details>
+                <details>
+                    <summary>What is a 2.5 BHK?</summary>
+                    <p>Unlike a cramped storage room, the .5 is engineered as an acoustically isolated, dedicated hybrid-work office environment designed specifically for modern tech professionals.</p>
+                </details>
+            </div>
+            <div>
+                 <h3 style="font-size:1.4rem; color:var(--gold-accent); margin-bottom:1rem;">Investor Dynamics</h3>
+                 <details>
+                    <summary>Expected Rental Yields?</summary>
+                    <p>We are mapping 3.5% to 5.5% yields. High-income aerospace executives and expat managers are actively driving rents upwards of ₹40,000+ for premium units in this exact belt.</p>
+                </details>
+                <details>
+                    <summary>Does Metro matter?</summary>
+                    <p>Absolutely. The 2026 Blue Line completion will create an immediate pricing discontinuity (a "hard jump"). Entering the market before this physical infrastructure goes live is the key to arbitrage.</p>
+                </details>
+            </div>
+            <div>
+                 <h3 style="font-size:1.4rem; color:var(--gold-accent); margin-bottom:1rem;">NRI Deployment</h3>
+                 <details>
+                    <summary>FEMA Compliance?</summary>
+                    <p>The entire pipeline is 100% FEMA compliant. NRIs seamlessly execute transactions via standard NRE/NRO banking infrastructure without requiring RBI permission.</p>
+                </details>
+                <details>
+                    <summary>Post-Purchase Tenancy?</summary>
+                    <p>We facilitate institutional-grade property management. Your asset is maintained and leased to vetted corporate tenants while you remain stationed globally.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FINAL CTA -->
+    <section class="container reveal" style="text-align:center; padding: 10rem 5%;">
+        <div class="glass-panel" style="max-width:800px; margin:0 auto; background:linear-gradient(to bottom, rgba(26,54,93,0.3), rgba(0,0,0,0.5));">
+            <h2 style="font-size:clamp(2rem, 4vw, 3.5rem); margin-bottom:1rem;">Make the Smart Capital Move.</h2>
+            <p style="font-size:1.3rem; color:var(--text-muted); margin-bottom:3rem;">2, 2.5 & 3 BHK Ultra-Premium Real Estate in Devanahalli.<br>Direct access. Unbiased data. No hidden markups.</p>
+            
+            <div style="display:flex; flex-direction:column; gap:1.5rem; align-items:center;">
+                <a href="https://wa.me/919120825825" class="btn-glow" style="width:100%; max-width:400px; font-size:1.3rem; padding:1.5rem;">
+                    Connect on WhatsApp
+                </a>
+                <p style="font-family:var(--font-display); font-style:italic; font-size:1.5rem; color:white; margin-top:2rem;">hello@kanopyventures.com &nbsp;|&nbsp; +91 91208 25825</p>
+                <p style="color:var(--text-muted); font-size:0.9rem; max-width:500px; margin-top:2rem;">Strategic advisory for NRIs, HNWIs, and high-salary professionals looking to secure assets in India's fastest growing economic corridor.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align:center; padding:3rem; border-top:1px solid rgba(255,255,255,0.05); color:var(--text-muted); font-size:0.9rem;">
+        <p style="font-family:var(--font-head); font-weight:800; font-size:1.5rem; margin-bottom:1rem; color:white;">Kanopy <span style="color:var(--gold-accent)">Ventures</span></p>
+        <p>&copy; 2026 Kanopy Ventures. Projections based on KIADB and ANAROCK models. Legal compliance strictly enforced.</p>
+    </footer>
+
+    <script>
+        // Smooth Sticky Nav
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+            
+            // Subtle Parallax on Hero Image
+            const heroImg = document.getElementById('heroImg');
+            if(window.scrollY < window.innerHeight) {
+                heroImg.style.transform = `translateY(${window.scrollY * 0.4}px)`;
+            }
+        });
+
+        // Intersection Observer for graceful reveals
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Format Currency JS
+        const formatter = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+
+        // Calculator Logic
+        const invAmount = document.getElementById('invAmount');
+        const invYears = document.getElementById('invYears');
+        const reRate = document.getElementById('reRate');
+        const valDisplay = document.getElementById('valDisplay');
+        const yearDisplay = document.getElementById('yearDisplay');
+        
+        function updateCalc() {
+            let principal = parseFloat(invAmount.value);
+            let years = parseInt(invYears.value);
+            let rate = parseFloat(reRate.value);
+
+            valDisplay.textContent = formatter.format(principal);
+            yearDisplay.textContent = years + " Years";
+
+            let reFinal = principal * Math.pow((1 + rate), years);
+            document.getElementById('reFinal').textContent = formatter.format(reFinal);
+
+            let stockGross = principal * Math.pow((1 + 0.12), years);
+            let gain = stockGross - principal;
+            let tax = gain > 100000 ? (gain - 100000) * 0.10 : 0;
+            document.getElementById('stockFinal').textContent = formatter.format(stockGross - tax);
+        }
+        invAmount.addEventListener('input', updateCalc);
+        invYears.addEventListener('input', updateCalc);
+        reRate.addEventListener('change', updateCalc);
+        updateCalc(); // Init
+
+        // Chart.js Setup
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('roiChart').getContext('2d');
+            const years = [0,1,2,3,4,5,6,7,8,9,10];
+            
+            const plotData = years.map(y => Math.pow(1.20, y));
+            const aptData = years.map(y => Math.pow(1.125, y));
+            const stockData = years.map(y => Math.pow(1.12, y));
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: years.map(y => "Yr " + y),
+                    datasets: [
+                        { label: 'Plot (Devanahalli)', data: plotData, borderColor: '#e5b850', backgroundColor: 'rgba(229,184,80,0.1)', fill: true, tension: 0.4, borderWidth:3 },
+                        { label: 'Apartment (Appr. + Rent)', data: aptData, borderColor: '#fff', borderDash: [5, 5], backgroundColor: 'transparent', tension: 0.4 },
+                        { label: 'Stocks (Nifty Core)', data: stockData, borderColor: '#1a365d', backgroundColor: 'transparent', tension: 0.4 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#a0aec0', padding: 20 } } },
+                    scales: {
+                        y: { display: false },
+                        x: { ticks: { color: '#a0aec0' }, grid: { display: false } }
+                    },
+                    interaction: { mode: 'index', intersect: false }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
