@@ -49,10 +49,12 @@
     display: flex; align-items: center; justify-content: space-between;
     padding: 18px var(--sc-gutter);
     background: linear-gradient(to bottom, rgb(28 14 34 / .72), rgb(28 14 34 / 0));
+    transition: background .35s, padding .35s, box-shadow .35s;
   }
-  .mark { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--sc-ink); text-decoration: none; }
-  .mark b { color: var(--gold); font-weight: 800; }
-  .bar__cta {
+  .bar.is-solid { background: rgb(40 20 48 / .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding-top: 12px; padding-bottom: 12px; box-shadow: 0 6px 24px -12px rgb(0 0 0 / .5); }
+  .mark { display: block; line-height: 0; }
+  .mark img { width: auto; height: 38px; }
+    .bar__cta {
     font-weight: 600; font-size: .95rem; color: var(--sc-accent-ink); background: var(--gold);
     padding: 11px 20px; border-radius: 999px; text-decoration: none;
     box-shadow: 0 6px 18px rgb(0 0 0 / .28);
@@ -159,6 +161,7 @@
   .net__copy { position: absolute; left: var(--sc-gutter); top: 50%; translate: 0 -50%; width: min(40vw, 560px); z-index: 3; }
   .net__count { font-size: clamp(5rem, 13vw, 12rem); font-weight: 800; line-height: .9; letter-spacing: -0.05em; color: var(--gold); font-variant-numeric: tabular-nums; }
   .net__count small { font-size: .45em; }
+  .net__unit { margin-top: 6px; font-size: var(--sc-t-xl); font-weight: 700; color: var(--sc-ink); letter-spacing: -0.01em; }
   .net__line { position: absolute; left: 0; top: 0; }
   .net__line h2 { font-weight: 800; letter-spacing: -0.025em; }
   .net__line p { margin-top: 14px; color: var(--sc-ink-soft); font-size: var(--sc-t-lg); max-width: 30ch; }
@@ -230,6 +233,119 @@
   .foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: space-between; gap: 12px; padding: 20px var(--sc-gutter); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
   .foot a { color: inherit; }
 
+
+  /* ---------------------------------------------------------- 5b payout guarantee */
+  .pay { background: var(--paper); color: var(--plum); padding: clamp(5rem, 9vw, 8rem) 0; }
+  .pay__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  .pay__seal { position: relative; width: min(100%, 420px); aspect-ratio: 1; margin: 0 auto; display: grid; place-items: center; align-content: center; background: var(--plum); border-radius: 50%; color: var(--sc-ink); box-shadow: 0 40px 80px rgb(51 27 60 / .28); }
+  .pay__ring { position: absolute; inset: 4%; width: 92%; height: 92%; transform: rotate(-90deg); }
+  .pay__ring circle { fill: none; stroke: rgb(201 164 92 / .22); stroke-width: 1.5; }
+  .pay__ring .pay__draw { stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 578; stroke-dashoffset: 578; transition: stroke-dashoffset 2s var(--sc-ease-out) .3s; }
+  .pay__seal.sc-in .pay__draw { stroke-dashoffset: 0; }
+  .pay__num { font-size: clamp(6rem, 14vw, 11rem); font-weight: 800; line-height: .85; letter-spacing: -0.06em; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .pay__days { margin-top: 10px; font-size: var(--sc-t-lg); font-weight: 600; letter-spacing: .02em; }
+  .pay__kicker { color: #9B7A3C; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: var(--sc-t-xs); margin-bottom: 14px; }
+  .pay h2 { font-weight: 800; letter-spacing: -0.03em; max-width: 16ch; }
+  .pay__lede { margin-top: 20px; font-size: var(--sc-t-lg); line-height: 1.5; color: #4E3A54; max-width: 42ch; }
+  .pay__list { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 0; max-width: 34rem; }
+  .pay__list li { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 14px; padding: 16px 0; border-top: 1px solid rgb(51 27 60 / .14); font-size: var(--sc-t-base); font-weight: 600; }
+  .pay__list li:last-child { border-bottom: 1px solid rgb(51 27 60 / .14); }
+  .pay__list b { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--plum); font-size: .9rem; }
+  .pay__why { margin-top: 22px; color: #6B5470; }
+  @media (max-width: 860px) { .pay__grid { grid-template-columns: 1fr; } .pay__seal { width: min(78vw, 320px); } }
+  @media (prefers-reduced-motion: reduce) { .pay__ring .pay__draw { stroke-dashoffset: 0; transition: none; } }
+
+  /* ---------------------------------------------------------- bar extras */
+  .bar__nav { display: flex; align-items: center; gap: 10px; }
+  .bar__wa { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: #25D366; padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: .95rem; text-decoration: none; box-shadow: 0 6px 18px rgb(0 0 0 / .25); transition: transform .25s var(--sc-ease-out); }
+  .bar__wa:hover { transform: translateY(-2px); }
+  .bar__wa svg { width: 18px; height: 18px; fill: currentColor; }
+  @media (max-width: 860px) { .mark img { height: 30px; } .bar__wa span { display: none; } .bar__wa { padding: 9px; } }
+
+
+  /* ---------------------------------------------------------- 8b enquiry form (Kanopy block form) */
+  .kf { background: #fff; color: #231c22; padding: clamp(4.5rem, 8vw, 7rem) var(--sc-gutter); scroll-margin-top: 70px; }
+  .kf__wrap { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
+  .kf__left { display: flex; flex-direction: column; }
+  .kf__eyebrow { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 15px; color: var(--plum); margin-bottom: 10px; }
+  .kf__eyebrow::after { content: ""; width: 64px; height: 1px; background: var(--plum); opacity: .6; transform-origin: left; }
+  .kf__title { font-size: clamp(32px, 3.4vw, 42px); line-height: 1.1; font-weight: 700; color: var(--plum); letter-spacing: -.4px; }
+  .kf__title em { display: block; font-style: normal; font-weight: 400; }
+  .kf__intro { font-size: 16px; line-height: 1.6; color: #5f5a5d; margin: 16px 0 24px; max-width: 460px; }
+  .kf__intro a { color: var(--plum); font-weight: 600; }
+  .kf__photo { position: relative; flex: 1; min-height: 300px; overflow: hidden; background: var(--plum); border-radius: 20px; }
+  .kf__bg { position: absolute; inset: 0; background: center / cover no-repeat; transform: scale(1.02); transition: transform 1.2s var(--sc-ease-out); }
+  .kf__photo:hover .kf__bg { transform: scale(1.08); }
+  .kf__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(51 27 60 / 0) 35%, rgb(51 27 60 / .92) 100%); }
+  .kf__cap { position: absolute; left: 24px; right: 24px; bottom: 22px; z-index: 1; color: #fff; }
+  .kf__cap h3 { font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -.2px; }
+  .kf__cap h3 em { font-style: normal; font-weight: 400; }
+  .kf__cap p { font-size: 14.5px; line-height: 1.5; opacity: .9; margin-top: 8px; }
+  .kf__panel { background: var(--paper); padding: 32px 28px; border-radius: 20px; }
+  .kf form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .kf__full { grid-column: 1 / -1; }
+  .kf label { display: block; font-weight: 600; font-size: 14px; color: var(--plum); margin-bottom: 8px; transition: transform .2s var(--sc-ease-out); }
+  .kf form > div:focus-within label { transform: translateX(3px); }
+  .kf input, .kf textarea { width: 100%; font: 400 15px var(--sc-font-text); color: #231c22; background: #fff; border: 1px solid #ddd3d8; border-radius: 10px; padding: 12px 14px; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .kf input::placeholder, .kf textarea::placeholder { color: #9b9398; }
+  .kf input:focus, .kf textarea:focus { border-color: var(--plum); box-shadow: 0 0 0 3px rgb(51 27 60 / .12); }
+  .kf textarea { resize: vertical; min-height: 110px; }
+  .kf__phone { display: flex; align-items: center; background: #fff; border: 1px solid #ddd3d8; border-radius: 10px; transition: border-color .2s, box-shadow .2s; }
+  .kf__phone:focus-within { border-color: var(--plum); box-shadow: 0 0 0 3px rgb(51 27 60 / .12); }
+  .kf__phone span { padding: 0 4px 0 14px; font-weight: 600; font-size: 15px; color: var(--plum); }
+  .kf__phone input { border: 0; box-shadow: none !important; padding-left: 6px; }
+  .kf__hp { position: absolute; left: -9999px; }
+  .kf button { position: relative; overflow: hidden; grid-column: 1 / -1; margin-top: 6px; font: 600 16px var(--sc-font-text); background: var(--plum); color: #fff; border: 0; border-radius: 999px; padding: 15px; cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s; }
+  .kf button::before { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .28), transparent); transform: skewX(-20deg); transition: left .6s var(--sc-ease-out); }
+  .kf button:hover { background: #4b2a57; transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgb(51 27 60 / .55); }
+  .kf button:hover::before { left: 120%; }
+  .kf button:disabled { opacity: .75; cursor: wait; transform: none; box-shadow: none; }
+  .kf__spin { display: inline-block; width: 16px; height: 16px; margin-right: 10px; vertical-align: -3px; border: 2px solid rgb(255 255 255 / .35); border-top-color: #fff; border-radius: 50%; animation: kfspin .7s linear infinite; }
+  @keyframes kfspin { to { transform: rotate(360deg); } }
+  .kf__err { grid-column: 1 / -1; color: #b3261e; font-size: 14px; }
+  .kf__err a { color: inherit; }
+  .kf__err.show { animation: kfshake .4s ease; }
+  @keyframes kfshake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  .kf__or { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; color: #5f5a5d; font-size: 13px; margin: 2px 0 -4px; }
+  .kf__or::before, .kf__or::after { content: ""; flex: 1; height: 1px; background: #ddd3d8; }
+  .kf__wa { position: relative; grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; font-size: 16px; color: #fff; background: #25D366; border-radius: 999px; padding: 14px; text-decoration: none; transition: background .2s, transform .15s, box-shadow .2s; }
+  .kf__wa::after { content: ""; position: absolute; inset: 0; border-radius: inherit; animation: kfring 2.6s ease-out infinite; }
+  @keyframes kfring { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / .45); } 70%, 100% { box-shadow: 0 0 0 12px rgb(37 211 102 / 0); } }
+  .kf__wa:hover { background: #1ebe5b; transform: translateY(-2px); }
+  .kf__wa svg { width: 20px; height: 20px; fill: currentColor; }
+  .kf__done { text-align: center; padding: 70px 10px; }
+  .kf__done .kf__wa { display: inline-flex; margin-top: 22px; padding: 13px 26px; }
+  .kf__tick { width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 16px; display: grid; place-items: center; background: var(--plum); animation: kfpop .5s cubic-bezier(.34, 1.56, .64, 1); }
+  .kf__tick svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .kf__tick path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: kfdraw .45s .3s ease forwards; }
+  @keyframes kfpop { from { transform: scale(.3); opacity: 0; } }
+  @keyframes kfdraw { to { stroke-dashoffset: 0; } }
+  .kf__done h3 { font-size: 32px; font-weight: 700; color: var(--plum); }
+  .kf__done p { color: #5f5a5d; font-size: 16px; line-height: 1.6; margin-top: 8px; }
+  /* entrance */
+  @keyframes kfrise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes kfreveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes kfslide { from { opacity: 0; transform: translateX(28px); } }
+  @keyframes kfline { from { transform: scaleX(0); } }
+  @keyframes kfzoom { from { transform: scale(1.15); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .kf.kf-anim .kf-a, .kf.kf-anim .kf__left > :not(.kf__photo) { opacity: 0; }
+    .kf.kf-in .kf__left > :not(.kf__photo) { opacity: 1; animation: kfrise .7s var(--sc-ease-out) both; }
+    .kf.kf-in .kf__left > :nth-child(2) { animation-delay: .1s; }
+    .kf.kf-in .kf__left > :nth-child(3) { animation-delay: .2s; }
+    .kf.kf-in .kf__eyebrow::after { animation: kfline .8s .3s var(--sc-ease-out) both; }
+    .kf.kf-in .kf__photo.kf-a { opacity: 1; animation: kfreveal 1s .35s var(--sc-ease-out) both; }
+    .kf.kf-in .kf__photo .kf__bg { animation: kfzoom 1.6s .35s var(--sc-ease-out) both; }
+    .kf.kf-in .kf__panel.kf-a { opacity: 1; animation: kfslide .8s .2s var(--sc-ease-out) both; }
+    .kf.kf-in form > * { animation: kfrise .55s var(--sc-ease-out) both; animation-delay: calc(.4s + var(--i, 0) * 60ms); }
+  }
+  @media (max-width: 760px) {
+    .kf__wrap { grid-template-columns: 1fr; gap: 24px; }
+    .kf__photo { min-height: 240px; flex: none; }
+    .kf__panel { padding: 24px 18px; }
+    .kf form { grid-template-columns: 1fr; }
+  }
+
   /* ---------------------------------------------------------- mobile */
   @media (max-width: 860px) {
     .bar__cta { padding: 9px 14px; font-size: .85rem; }
@@ -266,8 +382,8 @@
 <span data-sc-progress></span>
 
 <header class="bar">
-  <a class="mark" href="https://www.kanopyventures.com/">Kanopy <b>Ventures</b></a>
-  <a class="bar__cta" href="#contact">Discuss your project</a>
+  <a class="mark" href="https://www.kanopyventures.com/" aria-label="Kanopy Ventures home"><img src="assets/kanopy-logo.svg" width="1563" height="625" alt="Kanopy Ventures"></a>
+  <nav class="bar__nav"><a class="bar__wa" href="https://wa.me/919120825825?text=Hi%20Kanopy%20Ventures%2C%20I%27d%20like%20to%20discuss%20selling%20my%20residential%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.95 12.95 0 0 0 16.04 29C23.2 29 29.03 23.18 29.03 16S23.2 3 16.04 3zm0 23.7c-2 0-3.96-.54-5.67-1.56l-.4-.24-3.97 1.03 1.06-3.86-.26-.4A10.65 10.65 0 0 1 5.35 16c0-5.9 4.8-10.7 10.69-10.7 5.9 0 10.7 4.8 10.7 10.7 0 5.9-4.8 10.7-10.7 10.7zm5.86-8c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.01 1.26-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.8-2.23-.18-.32-.02-.5.15-.66.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.67 0 1.58 1.15 3.1 1.31 3.32.16.21 2.26 3.45 5.47 4.84.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg><span>WhatsApp</span></a><a class="bar__cta" href="#enquire">Discuss your project</a></nav>
 </header>
 
 <main id="top">
@@ -307,8 +423,7 @@
       </div>
     </div>
     <div class="proof__band" data-sc-act="flow">
-      <img data-sc-parallax="-1.6" src="assets/villa-interior.jpg" width="1200" height="1200" alt="Double-height living room of a luxury villa in North Bangalore">
-      <span class="proof__cap">Konig Pearl County, Sadahalli. Advised by Kanopy Ventures.</span>
+      <img data-sc-parallax="-1.6" src="assets/villa-living.jpg" width="2400" height="1340" alt="Double-height living room of a luxury villa at dusk">
     </div>
   </section>
 
@@ -322,7 +437,7 @@
         </div>
         <article class="card" style="--i:0"><div class="card__img" data-sc-tilt="6"><img src="assets/plotted-aerial.jpg" width="1600" height="900" alt="Aerial view of a master-planned plotted layout at sunset" loading="lazy"><span class="card__n">01</span></div><h3>Product and market fit</h3><p>Unit mix, sizes and price points tested against what buyers in your micro-market actually buy, before launch.</p></article>
         <article class="card" style="--i:1"><div class="card__img" data-sc-tilt="6"><img src="assets/pricing.jpg" width="1200" height="1490" alt="Site plans, brochure and pricing chart on a walnut table during a planning session" loading="lazy"><span class="card__n">02</span></div><h3>Data-driven pricing</h3><p>Launch price, price ladder and payment plans set from live competitor and transaction data.</p></article>
-        <article class="card" style="--i:2"><div class="card__img" data-sc-tilt="6"><img src="assets/villa-interior.jpg" width="1200" height="1200" alt="Luxury villa living room photographed for a project campaign" loading="lazy"><span class="card__n">03</span></div><h3>Positioning and marketing</h3><p>Project story, brochure, website, digital campaigns and lead generation for the right buyer.</p></article>
+        <article class="card" style="--i:2"><div class="card__img" data-sc-tilt="6"><img src="assets/villa-living-m.jpg" width="1100" height="614" alt="Luxury villa living room photographed for a project campaign" loading="lazy"><span class="card__n">03</span></div><h3>Positioning and marketing</h3><p>Project story, brochure, website, digital campaigns and lead generation for the right buyer.</p></article>
         <article class="card" style="--i:3"><div class="card__img" data-sc-tilt="6"><img src="assets/cp-briefing.jpg" width="1200" height="1490" alt="Channel partner briefing event with a lit project model in a hotel ballroom" loading="lazy"><span class="card__n">04</span></div><h3>Channel partner activation</h3><p>Onboarding, training and site-visit drives with our CP network, paid in 15 days.</p></article>
         <article class="card" style="--i:4"><div class="card__img" data-sc-tilt="6"><img src="assets/signing.jpg" width="1200" height="1490" alt="Buyer signing a villa booking agreement with house keys on the desk" loading="lazy"><span class="card__n">05</span></div><h3>Sales execution</h3><p>Lead management, site visits, follow-ups and closing by our own sales team.</p></article>
         <article class="card" style="--i:5"><div class="card__img" data-sc-tilt="6"><img src="assets/sales-lounge-m.jpg" width="1100" height="614" alt="Sales lounge with a lit architectural model of a villa community" loading="lazy"><span class="card__n">06</span></div><h3>Weekly reporting</h3><p>Leads, site visits, bookings and cost per booking, shared with you every week.</p></article>
@@ -362,9 +477,10 @@
       <canvas id="netcanvas" aria-hidden="true"></canvas>
       <div class="net__copy">
         <div class="net__count"><span data-sc-count="0 500" data-sc-count-at="0.02 0.42">0</span><small>+</small></div>
+        <p class="net__unit">channel partners</p>
         <div class="net__lines">
           <div class="net__line" data-sc-cue="0.02 0.36">
-            <h2 class="sc-display sc-display--md">Channel partners across North Bangalore.</h2>
+            <h2 class="sc-display sc-display--md">Across North Bangalore.</h2>
             <p>The network every Kanopy launch starts with.</p>
           </div>
           <div class="net__line" data-sc-cue="0.32 0.66">
@@ -372,8 +488,8 @@
             <p>Every launch is walked through with partners before a single ad runs.</p>
           </div>
           <div class="net__line" data-sc-cue="0.62 1">
-            <h2 class="sc-display sc-display--md">Paid in 15 days.</h2>
-            <p>So they bring their next buyer back to your project.</p>
+            <h2 class="sc-display sc-display--md">Ready for your launch.</h2>
+            <p>The day you go live, 500+ partners already know your project.</p>
           </div>
         </div>
       </div>
@@ -382,6 +498,28 @@
         <span><i class="dot dot--cp"></i>Channel partner</span>
         <span><i class="dot dot--sold"></i>Project sold</span>
         <span><i class="dot dot--soon"></i>Launching</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5b · TRUST: flow, the payout guarantee -->
+  <section class="pay" data-sc-act="flow">
+    <div class="sc-wrap pay__grid">
+      <div class="pay__seal" data-sc-in>
+        <svg class="pay__ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92"/><circle class="pay__draw" cx="100" cy="100" r="92"/></svg>
+        <div class="pay__num"><span data-sc-count="0 15" data-sc-count-ms="1600">15</span></div>
+        <div class="pay__days">days, maximum</div>
+      </div>
+      <div class="pay__copy" data-sc-in data-sc-stagger="80">
+        <p class="pay__kicker">Channel partner payout guarantee</p>
+        <h2 class="sc-display sc-display--lg">Our channel partners get paid in 15 days. Guaranteed.</h2>
+        <p class="pay__lede">Every commission is paid within a maximum of 15 days. If the payment is not made in time, Kanopy Ventures pays the channel partner from our own account.</p>
+        <ul class="pay__list">
+          <li><b>1</b><span>Commission confirmed at booking</span></li>
+          <li><b>2</b><span>Paid within 15 days, maximum</span></li>
+          <li><b>3</b><span>Any delay, Kanopy pays from our own account</span></li>
+        </ul>
+        <p class="pay__why">That is why partners bring their best buyers to Kanopy projects first.</p>
       </div>
     </div>
   </section>
@@ -431,7 +569,44 @@
         <details><summary>How is Kanopy Ventures different from a channel partner or a marketing agency?<i>+</i></summary><p>A channel partner brings buyers, and an agency runs ads. Kanopy runs the whole sales process: pricing, marketing, channel partners and our own sales team, and is accountable for bookings.</p></details>
         <details><summary>Which areas of Bengaluru do you cover?<i>+</i></summary><p>We work across Bengaluru, with most of our projects in North Bangalore.</p></details>
         <details><summary>Can you sell unsold inventory in a project that has already launched?<i>+</i></summary><p>Yes. We review the pricing, buyer profile and marketing of the project, then relaunch it to channel partners and buyers.</p></details>
-        <details><summary>How do I start?<i>+</i></summary><p>Share your project details through our <a href="https://www.kanopyventures.com/contact">contact page</a> or call <a href="tel:+919120825825">+91 91208 25825</a>. We will set up a site visit and project study.</p></details>
+        <details><summary>How do I start?<i>+</i></summary><p>Share your project details through our <a href="#enquire">enquiry form</a> or call <a href="tel:+919120825825">+91 91208 25825</a>. We will set up a site visit and project study.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8b · ENQUIRY: the Kanopy block form, native on the page -->
+  <section class="kf" id="enquire">
+    <div class="kf__wrap" id="kfWrap">
+      <div class="kf__left">
+        <p class="kf__eyebrow">Get in touch</p>
+        <h2 class="kf__title"><span id="kfT1">Discuss your project</span><em id="kfT2">with our sales team</em></h2>
+        <p class="kf__intro">Share your project details and our team will get back to you shortly. You can also call us on <a href="tel:+919120825825">9120 825 825</a>.</p>
+        <div class="kf__photo kf-a">
+          <div class="kf__bg" style="background-image:url('https://static.wixstatic.com/media/a3d7d9_1dff629581ec4cb6be68b0f7bb496129~mv2.jpeg/v1/fill/w_960,h_1000,al_c,q_80,enc_auto/team.jpeg')"></div>
+          <div class="kf__cap"><h3>Consult, Curate, <em>Liquidate</em></h3><p>Real estate sales &amp; marketing mandate firm in Bengaluru.</p></div>
+        </div>
+      </div>
+      <div class="kf__panel kf-a">
+        <form id="kfForm" novalidate>
+          <div><label for="kfFirst">First name</label><input id="kfFirst" name="first" placeholder="Enter your name" autocomplete="given-name" required></div>
+          <div><label for="kfLast">Last name</label><input id="kfLast" name="last" placeholder="Enter your name" autocomplete="family-name"></div>
+          <div class="kf__full"><label for="kfPhone">Phone</label>
+            <div class="kf__phone"><span>+91</span><input id="kfPhone" name="phone" type="tel" inputmode="tel" placeholder="Enter your phone" autocomplete="tel-national" required></div></div>
+          <div class="kf__full"><label for="kfEmail">Email</label><input id="kfEmail" name="email" type="email" placeholder="Enter your email" autocomplete="email"></div>
+          <div class="kf__full"><label for="kfSubject">Your project</label><input id="kfSubject" name="subject" placeholder="Project name, location and type (villa, plots, apartments)"></div>
+          <div class="kf__full"><label for="kfMessage">Message</label><textarea id="kfMessage" name="message" placeholder="Units, launch stage, or unsold inventory you need help with"></textarea></div>
+          <input class="kf__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="kf__err" id="kfErr" role="alert" hidden></p>
+          <button id="kfBtn" type="submit">Submit</button>
+          <p class="kf__or">or</p>
+          <a class="kf__wa" id="kfWa" href="https://wa.me/919120825825" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.95 12.95 0 0 0 16.04 29C23.2 29 29.03 23.18 29.03 16S23.2 3 16.04 3zm0 23.7c-2 0-3.96-.54-5.67-1.56l-.4-.24-3.97 1.03 1.06-3.86-.26-.4A10.65 10.65 0 0 1 5.35 16c0-5.9 4.8-10.7 10.69-10.7 5.9 0 10.7 4.8 10.7 10.7 0 5.9-4.8 10.7-10.7 10.7zm5.86-8c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.01 1.26-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.8-2.23-.18-.32-.02-.5.15-.66.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.67 0 1.58 1.15 3.1 1.31 3.32.16.21 2.26 3.45 5.47 4.84.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg><span>Chat on WhatsApp</span></a>
+        </form>
+        <div class="kf__done" id="kfDone" hidden>
+          <div class="kf__tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Thank you</h3>
+          <p>Our team will get in touch with you shortly.</p>
+          <a class="kf__wa" id="kfWa2" href="https://wa.me/919120825825" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.95 12.95 0 0 0 16.04 29C23.2 29 29.03 23.18 29.03 16S23.2 3 16.04 3zm0 23.7c-2 0-3.96-.54-5.67-1.56l-.4-.24-3.97 1.03 1.06-3.86-.26-.4A10.65 10.65 0 0 1 5.35 16c0-5.9 4.8-10.7 10.69-10.7 5.9 0 10.7 4.8 10.7 10.7 0 5.9-4.8 10.7-10.7 10.7zm5.86-8c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.01 1.26-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.8-2.23-.18-.32-.02-.5.15-.66.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.67 0 1.58 1.15 3.1 1.31 3.32.16.21 2.26 3.45 5.47 4.84.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg><span>Chat with us now</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -448,7 +623,8 @@
         <h2 class="sc-display sc-display--xl" data-sc-cue="0 1 0 0">Have a project to sell?</h2>
         <p class="close__sub" data-sc-cue="0 1 0 0">Tell us about it. We'll set up a site visit and a project study.</p>
         <div class="close__ctas" data-sc-cue="0 1 0 0">
-          <a class="cta" href="https://www.kanopyventures.com/contact" data-sc-magnet="0.26" data-sc-rise="0">Discuss your project</a>
+          <a class="cta" href="#enquire" data-sc-magnet="0.26" data-sc-rise="0">Discuss your project</a>
+          <a class="cta cta--ghost" href="https://wa.me/919120825825?text=Hi%20Kanopy%20Ventures%2C%20I%27d%20like%20to%20discuss%20selling%20my%20project." target="_blank" rel="noopener">WhatsApp us</a>
           <a class="cta cta--ghost" href="tel:+919120825825">Call +91 91208 25825</a>
         </div>
       </div>
@@ -591,6 +767,85 @@
   var raf = 0;
   function loop() { if (raf) return; raf = requestAnimationFrame(function tick(now) { frame(now); raf = visible ? requestAnimationFrame(tick) : 0; }); }
 })();
+</script>
+<script>
+/* Kanopy block form: same Google Apps Script endpoint and WhatsApp fallback as the Wix embed. */
+(function () {
+  var CFG = {
+    SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzbLW4_VT-0DHERvSc_9P_FV31s6HpMe9swypgthv4a8VAYQ4dKzpBjn8NJZS6CMuqz/exec",
+    BLOCK_NAME: "Residential Project Sales page",
+    WHATSAPP_NUMBER: "919120825825",
+    COUNTRY_CODE: "+91"
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var sec = $('enquire'), f = $('kfForm'), err = $('kfErr'), btn = $('kfBtn');
+  if (!sec || !f) return;
+
+  // entrance
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    sec.classList.add('kf-anim');
+    Array.prototype.forEach.call(f.children, function (c, i) { c.style.setProperty('--i', i); });
+    var go = function () { sec.classList.add('kf-in'); };
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { go(); io.disconnect(); } }, { threshold: .15 });
+    io.observe(sec);
+  }
+
+  function waLink() {
+    var n = (f.elements.first.value + ' ' + f.elements.last.value).trim();
+    var msg = "Hi Kanopy Ventures, I'm reaching out from your " + CFG.BLOCK_NAME + "." + (n ? " My name is " + n + "." : "") + " I'd like to discuss selling my project.";
+    return 'https://wa.me/' + CFG.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+  }
+  ['kfWa', 'kfWa2'].forEach(function (id) {
+    $(id).href = waLink();
+    $(id).addEventListener('click', function () { $(id).href = waLink(); });
+  });
+
+  function fail(msg) {
+    err.innerHTML = msg; err.hidden = false;
+    err.classList.remove('show'); void err.offsetWidth; err.classList.add('show');
+    btn.disabled = false; btn.textContent = 'Submit';
+  }
+
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault(); err.hidden = true;
+    var el = f.elements;
+    var name = (el.first.value.trim() + ' ' + el.last.value.trim()).trim();
+    var digits = el.phone.value.replace(/\D/g, '');
+    var email = el.email.value.trim();
+    if (!el.first.value.trim()) { fail('Please enter your first name.'); el.first.focus(); return; }
+    if (digits.length < 10) { fail('Please enter a valid phone number.'); el.phone.focus(); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail('Please check your email address.'); el.email.focus(); return; }
+
+    var phone = digits.length === 10 ? CFG.COUNTRY_CODE + ' ' + digits : el.phone.value.trim();
+    var data = new URLSearchParams();
+    data.set('block', CFG.BLOCK_NAME);
+    data.set('name', name);
+    data.set('phone', phone);
+    data.set('email', email);
+    data.set('subject', el.subject.value.trim());
+    data.set('message', el.message.value.trim());
+    data.set('website', el.website.value);
+    data.set('page', location.href);
+    btn.disabled = true; btn.innerHTML = '<span class="kf__spin"></span>Sending';
+
+    function attempt() {
+      var ctrl = new AbortController(); var timer = setTimeout(function () { ctrl.abort(); }, 25000);
+      return fetch(CFG.SCRIPT_URL, { method: 'POST', body: data, signal: ctrl.signal })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { clearTimeout(timer); if (!j || j.ok !== true) throw new Error('not saved'); });
+    }
+    attempt()
+      .catch(function () { return new Promise(function (r) { setTimeout(r, 1500); }).then(attempt); })
+      .then(function () { f.hidden = true; $('kfDone').hidden = false; })
+      .catch(function () {
+        var txt = encodeURIComponent("Hi Kanopy Ventures, I'm reaching out from your " + CFG.BLOCK_NAME + ".\nName: " + name + "\nPhone: " + phone);
+        fail('Sorry, something went wrong. Please try again, or <a href="https://wa.me/' + CFG.WHATSAPP_NUMBER + '?text=' + txt + '" target="_blank" rel="noopener">send it on WhatsApp</a>.');
+      });
+  });
+})();
+</script>
+<script>
+(function(){var b=document.querySelector('.bar');if(!b)return;var f=function(){b.classList.toggle('is-solid',scrollY>innerHeight*.6)};addEventListener('scroll',f,{passive:true});f();})();
 </script>
 </body>
 </html>
