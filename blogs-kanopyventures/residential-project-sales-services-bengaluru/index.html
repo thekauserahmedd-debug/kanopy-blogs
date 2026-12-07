@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Residential Project Sales Services in Bengaluru | Kanopy Ventures</title>
+<meta name="description" content="Kanopy Ventures runs end-to-end sales for residential projects in Bengaluru: pricing, marketing, channel partners and closing, under one sales mandate.">
+<link rel="canonical" href="https://blogs.kanopyventures.com/residential-project-sales-services-bengaluru/">
+<meta property="og:title" content="Residential Project Sales Services in Bengaluru | Kanopy Ventures">
+<meta property="og:description" content="End-to-end sales for residential projects in Bengaluru: pricing, marketing, 500+ channel partners and closing, under one sales mandate.">
+<meta property="og:url" content="https://blogs.kanopyventures.com/residential-project-sales-services-bengaluru/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blogs.kanopyventures.com/residential-project-sales-services-bengaluru/assets/hero-villa.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23331B3C'/><circle cx='16' cy='16' r='5' fill='%23C9A45C'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a real estate sales mandate?","acceptedAnswer":{"@type":"Answer","text":"A sales mandate is an agreement where a developer gives one company the responsibility to sell a project's inventory. The mandate company handles pricing, marketing, channel partners and closing, and is usually paid a percentage of sales."}},
+{"@type":"Question","name":"How is Kanopy Ventures different from a channel partner or a marketing agency?","acceptedAnswer":{"@type":"Answer","text":"A channel partner brings buyers, and an agency runs ads. Kanopy runs the whole sales process: pricing, marketing, channel partners and our own sales team, and is accountable for bookings."}},
+{"@type":"Question","name":"Which areas of Bengaluru do you cover?","acceptedAnswer":{"@type":"Answer","text":"We work across Bengaluru, with most of our projects in North Bangalore."}},
+{"@type":"Question","name":"Can you sell unsold inventory in a project that has already launched?","acceptedAnswer":{"@type":"Answer","text":"Yes. We review the pricing, buyer profile and marketing of the project, then relaunch it to channel partners and buyers."}}
+]}
+</script>
+<style>
+  :root {
+    --sc-canvas:     #1C0E22;
+    --sc-surface:    #2A1631;
+    --sc-ink:        #F6EEE6;
+    --sc-ink-soft:   #C9B7C4;
+    --sc-accent:     #C9A45C;
+    --sc-accent-ink: #231127;
+    --sc-font-display: "Gabarito", system-ui, sans-serif;
+    --sc-font-text:    "Gabarito", system-ui, sans-serif;
+    --plum: #331B3C;
+    --paper: #F0EBED;
+    --gold: #C9A45C;
+    --gold-soft: #E3C98F;
+  }
+  html { scroll-behavior: auto; }
+  body { background: var(--sc-canvas); color: var(--sc-ink); font-family: var(--sc-font-text); }
+  img { display: block; }
+
+  /* ---------------------------------------------------------- bar */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px var(--sc-gutter);
+    background: linear-gradient(to bottom, rgb(28 14 34 / .72), rgb(28 14 34 / 0));
+  }
+  .mark { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--sc-ink); text-decoration: none; }
+  .mark b { color: var(--gold); font-weight: 800; }
+  .bar__cta {
+    font-weight: 600; font-size: .95rem; color: var(--sc-accent-ink); background: var(--gold);
+    padding: 11px 20px; border-radius: 999px; text-decoration: none;
+    box-shadow: 0 6px 18px rgb(0 0 0 / .28);
+    transition: transform .25s var(--sc-ease-out), background-color .25s var(--sc-ease-out);
+  }
+  .bar__cta:hover { transform: translateY(-2px); background: var(--gold-soft); }
+
+  /* ---------------------------------------------------------- 1 hero: through the window */
+  .hero .sc-stage { background: var(--plum); }
+  .hero__back {
+    position: absolute; inset: -4%;
+    transform: translate3d(calc(var(--sc-p, 0) * -2%), 0, 0) scale(calc(1.22 - var(--sc-p, 0) * 0.2));
+    will-change: transform;
+  }
+  .hero__back img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%; }
+  .hero__window {
+    position: absolute; left: 70%; top: 52%;
+    width: min(30vw, 440px); aspect-ratio: 3 / 4.2;
+    border-radius: 999px 999px 18px 18px;
+    box-shadow: 0 0 0 220vmax var(--plum);
+    transform: translate(-50%, -50%) scale(calc(1 + var(--sc-p, 0) * var(--sc-p, 0) * 6));
+    will-change: transform;
+    pointer-events: none;
+  }
+  .hero__window::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    border: 1px solid color-mix(in oklab, var(--gold) 80%, transparent);
+    outline: 1px solid color-mix(in oklab, var(--gold) 30%, transparent); outline-offset: 10px;
+    opacity: calc(1 - var(--sc-p, 0) * 3);
+  }
+  .hero__grain { position: absolute; inset: 0; background:
+      radial-gradient(120% 80% at 15% 50%, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .25) 100%); pointer-events: none; }
+  .hero__copy {
+    position: absolute; left: var(--sc-gutter); top: 50%; translate: 0 -50%;
+    width: min(46vw, 640px); z-index: 3;
+  }
+  .hero__copy .sc-display { font-weight: 800; letter-spacing: -0.03em; font-size: clamp(2.5rem, 1.4rem + 3.6vw, 5rem); line-height: 1.02; }
+  .hero__kicker { color: var(--gold); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: var(--sc-t-xs); margin-bottom: 22px; }
+  .hero__lede { margin-top: 22px; font-size: var(--sc-t-lg); color: var(--sc-ink-soft); max-width: 34ch; line-height: 1.45; }
+  .hero__after {
+    position: absolute; right: var(--sc-gutter); bottom: 14vh; z-index: 3;
+    text-align: right; max-width: 30rem;
+  }
+  .hero__after .sc-display { font-weight: 800; text-shadow: 0 2px 24px rgb(0 0 0 / .45); }
+  .hero__after p { margin-top: 14px; font-size: var(--sc-t-lg); color: #fff; text-shadow: 0 1px 12px rgb(0 0 0 / .6); }
+  .hero__shade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(to top left, rgb(20 8 26 / .78) 0%, rgb(20 8 26 / .35) 35%, rgb(20 8 26 / 0) 60%);
+    opacity: calc((var(--sc-p, 0) - 0.4) * 2.5); }
+
+  /* ---------------------------------------------------------- 2 proof */
+  .proof { background: var(--paper); color: var(--plum); padding: clamp(5rem, 10vw, 9rem) 0 0; }
+  .proof__lead { max-width: 52rem; }
+  .proof__lead p { font-size: var(--sc-t-2xl); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+  .proof__lead p em { font-style: normal; color: #9B7A3C; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid rgb(51 27 60 / .14); }
+  .stat { padding: 34px 24px 40px 0; border-right: 1px solid rgb(51 27 60 / .14); }
+  .stat + .stat { padding-left: 28px; }
+  .stat:last-child { border-right: 0; }
+  .stat__n { font-size: clamp(3rem, 5.6vw, 5.4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--plum); font-variant-numeric: tabular-nums; }
+  .stat__n small { font-size: .5em; color: #9B7A3C; font-weight: 700; margin-left: 2px; }
+  .stat__l { margin-top: 12px; color: #6B5470; font-size: var(--sc-t-base); }
+  .proof__band { margin-top: clamp(4rem, 8vw, 7rem); height: clamp(260px, 46vw, 620px); overflow: hidden; position: relative; }
+  .proof__band img { width: 100%; height: 130%; object-fit: cover; object-position: 50% 40%; }
+  .proof__cap { position: absolute; left: var(--sc-gutter); bottom: 22px; color: #fff; font-size: var(--sc-t-sm); text-shadow: 0 1px 10px rgb(0 0 0 / .6); }
+
+  /* ---------------------------------------------------------- 3 services pan */
+  .svc .sc-stage { background: #1C0E22; display: flex; align-items: center; }
+  .rail { display: flex; gap: clamp(16px, 2vw, 28px); padding: 0 var(--sc-gutter); align-items: stretch; width: max-content; }
+  .rail__lead { width: clamp(18rem, 30vw, 28rem); display: flex; flex-direction: column; justify-content: center; padding-right: 2vw; }
+  .rail__lead h2 { font-weight: 800; letter-spacing: -0.03em; }
+  .rail__lead p { margin-top: 18px; color: var(--sc-ink-soft); font-size: var(--sc-t-base); max-width: 30ch; }
+  .card { width: clamp(17rem, 23vw, 22rem); flex: none; }
+  .card__img { border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; position: relative; box-shadow: 0 24px 50px rgb(0 0 0 / .4); transform-style: preserve-3d; }
+  .card__img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform .9s var(--sc-ease-out); }
+  .card:hover .card__img img { transform: scale(1.12); }
+  .card__n { position: absolute; top: 14px; left: 16px; font-weight: 700; color: var(--gold); font-size: .9rem; letter-spacing: .06em; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+  .card h3 { margin-top: 18px; font-size: var(--sc-t-lg); font-weight: 700; letter-spacing: -0.01em; }
+  .card p { margin-top: 8px; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); line-height: 1.5; }
+  .rail__end { width: clamp(16rem, 22vw, 20rem); flex: none; display: flex; flex-direction: column; justify-content: center; }
+  .rail__end p { font-size: var(--sc-t-xl); font-weight: 700; line-height: 1.2; }
+  .rail__end a { margin-top: 20px; color: var(--gold); font-weight: 600; text-decoration: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .svc .card { opacity: max(.55, min(1, calc(var(--sc-p, 0) * 9 - var(--i) * 0.9 + 1.2))); }
+  }
+
+  /* ---------------------------------------------------------- 4 who */
+  .who { background: var(--paper); color: var(--plum); padding: clamp(5rem, 9vw, 8rem) 0; }
+  .who__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  .who h2 { font-weight: 800; letter-spacing: -0.03em; }
+  .who__list { margin-top: 34px; display: grid; gap: 0; }
+  .who__item { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 20px 0; border-top: 1px solid rgb(51 27 60 / .14); font-size: var(--sc-t-lg); line-height: 1.35; }
+  .who__item:last-child { border-bottom: 1px solid rgb(51 27 60 / .14); }
+  .who__tick { width: 34px; height: 34px; border-radius: 50%; background: var(--plum); color: var(--gold); display: grid; place-items: center; }
+  .who figure { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 30px 60px rgb(51 27 60 / .25); }
+  .who figure img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------------------------------------------------------- 5 network (peak) */
+  .net .sc-stage { background: #0E0612; }
+  .net__bg { position: absolute; inset: -3%;
+    transform: scale(calc(1.14 - var(--sc-p, 0) * 0.12)) translate3d(0, calc(var(--sc-p, 0) * -1.5%), 0); }
+  .net__bg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(calc(.55 + var(--sc-p, 0) * .2)); }
+  .net__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(14 6 18 / .92) 0%, rgb(14 6 18 / .55) 34%, rgb(14 6 18 / 0) 62%); }
+  .net canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .net__copy { position: absolute; left: var(--sc-gutter); top: 50%; translate: 0 -50%; width: min(40vw, 560px); z-index: 3; }
+  .net__count { font-size: clamp(5rem, 13vw, 12rem); font-weight: 800; line-height: .9; letter-spacing: -0.05em; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .net__count small { font-size: .45em; }
+  .net__line { position: absolute; left: 0; top: 0; }
+  .net__line h2 { font-weight: 800; letter-spacing: -0.025em; }
+  .net__line p { margin-top: 14px; color: var(--sc-ink-soft); font-size: var(--sc-t-lg); max-width: 30ch; }
+  .net__lines { position: relative; height: 12rem; margin-top: 22px; }
+  .net__legend { position: absolute; right: var(--sc-gutter); bottom: 5vh; z-index: 3; display: flex; gap: 22px; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .net__legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot--cp { background: #F3D9A0; box-shadow: 0 0 0 3px rgb(243 217 160 / .18); width: 6px; height: 6px; }
+  .dot--sold { background: var(--gold); }
+  .dot--soon { border: 2px solid var(--gold); }
+  .net__hint { position: absolute; right: var(--sc-gutter); top: 13vh; z-index: 3; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); max-width: 24rem; text-align: right; }
+
+  /* ---------------------------------------------------------- 6 how it works */
+  .how { background: var(--sc-canvas); padding: clamp(5rem, 9vw, 8rem) 0; }
+  .how__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); }
+  .how__head { position: sticky; top: 18vh; align-self: start; }
+  .how__head h2 { font-weight: 800; letter-spacing: -0.03em; }
+  .how__head p { margin-top: 18px; color: var(--sc-ink-soft); max-width: 34ch; font-size: var(--sc-t-base); }
+  .how__head figure { margin: 34px 0 0; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 10; }
+  .how__head figure img { width: 100%; height: 100%; object-fit: cover; }
+  .steps { position: relative; padding-left: 46px; }
+  .steps::before { content: ""; position: absolute; left: 11px; top: 10px; bottom: 10px; width: 2px; background: rgb(201 164 92 / .18); }
+  .steps__draw { position: absolute; left: 11px; top: 10px; bottom: 10px; width: 2px; background: var(--gold); transform-origin: top; transform: scaleY(0); transition: transform 2.4s var(--sc-ease-out) .2s; }
+  .steps.sc-in .steps__draw { transform: scaleY(1); }
+  .step { position: relative; padding: 6px 0 64px; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before { content: ""; position: absolute; left: -46px; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--sc-canvas); border: 2px solid var(--gold); }
+  .step__when { color: var(--gold); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: var(--sc-t-xs); }
+  .step h3 { margin-top: 8px; font-size: var(--sc-t-2xl); font-weight: 800; letter-spacing: -0.025em; }
+  .step p { margin-top: 10px; color: var(--sc-ink-soft); font-size: var(--sc-t-lg); max-width: 36ch; line-height: 1.45; }
+
+  /* ---------------------------------------------------------- 7 why */
+  .why { position: relative; overflow: hidden; background: #140A18; padding: clamp(6rem, 12vw, 11rem) 0; }
+  .why__bg { position: absolute; inset: -12% 0; }
+  .why__bg img { width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+  .why__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 10 24 / .95) 0%, rgb(20 10 24 / .8) 45%, rgb(20 10 24 / .25) 100%); }
+  .why .sc-wrap { position: relative; }
+  .why__big { font-size: var(--sc-t-3xl); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; max-width: 15ch; }
+  .why__big em { font-style: normal; color: var(--gold); }
+  .why__cols { margin-top: clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: repeat(3, minmax(0, 18rem)); gap: clamp(1.5rem, 4vw, 4rem); }
+  .why__cols h3 { font-size: var(--sc-t-xl); font-weight: 800; color: var(--gold); }
+  .why__cols p { margin-top: 8px; color: var(--sc-ink-soft); }
+
+  /* ---------------------------------------------------------- 8 faq */
+  .faq { background: var(--paper); color: var(--plum); padding: clamp(5rem, 9vw, 8rem) 0; }
+  .faq__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); }
+  .faq h2 { font-weight: 800; letter-spacing: -0.03em; }
+  .faq__side p { margin-top: 16px; color: #6B5470; max-width: 30ch; }
+  .faq details { border-top: 1px solid rgb(51 27 60 / .16); }
+  .faq details:last-child { border-bottom: 1px solid rgb(51 27 60 / .16); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 26px 0; font-size: var(--sc-t-lg); font-weight: 700; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary i { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgb(51 27 60 / .25); display: grid; place-items: center; font-style: normal; color: #9B7A3C; transition: transform .35s var(--sc-ease-out), background-color .35s; }
+  .faq details[open] summary i { transform: rotate(45deg); background: var(--plum); color: var(--gold); }
+  .faq details p { padding: 0 60px 26px 0; color: #5B4560; font-size: var(--sc-t-base); line-height: 1.6; }
+  .faq a { color: var(--plum); font-weight: 600; }
+
+  /* ---------------------------------------------------------- 9 close */
+  .close .sc-stage { background: #120816; }
+  .close__bg { position: absolute; inset: 0; }
+  .close__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%; transform: scale(calc(1.08 - var(--sc-p, 0) * .08)); }
+  .close__veil { position: absolute; inset: 0; background: radial-gradient(80% 90% at 50% 55%, rgb(18 8 22 / .78) 0%, rgb(18 8 22 / .55) 55%, rgb(18 8 22 / .85) 100%); }
+  .close__inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--sc-gutter); }
+  .close h2 { font-weight: 800; letter-spacing: -0.035em; max-width: 14ch; }
+  .close__sub { margin-top: 18px; font-size: var(--sc-t-lg); color: var(--sc-ink); opacity: .85; max-width: 34ch; }
+  .close__ctas { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .cta { display: inline-block; font-weight: 700; font-size: 1.05rem; padding: 18px 32px; border-radius: 999px; text-decoration: none; background: var(--gold); color: var(--sc-accent-ink); box-shadow: 0 14px 34px rgb(201 164 92 / .32); }
+  .cta--ghost { background: transparent; color: var(--sc-ink); border: 1px solid rgb(246 238 230 / .45); box-shadow: none; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: space-between; gap: 12px; padding: 20px var(--sc-gutter); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .foot a { color: inherit; }
+
+  /* ---------------------------------------------------------- mobile */
+  @media (max-width: 860px) {
+    .bar__cta { padding: 9px 14px; font-size: .85rem; }
+    .hero__window { left: 50%; top: 70%; width: 58vw; }
+    .hero__copy { top: 13vh; translate: 0 0; width: auto; right: var(--sc-gutter); }
+    .hero__lede { font-size: var(--sc-t-base); }
+    .hero__after { left: var(--sc-gutter); right: var(--sc-gutter); bottom: 9vh; text-align: left; }
+    .hero__back img { object-position: 22% 60%; }
+    .hero__shade { background: linear-gradient(to top, rgb(20 8 26 / .92) 0%, rgb(20 8 26 / .7) 30%, rgb(20 8 26 / 0) 58%); }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat { padding: 26px 12px 28px 0; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(3) { padding-left: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid rgb(51 27 60 / .14); }
+    .who__grid, .how__grid, .faq__grid { grid-template-columns: 1fr; }
+    .how__head { position: static; }
+    .net__copy { top: auto; bottom: 7vh; translate: 0 0; width: auto; right: var(--sc-gutter); }
+    .net__veil { background: linear-gradient(0deg, rgb(14 6 18 / .95) 0%, rgb(14 6 18 / .6) 45%, rgb(14 6 18 / .1) 75%); }
+    .net__lines { height: 9.5rem; }
+    .net__legend { top: 12vh; bottom: auto; left: var(--sc-gutter); right: auto; }
+    .net__hint { display: none; }
+    .why__cols { grid-template-columns: 1fr; }
+    .faq details p { padding-right: 0; }
+    .foot { flex-direction: column; align-items: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__window { transform: translate(-50%, -50%); }
+    .steps__draw { transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+
+<header class="bar">
+  <a class="mark" href="https://www.kanopyventures.com/">Kanopy <b>Ventures</b></a>
+  <a class="bar__cta" href="#contact">Discuss your project</a>
+</header>
+
+<main id="top">
+
+  <!-- 1 · ARRIVAL: pinned, the camera passes through a window in the plum wall -->
+  <section class="hero" data-sc-act="pin" data-sc-span="2.3" data-sc-drift="#331B3C">
+    <div data-sc-stage>
+      <div class="hero__back"><picture>
+        <source media="(max-width: 860px)" srcset="assets/hero-villa-m.jpg">
+        <img src="assets/hero-villa.jpg" width="2400" height="1340" alt="Modern luxury villa with glowing windows and an infinity pool at dusk in a North Bangalore gated community" fetchpriority="high">
+      </picture></div>
+      <div class="hero__window" aria-hidden="true"></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__copy" data-sc-cue="0 0.42 0 0.5">
+        <p class="hero__kicker">Sales mandate · Bengaluru</p>
+        <h1 class="sc-display sc-display--xl">Residential Project Sales Services in Bengaluru</h1>
+        <p class="hero__lede">One accountable team for pricing, marketing, channel partners and closing.</p>
+      </div>
+      <div class="hero__after" data-sc-cue="0.55 1 0.2 0.15">
+        <h2 class="sc-display sc-display--lg">From launch to the last villa.</h2>
+        <p>4 projects sold. 3 more launching.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · PROOF: flow, real figures tick up on entry -->
+  <section class="proof">
+    <div class="sc-wrap">
+      <div class="proof__lead" data-sc-in>
+        <p>Kanopy Ventures is a Bengaluru real estate mandate company. Developers hand us the sales mandate for a <em>villa, plotted or apartment project</em>, and we take care of pricing, positioning, marketing, channel partners, site visits and closing.</p>
+      </div>
+      <div class="stats" data-sc-in data-sc-stagger="90">
+        <div class="stat"><div class="stat__n"><span data-sc-count="0 25" data-sc-count-ms="1500">25</span><small>+</small></div><div class="stat__l">Years of luxury real estate experience</div></div>
+        <div class="stat"><div class="stat__n"><span data-sc-count="0 500" data-sc-count-ms="1600">500</span><small>+</small></div><div class="stat__l">Units sold</div></div>
+        <div class="stat"><div class="stat__n"><span data-sc-count="0 500" data-sc-count-ms="1700">500</span><small>+</small></div><div class="stat__l">Active channel partners</div></div>
+        <div class="stat"><div class="stat__n"><span data-sc-count="0 15" data-sc-count-ms="1500">15</span><small> days</small></div><div class="stat__l">Channel partner payouts</div></div>
+      </div>
+    </div>
+    <div class="proof__band" data-sc-act="flow">
+      <img data-sc-parallax="-1.6" src="assets/villa-interior.jpg" width="1200" height="1200" alt="Double-height living room of a luxury villa in North Bangalore">
+      <span class="proof__cap">Konig Pearl County, Sadahalli. Advised by Kanopy Ventures.</span>
+    </div>
+  </section>
+
+  <!-- 3 · EVERYTHING INCLUDED: pan, six photographic cards travel sideways -->
+  <section class="svc" data-sc-act="pan" data-sc-span="4.2" data-sc-drift="#1C0E22">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.04">
+        <div class="rail__lead">
+          <h2 class="sc-display sc-display--md">What our residential project sales service includes</h2>
+          <p>Six jobs most developers split across three vendors. We run all of them.</p>
+        </div>
+        <article class="card" style="--i:0"><div class="card__img" data-sc-tilt="6"><img src="assets/plotted-aerial.jpg" width="1600" height="900" alt="Aerial view of a master-planned plotted layout at sunset" loading="lazy"><span class="card__n">01</span></div><h3>Product and market fit</h3><p>Unit mix, sizes and price points tested against what buyers in your micro-market actually buy, before launch.</p></article>
+        <article class="card" style="--i:1"><div class="card__img" data-sc-tilt="6"><img src="assets/pricing.jpg" width="1200" height="1490" alt="Site plans, brochure and pricing chart on a walnut table during a planning session" loading="lazy"><span class="card__n">02</span></div><h3>Data-driven pricing</h3><p>Launch price, price ladder and payment plans set from live competitor and transaction data.</p></article>
+        <article class="card" style="--i:2"><div class="card__img" data-sc-tilt="6"><img src="assets/villa-interior.jpg" width="1200" height="1200" alt="Luxury villa living room photographed for a project campaign" loading="lazy"><span class="card__n">03</span></div><h3>Positioning and marketing</h3><p>Project story, brochure, website, digital campaigns and lead generation for the right buyer.</p></article>
+        <article class="card" style="--i:3"><div class="card__img" data-sc-tilt="6"><img src="assets/cp-briefing.jpg" width="1200" height="1490" alt="Channel partner briefing event with a lit project model in a hotel ballroom" loading="lazy"><span class="card__n">04</span></div><h3>Channel partner activation</h3><p>Onboarding, training and site-visit drives with our CP network, paid in 15 days.</p></article>
+        <article class="card" style="--i:4"><div class="card__img" data-sc-tilt="6"><img src="assets/signing.jpg" width="1200" height="1490" alt="Buyer signing a villa booking agreement with house keys on the desk" loading="lazy"><span class="card__n">05</span></div><h3>Sales execution</h3><p>Lead management, site visits, follow-ups and closing by our own sales team.</p></article>
+        <article class="card" style="--i:5"><div class="card__img" data-sc-tilt="6"><img src="assets/sales-lounge-m.jpg" width="1100" height="614" alt="Sales lounge with a lit architectural model of a villa community" loading="lazy"><span class="card__n">06</span></div><h3>Weekly reporting</h3><p>Leads, site visits, bookings and cost per booking, shared with you every week.</p></article>
+        <div class="rail__end">
+          <p>One team. One number to call.</p>
+          <a href="#contact">Discuss your project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · RECOGNITION: flow + reveal, quiet before the peak -->
+  <section class="who" data-sc-act="flow">
+    <div class="sc-wrap who__grid">
+      <div data-sc-in data-sc-stagger="70">
+        <h2 class="sc-display sc-display--lg">Who this is for</h2>
+        <div class="who__list">
+          <div class="who__item"><span class="who__tick">✓</span><span>Developers launching a new villa, plotted or apartment project in Bengaluru</span></div>
+          <div class="who__item"><span class="who__tick">✓</span><span>Developers with unsold inventory in an ongoing or completed project</span></div>
+          <div class="who__item"><span class="who__tick">✓</span><span>Landowners and JV partners who need a sales team without building one in-house</span></div>
+        </div>
+      </div>
+      <figure data-sc-reveal="up" data-sc-reveal-at="0.05 0.45">
+        <img src="assets/site-visit.jpg" width="1200" height="1490" alt="A family on a site visit at a luxury villa project in Bangalore with a Kanopy sales advisor" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5 · PEAK: pinned, the network ignites -->
+  <section class="net" data-sc-act="pin" data-sc-span="3.8" data-sc-drift="#0E0612" id="network">
+    <div data-sc-stage>
+      <div class="net__bg"><picture>
+        <source media="(max-width: 860px)" srcset="assets/night-aerial-m.jpg">
+        <img src="assets/night-aerial.jpg" width="2400" height="1340" alt="Aerial view of North Bangalore at night with glowing highways toward the airport" loading="lazy">
+      </picture></div>
+      <div class="net__veil" aria-hidden="true"></div>
+      <canvas id="netcanvas" aria-hidden="true"></canvas>
+      <div class="net__copy">
+        <div class="net__count"><span data-sc-count="0 500" data-sc-count-at="0.02 0.42">0</span><small>+</small></div>
+        <div class="net__lines">
+          <div class="net__line" data-sc-cue="0.02 0.36">
+            <h2 class="sc-display sc-display--md">Channel partners across North Bangalore.</h2>
+            <p>The network every Kanopy launch starts with.</p>
+          </div>
+          <div class="net__line" data-sc-cue="0.32 0.66">
+            <h2 class="sc-display sc-display--md">Briefed, trained, on site.</h2>
+            <p>Every launch is walked through with partners before a single ad runs.</p>
+          </div>
+          <div class="net__line" data-sc-cue="0.62 1">
+            <h2 class="sc-display sc-display--md">Paid in 15 days.</h2>
+            <p>So they bring their next buyer back to your project.</p>
+          </div>
+        </div>
+      </div>
+      <p class="net__hint">Move your cursor over the map. That's your launch.</p>
+      <div class="net__legend" aria-hidden="true">
+        <span><i class="dot dot--cp"></i>Channel partner</span>
+        <span><i class="dot dot--sold"></i>Project sold</span>
+        <span><i class="dot dot--soon"></i>Launching</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · CONTROL: flow, a timeline that draws itself -->
+  <section class="how" id="how">
+    <div class="sc-wrap how__grid">
+      <div class="how__head" data-sc-in>
+        <h2 class="sc-display sc-display--lg">How a sales mandate with Kanopy works</h2>
+        <p>Four stages, agreed up front, tracked every week until the inventory is sold.</p>
+        <figure><img src="assets/sales-lounge.jpg" width="2400" height="1340" alt="Kanopy-style sales lounge at dusk with a lit model of a villa community" loading="lazy"></figure>
+      </div>
+      <div class="steps" data-sc-in data-sc-stagger="140">
+        <span class="steps__draw" aria-hidden="true"></span>
+        <div class="step"><span class="step__when">Week 1–2</span><h3>Project study</h3><p>We visit the site, study the micro-market and review your plans and pricing.</p></div>
+        <div class="step"><span class="step__when">Week 2–3</span><h3>Go-to-market plan</h3><p>Pricing, buyer profile, launch plan, CP plan and marketing budget, agreed with you.</p></div>
+        <div class="step"><span class="step__when">Week 4 onwards</span><h3>Launch</h3><p>Marketing goes live, channel partners are briefed and site visits begin.</p></div>
+        <div class="step"><span class="step__when">Until sold</span><h3>Sell-through</h3><p>We track bookings weekly and adjust pricing, offers and campaigns until the inventory is sold.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · CONFIDENCE: flow + parallax bed -->
+  <section class="why" data-sc-act="flow">
+    <div class="why__bg"><img data-sc-parallax="-1.8" src="assets/hero-villa.jpg" width="2400" height="1340" alt="" loading="lazy"></div>
+    <div class="why__veil" aria-hidden="true"></div>
+    <div class="sc-wrap">
+      <h2 class="sc-display sc-display--md" style="color:var(--sc-ink-soft);font-weight:600" data-sc-in>Why developers choose Kanopy Ventures</h2>
+      <p class="why__big" data-sc-in>One team owns <em>pricing, marketing, channel partners and closing.</em> Nothing falls between agencies.</p>
+      <div class="why__cols" data-sc-in data-sc-stagger="90">
+        <div><h3>25+ years</h3><p>In luxury residential sales in Bengaluru.</p></div>
+        <div><h3>500+ partners</h3><p>A channel partner network paid in 15 days.</p></div>
+        <div><h3>Every week</h3><p>Numbers on every lead and booking, so you always know where you stand.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · CLARITY: flow -->
+  <section class="faq">
+    <div class="sc-wrap faq__grid">
+      <div class="faq__side" data-sc-in>
+        <h2 class="sc-display sc-display--lg">Frequently asked questions</h2>
+        <p>Straight answers for developers considering a sales mandate.</p>
+      </div>
+      <div data-sc-in>
+        <details open><summary>What is a real estate sales mandate?<i>+</i></summary><p>A sales mandate is an agreement where a developer gives one company the responsibility to sell a project's inventory. The mandate company handles pricing, marketing, channel partners and closing, and is usually paid a percentage of sales.</p></details>
+        <details><summary>How is Kanopy Ventures different from a channel partner or a marketing agency?<i>+</i></summary><p>A channel partner brings buyers, and an agency runs ads. Kanopy runs the whole sales process: pricing, marketing, channel partners and our own sales team, and is accountable for bookings.</p></details>
+        <details><summary>Which areas of Bengaluru do you cover?<i>+</i></summary><p>We work across Bengaluru, with most of our projects in North Bangalore.</p></details>
+        <details><summary>Can you sell unsold inventory in a project that has already launched?<i>+</i></summary><p>Yes. We review the pricing, buyer profile and marketing of the project, then relaunch it to channel partners and buyers.</p></details>
+        <details><summary>How do I start?<i>+</i></summary><p>Share your project details through our <a href="https://www.kanopyventures.com/contact">contact page</a> or call <a href="tel:+919120825825">+91 91208 25825</a>. We will set up a site visit and project study.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · INVITATION: pinned close, holds -->
+  <section class="close" id="contact" data-sc-act="pin" data-sc-span="1.2" data-sc-drift="#120816">
+    <div data-sc-stage>
+      <div class="close__bg"><picture>
+        <source media="(max-width: 860px)" srcset="assets/hero-villa-m.jpg">
+        <img src="assets/hero-villa.jpg" width="2400" height="1340" alt="" loading="lazy">
+      </picture></div>
+      <div class="close__veil" aria-hidden="true"></div>
+      <div class="close__inner">
+        <h2 class="sc-display sc-display--xl" data-sc-cue="0 1 0 0">Have a project to sell?</h2>
+        <p class="close__sub" data-sc-cue="0 1 0 0">Tell us about it. We'll set up a site visit and a project study.</p>
+        <div class="close__ctas" data-sc-cue="0 1 0 0">
+          <a class="cta" href="https://www.kanopyventures.com/contact" data-sc-magnet="0.26" data-sc-rise="0">Discuss your project</a>
+          <a class="cta cta--ghost" href="tel:+919120825825">Call +91 91208 25825</a>
+        </div>
+      </div>
+      <footer class="foot"><span>© Kanopy Ventures, Bengaluru</span><a href="https://blogs.kanopyventures.com/">North Bangalore property guides</a></footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Signature move: the network map.
+   Scroll ignites 500 partners in clusters across North Bangalore, then routes
+   them to 7 projects (4 sold, 3 launching). Payout pulses run back to the
+   partners after 0.6. Under a fine pointer, the cursor becomes a new launch:
+   nearby partners draw gold lines to it. Tap does the same on touch. */
+(function () {
+  var act = document.getElementById('network');
+  var cv = document.getElementById('netcanvas');
+  if (!act || !cv) return;
+  var ctx = cv.getContext('2d');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function gauss() { return (rnd() + rnd() + rnd() - 1.5) / 1.5; }
+
+  // Clusters in normalised map space (x across, y down), right two-thirds of the frame.
+  var clusters = [[.52,.62,.10],[.66,.48,.09],[.80,.40,.08],[.74,.68,.10],[.90,.58,.07],[.60,.30,.08],[.86,.22,.06],[.46,.80,.07]];
+  var projects = [
+    {x:.63,y:.55,sold:1},{x:.77,y:.47,sold:1},{x:.70,y:.73,sold:1},{x:.86,y:.33,sold:1},
+    {x:.56,y:.40,sold:0},{x:.90,y:.66,sold:0},{x:.50,y:.70,sold:0}
+  ];
+  var dots = [];
+  for (var i = 0; i < 520; i++) {
+    var c = clusters[Math.floor(rnd() * clusters.length)];
+    var x = c[0] + gauss() * c[2], y = c[1] + gauss() * c[2] * 0.8;
+    if (x < .36 || x > .98 || y < .1 || y > .95) { i--; continue; }
+    var best = 0, bd = 9;
+    for (var k = 0; k < projects.length; k++) { var dx = projects[k].x - x, dy = projects[k].y - y, d = dx*dx + dy*dy; if (d < bd) { bd = d; best = k; } }
+    dots.push({ x: x, y: y, t: 0.02 + rnd() * 0.4, r: 0.8 + rnd() * 1.4, p: best, ph: rnd() * 6.28, link: rnd() < 0.42 });
+  }
+
+  function size() {
+    var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size(); addEventListener('resize', size);
+
+  var mobile = matchMedia('(max-width: 860px)').matches;
+  function mx(x) { return mobile ? (x - .3) / .7 * W : x * W; }
+  function my(y) { return mobile ? H * .08 + y * H * .55 : y * H; }
+
+  var px = -1, py = -1, tx = -1, ty = -1, pAlpha = 0, pTarget = 0, tapUntil = 0;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var stage = cv.parentElement;
+  if (!reduce) {
+    if (fine) {
+      stage.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (px < 0) { px = tx; py = ty; } pTarget = 1; });
+      stage.addEventListener('pointerleave', function () { pTarget = 0; });
+    } else {
+      stage.addEventListener('click', function (e) { var r = cv.getBoundingClientRect(); tx = px = e.clientX - r.left; ty = py = e.clientY - r.top; pTarget = 1; tapUntil = performance.now() + 2600; });
+    }
+  }
+
+  function ease(v) { return v <= 0 ? 0 : v >= 1 ? 1 : 1 - Math.pow(1 - v, 3); }
+  var visible = false;
+  new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) loop(); }).observe(act);
+
+  function frame(now) {
+    var p = parseFloat(getComputedStyle(act).getPropertyValue('--sc-p')) || 0;
+    if (reduce) p = 1;
+    ctx.clearRect(0, 0, W, H);
+    var linkK = ease((p - 0.34) / 0.3);
+    var payK = p > 0.62 ? (p - 0.62) / 0.38 : 0;
+
+    // routes partner -> project
+    if (linkK > 0) {
+      ctx.lineWidth = 0.7;
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i]; if (!d.link) continue;
+        var pr = projects[d.p], x1 = mx(d.x), y1 = my(d.y), x2 = mx(pr.x), y2 = my(pr.y);
+        ctx.strokeStyle = 'rgba(201,164,92,' + (0.22 * linkK) + ')';
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (x2 - x1) * linkK, y1 + (y2 - y1) * linkK); ctx.stroke();
+        if (payK > 0 && !reduce) {
+          var f = ((now / 1600) + d.ph) % 1, bx = x2 + (x1 - x2) * f, by = y2 + (y1 - y2) * f;
+          ctx.fillStyle = 'rgba(255,226,160,' + (0.85 * Math.min(1, payK * 3) * (1 - f)) + ')';
+          ctx.beginPath(); ctx.arc(bx, by, 1.6, 0, 6.283); ctx.fill();
+        }
+      }
+    }
+    // partners
+    for (var j = 0; j < dots.length; j++) {
+      var q = dots[j], a = ease((p - q.t) / 0.06);
+      if (a <= 0) continue;
+      var tw = reduce ? 1 : 0.75 + 0.25 * Math.sin(now / 700 + q.ph);
+      var x = mx(q.x), y = my(q.y);
+      ctx.fillStyle = 'rgba(243,217,160,' + (0.16 * a) + ')';
+      ctx.beginPath(); ctx.arc(x, y, q.r * 3.2 * (2 - a), 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(255,236,196,' + (a * tw) + ')';
+      ctx.beginPath(); ctx.arc(x, y, q.r, 0, 6.283); ctx.fill();
+    }
+    // projects
+    var pk = ease((p - 0.3) / 0.12);
+    if (pk > 0) for (var k = 0; k < projects.length; k++) {
+      var pr2 = projects[k], X = mx(pr2.x), Y = my(pr2.y), pulse = reduce ? 0 : (now / 1400 + k * .37) % 1;
+      ctx.strokeStyle = 'rgba(201,164,92,' + (0.5 * (1 - pulse) * pk) + ')'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(X, Y, 8 + pulse * 26, 0, 6.283); ctx.stroke();
+      ctx.lineWidth = 2.4;
+      if (pr2.sold) { ctx.fillStyle = 'rgba(201,164,92,' + pk + ')'; ctx.beginPath(); ctx.arc(X, Y, 7, 0, 6.283); ctx.fill(); }
+      ctx.strokeStyle = 'rgba(201,164,92,' + pk + ')'; ctx.beginPath(); ctx.arc(X, Y, 7, 0, 6.283); ctx.stroke();
+    }
+    // signature: your launch
+    if (!fine && tapUntil && now > tapUntil) { pTarget = 0; tapUntil = 0; }
+    pAlpha += (pTarget - pAlpha) * 0.12;
+    if (tx >= 0) { px += (tx - px) * 0.16; py += (ty - py) * 0.16; }
+    if (pAlpha > 0.02 && p > 0.15) {
+      var R = Math.min(W, H) * 0.24, near = 0;
+      ctx.lineWidth = 1;
+      for (var n = 0; n < dots.length; n++) {
+        var o = dots[n]; if (p < o.t) continue;
+        var ox = mx(o.x), oy = my(o.y), dd = Math.hypot(ox - px, oy - py);
+        if (dd > R) continue;
+        near++;
+        var s = (1 - dd / R) * pAlpha;
+        ctx.strokeStyle = 'rgba(227,201,143,' + (0.75 * s) + ')';
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,240,210,' + s + ')';
+        ctx.beginPath(); ctx.arc(ox, oy, o.r + 1.4, 0, 6.283); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(201,164,92,' + pAlpha + ')';
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = 'rgba(201,164,92,' + (0.6 * pAlpha) + ')'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(px, py, 16 + (reduce ? 0 : Math.sin(now / 300) * 3), 0, 6.283); ctx.stroke();
+      ctx.font = '600 13px Gabarito, system-ui, sans-serif'; ctx.fillStyle = 'rgba(246,238,230,' + pAlpha + ')';
+      ctx.fillText('Your launch · ' + near + ' partners nearby', px + 24, py + 5);
+    }
+  }
+  var raf = 0;
+  function loop() { if (raf) return; raf = requestAnimationFrame(function tick(now) { frame(now); raf = visible ? requestAnimationFrame(tick) : 0; }); }
+})();
+</script>
+</body>
+</html>
