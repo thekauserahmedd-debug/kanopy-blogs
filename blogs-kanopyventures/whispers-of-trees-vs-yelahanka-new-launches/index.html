@@ -391,6 +391,49 @@
     .pay .row .t { font-size: 15px; } .pay li.pay__head .row { font-size: 10px; } .pay .a em { display: block; }
   }
   @media (prefers-reduced-motion: reduce) { .pool__grid i { opacity: 1; transform: none; } }
+
+  /* sticky first column must be solid, or scrolled cells show through */
+  tbody th:first-child { background: #fff; z-index: 2; box-shadow: 6px 0 8px -7px rgb(31 42 28 / .35); }
+  thead th:first-child { z-index: 3; }
+  .swipe { display: none; }
+  /* acre stage (phones and tablets) */
+  .stage { display: none; }
+  @media (max-width: 860px) {
+    #glanceTbl th, #glanceTbl td { padding: 12px 11px; font-size: 14px; }
+    #glanceTbl th:first-child { width: 118px; min-width: 118px; max-width: 118px; white-space: normal; }
+    #glanceTbl .tag { display: block; width: max-content; margin: 6px 0 0; padding: 2px 8px; }
+    .stack-m td.num { white-space: normal; font-size: 13px; letter-spacing: -.01em; }
+    .swipe { display: block; font-size: 13px; font-weight: 700; color: var(--moss); margin-bottom: 8px; }
+    /* sizes and RERA tables become cards: no sideways scrolling */
+    .stack-m { border: 0; background: none; overflow: visible; }
+    .stack-m table { min-width: 0; display: block; }
+    .stack-m thead { display: none; }
+    .stack-m tbody, .stack-m tr, .stack-m th, .stack-m td { display: block; }
+    .stack-m tr { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 10px; background: #fff; }
+    .stack-m tbody th:first-child { position: static; box-shadow: none; border-bottom: 1px solid var(--line); font-size: 16px; }
+    .stack-m tr.ours { border: 2px solid var(--moss); }
+    .stack-m th, .stack-m td { padding: 10px 14px; border: 0; white-space: normal; overflow-wrap: anywhere; }
+    .stack-m td::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+    .has-stage .acres { display: none; }
+    .has-stage .stage { display: block; background: var(--forest); color: var(--paper); border-radius: 20px; padding: 20px 14px 16px; text-align: center; }
+    .stage__name { font-weight: 700; font-size: 17px; min-height: 28px; }
+    .stage__num { display: block; font: 700 64px/1 var(--sans); font-variant-numeric: lining-nums tabular-nums; color: var(--cream); margin-top: 4px; }
+    .stage__unit { font-size: 13px; opacity: .75; }
+    .stage svg { display: block; width: 100%; max-width: 330px; margin: 10px auto; overflow: visible; }
+    .stage .ring { fill: rgb(251 249 244 / .07); stroke: var(--cream); stroke-width: 1.2; stroke-dasharray: 3 4; transform-origin: 0 0; animation: spin 40s linear infinite; }
+    .stage .pulse { fill: none; stroke: var(--cream); stroke-width: 1; opacity: 0; }
+    .stage .pulse.go { animation: pulse 1s var(--ease); }
+    @keyframes pulse { 0% { opacity: .9; r: 46px; } 100% { opacity: 0; r: 72px; } }
+    .stage .d { transition: transform .8s cubic-bezier(.3,1.4,.5,1), opacity .5s, fill .5s; transition-delay: calc(var(--i) * 7ms); fill: var(--cream); }
+    .stage .d.extra { fill: #e8912d; }
+    .stage__msg { font-size: 15px; min-height: 48px; line-height: 1.5; }
+    .stage__msg b { color: #ffb75e; }
+    .stage__tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+    .stage__tabs button { font: 600 11.5px/1.25 var(--sans); min-height: 46px; padding: 6px 4px; border-radius: 10px; border: 1px solid rgb(233 217 180 / .3); background: none; color: var(--paper); position: relative; overflow: hidden; }
+    .stage__tabs button[aria-pressed="true"] { background: var(--cream); color: var(--forest); border-color: var(--cream); }
+    .stage__tabs button[aria-pressed="true"].auto::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; background: var(--gold); animation: fill 2.8s linear forwards; }
+    @keyframes fill { from { width: 0; } to { width: 100%; } }
+  }
 </style>
 </head>
 <body>
@@ -449,6 +492,7 @@
       <button class="chip" type="button" data-need="b4" aria-pressed="false">4 BHK</button>
       <button class="chip" type="button" data-need="rera" aria-pressed="false">RERA number listed</button>
     </div>
+    <p class="swipe">Swipe the table sideways to see more →</p>
     <div class="tbl-wrap reveal">
       <table id="glanceTbl">
         <thead><tr>
@@ -491,6 +535,7 @@
   <div class="wrap">
     <h2 class="h reveal">How many homes share one acre</h2>
     <p class="sub reveal"><strong>One circle is one acre of land. One dot is one home.</strong> The emptier the circle, the more room each family has.</p>
+    <div class="stage" id="stage"><div class="stage__name" id="stName"></div><span class="stage__num" id="stNum">0</span><span class="stage__unit">homes on one acre</span><svg viewBox="-60 -60 120 120" id="stSvg" aria-hidden="true"><circle class="pulse" r="56" id="stPulse"/><circle class="ring" r="56"/></svg><p class="stage__msg" id="stMsg"></p><div class="stage__tabs" id="stTabs" role="group" aria-label="Project"></div></div>
     <div class="acres"><figure class="acre ours" data-n="42"><svg viewBox="-60 -60 120 120" role="img" aria-label="Whispers of Trees: about 42 homes on one acre"><circle class="ring" r="57"/></svg><figcaption><b><span class="n">42</span> homes</b><span>Whispers of Trees</span></figcaption></figure><figure class="acre" data-n="45"><svg viewBox="-60 -60 120 120" role="img" aria-label="Graviti Hanging Gardens: about 45 homes on one acre"><circle class="ring" r="57"/></svg><figcaption><b><span class="n">45</span> homes</b><span>Graviti Hanging Gardens</span></figcaption></figure><figure class="acre" data-n="49"><svg viewBox="-60 -60 120 120" role="img" aria-label="DivyaSree Yelahanka: about 49 homes on one acre"><circle class="ring" r="57"/></svg><figcaption><b><span class="n">49</span> homes</b><span>DivyaSree Yelahanka</span></figcaption></figure><figure class="acre" data-n="56"><svg viewBox="-60 -60 120 120" role="img" aria-label="Century Astoria: about 56 homes on one acre"><circle class="ring" r="57"/></svg><figcaption><b><span class="n">56</span> homes</b><span>Century Astoria</span></figcaption></figure><figure class="acre" data-n="59"><svg viewBox="-60 -60 120 120" role="img" aria-label="Assetz Zen and Sato: about 59 homes on one acre"><circle class="ring" r="57"/></svg><figcaption><b><span class="n">59</span> homes</b><span>Assetz Zen and Sato</span></figcaption></figure><figure class="acre" data-n="64"><svg viewBox="-60 -60 120 120" role="img" aria-label="Brigade Insignia: about 64 homes on one acre"><circle class="ring" r="57"/></svg><figcaption><b><span class="n">64</span> homes</b><span>Brigade Insignia</span></figcaption></figure><figure class="acre" data-n="71"><svg viewBox="-60 -60 120 120" role="img" aria-label="DivyaSree Shettigere: about 71 homes on one acre"><circle class="ring" r="57"/></svg><figcaption><b><span class="n">71</span> homes</b><span>DivyaSree Shettigere</span></figcaption></figure><figure class="acre" data-n="80"><svg viewBox="-60 -60 120 120" role="img" aria-label="Brigade Eternia: about 80 homes on one acre"><circle class="ring" r="57"/></svg><figcaption><b><span class="n">80</span> homes</b><span>Brigade Eternia</span></figcaption></figure><figure class="acre" data-n="81"><svg viewBox="-60 -60 120 120" role="img" aria-label="Godrej Aveline: about 81 homes on one acre"><circle class="ring" r="57"/></svg><figcaption><b><span class="n">81</span> homes</b><span>Godrej Aveline</span></figcaption></figure></div>
     <p class="note">Homes per acre = total homes ÷ total acres, rounded. At Whispers of Trees about 42 families share an acre; at Godrej Aveline about 81, nearly double.</p>
   </div>
@@ -693,12 +738,332 @@
       <p>We'll send the floor plans for each home type and the current price sheet on WhatsApp, and answer any question about the comparison above.</p>
       <div class="btns">
         <a class="btn btn--wa" href="https://wa.me/919120825825?text=Hi%20Kanopy%20Ventures%2C%20I%27d%20like%20the%20Whispers%20of%20Trees%20floor%20plans%20and%20price%20sheet." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.95 12.95 0 0 0 16.04 29C23.2 29 29.03 23.18 29.03 16S23.2 3 16.04 3zm0 23.7c-2 0-3.96-.54-5.67-1.56l-.4-.24-3.97 1.03 1.06-3.86-.26-.4A10.65 10.65 0 0 1 5.35 16c0-5.9 4.8-10.7 10.69-10.7 5.9 0 10.7 4.8 10.7 10.7 0 5.9-4.8 10.7-10.7 10.7zm5.86-8c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.01 1.26-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.8-2.23-.18-.32-.02-.5.15-.66.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.67 0 1.58 1.15 3.1 1.31 3.32.16.21 2.26 3.45 5.47 4.84.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>WhatsApp us</a>
+        <a class="btn btn--ghost" href="#enquire">Send an enquiry</a>
         <a class="btn btn--ghost" href="tel:+919120825825">Call +91 91208 25825</a>
       </div>
     </div>
     <div class="cta__img reveal"><img src="img/aerial.webp" alt="Aerial view of the Whispers of Trees landscape, artist's impression" width="900" height="506" loading="lazy"></div>
   </div>
 </section>
+
+<!-- ENQUIRY FORM: Kanopy block form, isolated in a shadow root so styles don't clash -->
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<section id="enquire" style="scroll-margin-top:64px"><div id="kfHost"></div></section>
+<template id="kfTpl"><style>
+  :host{
+    --plum:#331B3C;            /* Kanopy brand colour */
+    --plum-hover:#4b2a57;
+    --ink:#231c22;
+    --muted:#5f5a5d;
+    --panel:#F0EBED;           /* Kanopy light background */
+    --line:#ddd3d8;
+    --white:#ffffff;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0}
+  [id="wrap"]{overflow:hidden}
+  :host{display:block;background:var(--white);font:400 16px/normal Gabarito,"Helvetica Neue",Arial,sans-serif;color:var(--ink);padding:56px 28px!important;text-align:left}
+  [hidden]{display:none!important}
+
+  .wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch}
+
+  /* left column */
+  .left{display:flex;flex-direction:column}
+  .eyebrow{display:flex;align-items:center;gap:14px;font:600 15px Gabarito,sans-serif;color:var(--plum);margin-bottom:10px}
+  .eyebrow::after{content:"";width:64px;height:1px;background:var(--plum);opacity:.6;transform-origin:left}
+  h2{font:700 40px/1.1 Gabarito,sans-serif;color:var(--plum);letter-spacing:-.4px}
+  h2 em{display:block;font-style:normal;font-weight:400}
+  .intro{font-size:16px;line-height:1.6;color:var(--muted);margin:16px 0 24px;max-width:460px}
+  .photo{position:relative;flex:1;min-height:300px;overflow:hidden;background:var(--plum)}
+  .photo .bg{position:absolute;inset:0;background:center/cover no-repeat;transform:scale(1.02);transition:transform 1.2s var(--ease)}
+  .photo:hover .bg{transform:scale(1.08)}
+  .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(51,27,60,0) 35%,rgba(51,27,60,.92) 100%)}
+  .photo .cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;color:#fff}
+  .photo h3{font:700 28px/1.1 Gabarito,sans-serif;letter-spacing:-.2px}
+  .photo h3 em{font-style:normal;font-weight:400}
+  .photo p{font-size:14.5px;line-height:1.5;opacity:.9;margin-top:8px}
+
+  /* right column */
+  .panel{background:var(--panel);padding:32px 28px}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+  .full{grid-column:1/-1}
+  label{display:block;font:600 14px Gabarito,sans-serif;color:var(--plum);margin-bottom:8px;transition:transform .2s var(--ease)}
+  form > div:focus-within label{transform:translateX(3px)}
+  input,textarea{width:100%;font:400 15px Gabarito,sans-serif;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:0;padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+  input::placeholder,textarea::placeholder{color:#9b9398;transition:opacity .2s}
+  input:focus::placeholder,textarea:focus::placeholder{opacity:.5}
+  input:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 3px rgba(51,27,60,.12)}
+  textarea{resize:vertical;min-height:110px}
+  .phone{display:flex;align-items:center;background:var(--white);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+  .phone:focus-within{border-color:var(--plum);box-shadow:0 0 0 3px rgba(51,27,60,.12)}
+  .phone span{padding:0 4px 0 14px;font:600 15px Gabarito,sans-serif;color:var(--plum)}
+  .phone input{border:0;box-shadow:none!important;padding-left:6px}
+  .hp{position:absolute;left:-9999px}
+  button{position:relative;overflow:hidden;grid-column:1/-1;margin-top:6px;font:600 16px Gabarito,sans-serif;letter-spacing:.2px;background:var(--plum);color:#fff;border:0;border-radius:999px;padding:15px;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s}
+  button::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .6s var(--ease)}
+  button:hover{background:var(--plum-hover);transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(51,27,60,.55)}
+  button:hover::before{left:120%}
+  button:active{transform:translateY(0) scale(.98)}
+  button:disabled{opacity:.75;cursor:wait;transform:none;box-shadow:none}
+  .spin{display:inline-block;width:16px;height:16px;margin-right:10px;vertical-align:-3px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .err{grid-column:1/-1;color:#b3261e;font-size:14px}
+  .err a{color:inherit}
+  .err.show{animation:shake .4s ease}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .or{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:2px 0 -4px}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .wa{position:relative;grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;font:600 16px Gabarito,sans-serif;color:#fff;background:#25D366;border-radius:999px;padding:14px;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s}
+  .wa::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.45);animation:ring 2.6s ease-out infinite}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%,100%{box-shadow:0 0 0 12px rgba(37,211,102,0)}}
+  .wa:hover{background:#1ebe5b;transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(37,211,102,.7)}
+  .wa svg{width:20px;height:20px;fill:currentColor;transition:transform .3s var(--ease)}
+  .wa:hover svg{transform:rotate(-12deg) scale(1.1)}
+  .done .wa{display:inline-flex;margin-top:22px;padding:13px 26px}
+
+  .done{text-align:center;padding:70px 10px}
+  .tick{width:60px;height:60px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--plum);color:#fff;animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+  .tick svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .tick path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s .3s ease forwards}
+  @keyframes pop{from{transform:scale(.3);opacity:0}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .done h3{font:700 32px Gabarito,sans-serif;color:var(--plum)}
+  .done p{color:var(--muted);font-size:16px;line-height:1.6;margin-top:8px}
+  .done > *{animation:rise .6s var(--ease) both}
+  .done > :nth-child(2){animation-delay:.2s}
+  .done > :nth-child(3){animation-delay:.3s}
+  .done > :nth-child(4){animation-delay:.45s}
+
+  /* ---------- entrance animations ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+  @keyframes line{from{transform:scaleX(0)}}
+  @keyframes reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes slideIn{from{opacity:0;transform:translateX(28px)}}
+  .anim .a{opacity:0}
+  .anim.in .a{opacity:1;animation:rise .7s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms)}
+  .anim.in .eyebrow::after{animation:line .8s .3s var(--ease) both}
+  .anim.in .photo.a{animation:reveal 1s .35s var(--ease) both;opacity:1}
+  .anim.in .photo .bg{animation:zoomOut 1.6s .35s var(--ease) both}
+  @keyframes zoomOut{from{transform:scale(1.15)}}
+  .anim.in .panel.a{animation:slideIn .8s .2s var(--ease) both}
+  .anim.in form > *{animation:rise .55s var(--ease) both;animation-delay:calc(.4s + var(--i,0) * 60ms)}
+
+  /* ---------- word & letter animations ---------- */
+  .w{display:inline-block;vertical-align:top}
+  .w > span{display:inline-block;will-change:transform}
+  /* m = masked slide-up (headings)  b = blur-in (body text)  ch = letter by letter (eyebrow) */
+  .w.m{overflow:hidden;padding:0 .05em .16em;margin:0 -.05em -.16em}
+  .anim .w.m > span{transform:translateY(115%) rotate(5deg);transform-origin:0 100%}
+  .anim .w.b > span{opacity:0;filter:blur(10px);transform:translateY(.4em)}
+  .anim .w.ch > span{opacity:0;transform:translateY(.7em) scale(.8)}
+  .anim.in .w.m > span{animation:wUp 1s var(--ease) both}
+  .anim.in .w.b > span{animation:wBlur .9s var(--ease) both}
+  .anim.in .w.ch > span{animation:wCh .55s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes wUp{to{transform:none}}
+  @keyframes wBlur{to{opacity:1;filter:blur(0);transform:none}}
+  @keyframes wCh{to{opacity:1;transform:none}}
+
+  /* soft marker highlight that sweeps under the second title line */
+  h2 em{width:fit-content;position:relative;z-index:0}
+  h2 em::after{content:"";position:absolute;z-index:-1;left:-.05em;right:-.05em;bottom:.1em;height:.3em;background:rgba(51,27,60,.13);transform-origin:left}
+  .anim h2 em::after{transform:scaleX(0)}
+  .anim.in h2 em::after{animation:grow .9s 1s var(--ease) both}
+  @keyframes grow{to{transform:scaleX(1)}}
+
+  @media (max-width:760px){
+    :host{padding:32px 16px!important}
+    .wrap{grid-template-columns:1fr;gap:24px}
+    h2{font-size:32px}
+    .photo{min-height:240px;flex:none}
+    .panel{padding:24px 18px}
+    form{grid-template-columns:1fr}
+    .anim.in .panel.a{animation-name:rise}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .anim .a{opacity:1}
+    .anim .w > span{opacity:1!important;filter:none!important;transform:none!important}
+    .anim h2 em::after{transform:none}
+  }
+</style>
+<div class="wrap" id="wrap">
+  <div class="left" id="left">
+    <p class="eyebrow" id="eb"></p>
+    <h2><span id="t1"></span><em id="t2"></em></h2>
+    <p class="intro" id="intro"></p>
+    <div class="photo a" id="photo">
+      <div class="bg" id="bg"></div>
+      <div class="cap"><h3><span id="i1"></span> <em id="i2"></em></h3>
+      <p id="itext"></p></div>
+    </div>
+  </div>
+
+  <div class="panel a">
+    <form id="f" novalidate>
+      <div><label for="first">First name</label><input id="first" name="first" placeholder="Enter your name" autocomplete="given-name" required></div>
+      <div><label for="last">Last name</label><input id="last" name="last" placeholder="Enter your name" autocomplete="family-name"></div>
+      <div class="full"><label for="phone">Phone</label>
+        <div class="phone"><span id="cc"></span><input id="phone" name="phone" type="tel" inputmode="tel" placeholder="Enter your phone" autocomplete="tel-national" required></div></div>
+      <div class="full"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="Enter your email" autocomplete="email"></div>
+      <div class="full"><label for="subject" id="sl"></label><input id="subject" name="subject"></div>
+      <div class="full"><label for="message" id="ml"></label><textarea id="message" name="message"></textarea></div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="err" hidden></p>
+      <button id="btn" type="submit"></button>
+      <p class="or">or</p>
+      <a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.95 12.95 0 0 0 16.04 29C23.2 29 29.03 23.18 29.03 16S23.2 3 16.04 3zm0 23.7c-2 0-3.96-.54-5.67-1.56l-.4-.24-3.97 1.03 1.06-3.86-.26-.4A10.65 10.65 0 0 1 5.35 16c0-5.9 4.8-10.7 10.69-10.7 5.9 0 10.7 4.8 10.7 10.7 0 5.9-4.8 10.7-10.7 10.7zm5.86-8c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.01 1.26-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.8-2.23-.18-.32-.02-.5.15-.66.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.67 0 1.58 1.15 3.1 1.31 3.32.16.21 2.26 3.45 5.47 4.84.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg><span id="waText"></span></a>
+    </form>
+    <div class="done" id="done" hidden>
+      <div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 id="thxTitle">Thank you</h3>
+      <p id="thx"></p>
+      <a class="wa" id="wa2" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.95 12.95 0 0 0 16.04 29C23.2 29 29.03 23.18 29.03 16S23.2 3 16.04 3zm0 23.7c-2 0-3.96-.54-5.67-1.56l-.4-.24-3.97 1.03 1.06-3.86-.26-.4A10.65 10.65 0 0 1 5.35 16c0-5.9 4.8-10.7 10.69-10.7 5.9 0 10.7 4.8 10.7 10.7 0 5.9-4.8 10.7-10.7 10.7zm5.86-8c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.01 1.26-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.8-2.23-.18-.32-.02-.5.15-.66.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.67 0 1.58 1.15 3.1 1.31 3.32.16.21 2.26 3.45 5.47 4.84.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg><span>Chat with us now</span></a>
+    </div>
+  </div>
+</div>
+
+</template>
+<script>
+(function(){
+  const FORM = {
+    SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzbLW4_VT-0DHERvSc_9P_FV31s6HpMe9swypgthv4a8VAYQ4dKzpBjn8NJZS6CMuqz/exec",   // same for every block
+    BLOCK_NAME: "Whispers of Trees comparison",                                // ← change per block (shows in email & WhatsApp)
+
+    EYEBROW:  "Get in touch",
+    TITLE_1:  "Connect with Us for",
+    TITLE_2:  "Your Next Project",                     // second line, in light weight
+    INTRO:    "Share your details through the form and our team will get back to you shortly. You can also call us on 9120 825 825.",
+
+    IMAGE:       "https://static.wixstatic.com/media/a3d7d9_1dff629581ec4cb6be68b0f7bb496129~mv2.jpeg/v1/fill/w_960,h_1000,al_c,q_80,enc_auto/team.jpeg",
+    IMAGE_TITLE_1: "Consult, Curate,",
+    IMAGE_TITLE_2: "Liquidate",
+    IMAGE_TEXT:    "Real estate sales & marketing mandate firm in Bengaluru.",
+    SHOW_IMAGE:    true,       // false = hides the photo
+
+    SUBJECT_LABEL:       "Consultation",
+    SUBJECT_PLACEHOLDER: "What would you like to know about?",
+    MESSAGE_LABEL:       "Message",
+    MESSAGE_PLACEHOLDER: "Tell us a little more",
+
+    BUTTON: "Submit",
+    THANKS: "Thank you! Our team will get in touch with you shortly.",
+    COUNTRY_CODE: "+91",
+    WHATSAPP_NUMBER: "919120825825",    // "Chat on WhatsApp" button (also used if sending fails)
+    WHATSAPP_BUTTON: "Chat on WhatsApp",
+    ANIMATE: true,                      // false = turns all animations off
+  };
+  const root = document.getElementById("kfHost").attachShadow({mode:"open"});
+  root.appendChild(document.getElementById("kfTpl").content.cloneNode(true));
+
+(function(){
+  const $ = id => root.getElementById(id);
+  const set = (id, v) => { $(id).textContent = v; };
+  set("eb", FORM.EYEBROW); set("t1", FORM.TITLE_1); set("t2", FORM.TITLE_2); set("intro", FORM.INTRO);
+  set("i1", FORM.IMAGE_TITLE_1); set("i2", FORM.IMAGE_TITLE_2); set("itext", FORM.IMAGE_TEXT);
+  set("sl", FORM.SUBJECT_LABEL); set("ml", FORM.MESSAGE_LABEL);
+  $("subject").placeholder = FORM.SUBJECT_PLACEHOLDER; $("message").placeholder = FORM.MESSAGE_PLACEHOLDER;
+  set("btn", FORM.BUTTON); set("thx", FORM.THANKS); set("cc", FORM.COUNTRY_CODE);
+  $("bg").style.backgroundImage = "url('" + FORM.IMAGE + "')";
+  if (!FORM.SHOW_IMAGE) { $("photo").hidden = true; }
+
+  // Entrance animation: plays when the block scrolls into view
+  const wrap = $("wrap");
+  // Splits text into animated words ("m" mask, "b" blur) or letters ("ch").
+  // Each piece gets its own delay: start + index * step (seconds). Returns the next start time.
+  function split(el, mode, start, step){
+    const text = el.textContent.trim(); if (!text) return start;
+    el.textContent = ""; el.setAttribute("aria-label", text);
+    let host = el;
+    if (mode === "ch") { host = document.createElement("span"); el.appendChild(host); }
+    const parts = mode === "ch" ? Array.from(text) : text.split(/\s+/);
+    parts.forEach((p, i) => {
+      if (mode !== "ch" && i) host.appendChild(document.createTextNode(" "));
+      const w = document.createElement("span"), s = document.createElement("span");
+      w.className = "w " + mode; w.setAttribute("aria-hidden", "true");
+      s.textContent = p === " " ? "\u00a0" : p;
+      s.style.animationDelay = (start + i * step).toFixed(3) + "s";
+      w.appendChild(s); host.appendChild(w);
+    });
+    return start + parts.length * step;
+  }
+
+  if (FORM.ANIMATE) {
+    wrap.classList.add("anim");
+    split($("eb"), "ch", .1, .03);
+    let t = split($("t1"), "m", .2, .08);
+    split($("t2"), "m", t, .08);
+    split($("intro"), "b", .75, .018);
+    t = split($("i1"), "m", 1.05, .08);
+    split($("i2"), "m", t, .08);
+    split($("itext"), "b", 1.4, .03);
+    split($("thxTitle"), "m", .15, .1);
+    split($("thx"), "b", .4, .025);
+    Array.from($("f").children).forEach((c, i) => c.style.setProperty("--i", i));
+    const go = () => wrap.classList.add("in");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { go(); io.disconnect(); } }, { threshold: .15 });
+      io.observe(wrap);
+    } else go();
+  }
+
+  const f = $("f"), err = $("err"), btn = $("btn");
+
+  // WhatsApp chat: opens with a message saying which form it came from
+  set("waText", FORM.WHATSAPP_BUTTON);
+  function waLink(){
+    const n = (f.elements.first.value + " " + f.elements.last.value).trim();
+    const msg = "Hi Kanopy Ventures, I'm reaching out from your " + FORM.BLOCK_NAME + " form." +
+                (n ? " My name is " + n + "." : "") + " I'd like to know more.";
+    return "https://wa.me/" + FORM.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+  }
+  ["wa", "wa2"].forEach(id => {
+    $(id).href = waLink();
+    $(id).addEventListener("click", () => { $(id).href = waLink(); });
+  });
+  function fail(msg){
+    err.innerHTML = msg; err.hidden = false;
+    err.classList.remove("show"); void err.offsetWidth; err.classList.add("show");   // replay shake
+    btn.disabled = false; btn.textContent = FORM.BUTTON;
+  }
+
+  f.addEventListener("submit", function(ev){
+    ev.preventDefault(); err.hidden = true;
+    const el = f.elements;
+    const name = (el.first.value.trim() + " " + el.last.value.trim()).trim();
+    const digits = el.phone.value.replace(/\D/g, "");
+    const email = el.email.value.trim();
+    if (!el.first.value.trim()) return fail("Please enter your first name."), el.first.focus();
+    if (digits.length < 10) return fail("Please enter a valid phone number."), el.phone.focus();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please check your email address."), el.email.focus();
+
+    const phone = digits.length === 10 ? FORM.COUNTRY_CODE + " " + digits : el.phone.value.trim();
+    const data = new URLSearchParams();
+    data.set("block", FORM.BLOCK_NAME);
+    data.set("name", name);
+    data.set("phone", phone);
+    data.set("email", email);
+    data.set("subject", el.subject.value.trim());
+    data.set("message", el.message.value.trim());
+    data.set("website", el.website.value);
+    data.set("page", location.href);
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Sending…';
+
+    function attempt(){
+      const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 25000);
+      return fetch(FORM.SCRIPT_URL, { method: "POST", body: data, signal: ctrl.signal })
+        .then(r => r.json()).then(j => { clearTimeout(timer); if (!j || j.ok !== true) throw new Error("not saved"); });
+    }
+    attempt()
+      .catch(() => new Promise(r => setTimeout(r, 1500)).then(attempt))
+      .then(() => { f.hidden = true; $("done").hidden = false; })
+      .catch(() => {
+        const txt = encodeURIComponent("Hi Kanopy Ventures, I'm reaching out from your " + FORM.BLOCK_NAME + " form.\nName: " + name + "\nPhone: " + phone);
+        fail('Sorry, something went wrong. Please try again, or <a href="https://wa.me/' + FORM.WHATSAPP_NUMBER + '?text=' + txt + '" target="_blank" rel="noopener">send it on WhatsApp</a>.');
+      });
+  });
+})();
+})();
+</script>
 
 <section class="sources">
   <div class="wrap">
@@ -872,6 +1237,57 @@
   };
   once(list, function () { shown = true; pay(); });
   once(document.querySelector('.fut'), function () { futShown = true; fut(); });
+})();
+</script>
+<script>
+(function () {
+  // stacked-card labels for the sizes and RERA tables
+  document.querySelectorAll('#sizes .tbl-wrap, #rera .tbl-wrap').forEach(function (w) {
+    var heads = Array.from(w.querySelectorAll('thead th')).map(function (h) { return h.textContent; });
+    w.classList.add('stack-m'); w.classList.remove('reveal');
+    w.querySelectorAll('tbody tr').forEach(function (r) { r.querySelectorAll('td').forEach(function (td, i) { td.dataset.l = heads[i + 1]; }); });
+  });
+  // acre stage
+  var data = [], NS = 'http://www.w3.org/2000/svg';
+  document.querySelectorAll('.acre').forEach(function (a) { data.push([a.querySelector('figcaption > span').textContent, +a.dataset.n]); });
+  var stage = document.getElementById('stage'); if (!stage || !data.length) return;
+  document.getElementById('density').classList.add('has-stage');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var svg = document.getElementById('stSvg'), dots = [], base = data[0][1], max = 0;
+  data.forEach(function (d) { max = Math.max(max, d[1]); });
+  for (var i = 0; i < max; i++) {
+    var c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 'd' + (i >= base ? ' extra' : '')); c.setAttribute('r', 3.6);
+    c.style.setProperty('--i', i); svg.appendChild(c); dots.push(c);
+  }
+  function place(n) {
+    dots.forEach(function (c, i) {
+      var t = i * 2.39996, on = i < n, r = on ? 51 * Math.sqrt((i + .5) / max) : 78;
+      c.style.transform = 'translate(' + (r * Math.cos(t)).toFixed(2) + 'px,' + (r * Math.sin(t)).toFixed(2) + 'px)';
+      c.style.opacity = on ? 1 : 0;
+    });
+  }
+  var cur = 0, shownN = 0, raf, timer, auto = !reduce;
+  var tabs = document.getElementById('stTabs');
+  function show(k) {
+    cur = k; var name = data[k][0], n = data[k][1], from = shownN, t0 = null;
+    document.getElementById('stName').textContent = name;
+    document.getElementById('stMsg').innerHTML = k === 0 ? 'The most breathing room of all nine projects.' : '<b>' + (n - base) + ' more homes</b> on the same acre than Whispers of Trees (orange dots).';
+    cancelAnimationFrame(raf);
+    (function step(t) { if (t === undefined) { raf = requestAnimationFrame(step); return; } if (!t0) t0 = t; var p = reduce ? 1 : Math.min((t - t0) / 800, 1); shownN = Math.round(from + (n - from) * p); document.getElementById('stNum').textContent = shownN; if (p < 1) raf = requestAnimationFrame(step); })();
+    place(n);
+    Array.from(tabs.children).forEach(function (b, i) { b.classList.remove('auto'); b.setAttribute('aria-pressed', i === k); if (i === k && auto) { void b.offsetWidth; b.classList.add('auto'); } });
+    var p = document.getElementById('stPulse'); p.classList.remove('go'); void p.getBoundingClientRect(); p.classList.add('go');
+  }
+  function play() { clearInterval(timer); if (auto) timer = setInterval(function () { show((cur + 1) % data.length); }, 2800); }
+  data.forEach(function (d, k) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = d[0];
+    b.onclick = function () { auto = false; clearInterval(timer); show(k); }; tabs.appendChild(b);
+  });
+  place(0);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { show(cur); play(); } else clearInterval(timer);
+  }, { threshold: .3 }).observe(stage);
+  else show(0);
 })();
 </script>
 </body>
