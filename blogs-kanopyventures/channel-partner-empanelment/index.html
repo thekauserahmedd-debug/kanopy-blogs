@@ -566,6 +566,41 @@ input:focus,textarea:focus{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(23
 .top .btn.apply,.top a.apply{background:var(--gold2)!important;color:var(--deep)!important}
 .top .btn.apply:hover{background:var(--cream)!important}
 .btn.wa:hover{background:var(--cream)}
+
+.morebtn{display:none}
+@media (max-width:700px){
+  .s{padding:48px 0!important}
+  .head h2{font-size:28px!important;line-height:1.1}
+  .head p{font-size:15px}
+  .hero2{min-height:0!important;padding-top:104px!important;padding-bottom:36px}
+  .f .morebtn{margin:6px 0 22px}
+  .hero2 .pc{display:none}
+  .hero2 .lead,.hero2 p{font-size:16px}
+  .netsec{padding:40px 0!important}
+  .netsec .stats{display:none}
+  .calc .split{display:none}
+  .calc .cres div:not(.big2){padding:10px 12px}
+  .cnote{display:none}
+  #payout .track,#payout .big{display:none}
+  .steps5{gap:8px!important}
+  .steps5 .st{padding:12px 14px!important}
+  .steps5 .st p{display:none}
+  .terms:not(.open) .term:nth-child(n+3){display:none}
+  .why{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 14px;-webkit-overflow-scrolling:touch}
+  .why>*{flex:0 0 76%;scroll-snap-align:start}
+  .how{display:grid!important;grid-template-columns:1fr 1fr;gap:18px 14px}
+  .how .hs{padding:0!important}
+  .how .hs p{font-size:13px}
+  .applygrid .next{display:none}
+  .f:not(.openx) .optx{display:none}
+  .faq .box:not(.open) details:nth-of-type(n+6){display:none}
+  .callfab{display:none!important}
+  .wafab{width:48px;height:48px;right:14px;bottom:14px}
+  .wafab svg{width:24px;height:24px}
+  .morebtn{display:block;width:100%;margin:12px 0 0;padding:13px 16px;border-radius:12px;border:1.5px dashed var(--moss);background:transparent;color:var(--forest);font:700 14px var(--sans);cursor:pointer}
+  #payout .morebtn{border-color:rgba(232,213,181,.5);color:var(--cream)}
+  .foot{padding:28px 0}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
@@ -1083,5 +1118,18 @@ input:focus,textarea:focus{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(23
 })();
 
 </script>
-</body>
+<script>
+(function(){
+  function btn(t){var b=document.createElement('button');b.type='button';b.className='morebtn';b.textContent=t;return b}
+  function toggle(el,b,cls,more,less){b.addEventListener('click',function(){var o=el.classList.toggle(cls);b.textContent=o?less:more;b.setAttribute('aria-expanded',o)});b.setAttribute('aria-expanded','false')}
+  var terms=document.querySelector('.terms');
+  if(terms){var b1=btn('See all payout terms');terms.parentNode.insertBefore(b1,terms.nextSibling);toggle(terms,b1,'open','See all payout terms','Show fewer terms')}
+  var f=document.querySelector('form.f');
+  if(f){var fs=f.querySelectorAll('fieldset.fs');
+    if(fs.length>=4){fs[2].classList.add('optx');fs[3].classList.add('optx');
+      var b2=btn('Add optional details: sales, marketing help, team');fs[2].parentNode.insertBefore(b2,fs[2]);toggle(f,b2,'openx','Add optional details: sales, marketing help, team','Hide optional details')}}
+  var box=document.querySelector('.faq .box');
+  if(box&&box.querySelectorAll('details').length>5){var b3=btn('Show more questions');box.parentNode.insertBefore(b3,box.nextSibling);toggle(box,b3,'open','Show more questions','Show fewer questions')}
+})();
+</script></body>
 </html>
