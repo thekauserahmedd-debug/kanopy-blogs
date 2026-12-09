@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://blogs.kanopyventures.com/sitemap.xml
+Sitemap: https://projects.kanopyventures.com/sitemap.xml
