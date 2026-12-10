@@ -27,7 +27,24 @@ a{color:#5b3b58;font-weight:700}
 .tbc{background:#fff6d6;padding:1px 6px;border-radius:5px}
 footer{margin:60px 0 40px;font-size:13px;color:#6e566b}
 </style>
-<link rel="apple-touch-icon" href="/apple-touch-icon.png"><script src="/favicon-anim.js" defer></script></head>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"><script src="/favicon-anim.js" defer></script><!-- kv-analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSLGWJGX6B"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-ZSLGWJGX6B');
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href');
+  if(/wa\.me|api\.whatsapp\.com\/send\?phone/.test(h))gtag('event','whatsapp_click',{page_path:location.pathname});
+  else if(/^tel:/.test(h))gtag('event','call_click',{page_path:location.pathname});
+},true);
+document.addEventListener('submit',function(e){
+  var f=e.target;if(f.checkValidity&&!f.checkValidity())return;
+  gtag('event','lead_form_submit',{page_path:location.pathname,form_id:f.getAttribute('id')||''});
+},true);
+</script>
+<!-- /kv-analytics -->
+</head>
 <body>
 <header><div class="w"><a href="https://www.kanopyventures.com/"><img src="/channel-partner-empanelment/img/kanopy-logo-dark.svg" alt="Kanopy Ventures" width="1563" height="625"></a><a class="b" href="/channel-partner-empanelment/">Back to onboarding</a></div></header>
 <main class="w">
@@ -36,6 +53,9 @@ footer{margin:60px 0 40px;font-size:13px;color:#6e566b}
 
 <h2>Who we are</h2>
 <p>Kanopy Ventures LLP, Bengaluru. Contact us at <a href="mailto:hello@kanopyventures.com">hello@kanopyventures.com</a> or on WhatsApp at <a href="https://wa.me/919120825825">9120 825 825</a>.</p>
+
+<h2 id="analytics">Website analytics</h2>
+<p>We use Google Analytics to see which pages are visited and when someone taps call or WhatsApp or sends a form. Google sets cookies and receives technical details such as your device, browser and approximate location. We do not send Google your name, phone number or email. You can block these cookies in your browser settings.</p>
 
 <h2>What we collect</h2>
 <p>When you ask to be onboarded as a channel partner we collect: your name, firm name, mobile number, RERA registration number, office address and location, official email, official WhatsApp number, details of team members you choose to add, the optional details you share about how you sell, and your consent choices.</p>
