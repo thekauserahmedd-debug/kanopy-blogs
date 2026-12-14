@@ -139,6 +139,12 @@ ul.tick small{display:block;color:var(--soft);font-size:14px}
 .lp p{color:var(--soft);font-size:15.5px}
 .docs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px;padding:0;list-style:none}
 .docs li{border:1px solid var(--gold);padding:5px 12px;font-size:14px;background:var(--bg)}
+.wm{position:relative}
+.wm::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Cg transform='rotate(-24 180 110)' font-family='Georgia,serif' font-size='15'%3E%3Ctext x='18' y='118' fill='%23ffffff' fill-opacity='.34'%3EPrivate proposal - Janab Liyakat Ali - Kanopy%3C/text%3E%3Ctext x='17' y='117' fill='%232f261f' fill-opacity='.16'%3EPrivate proposal - Janab Liyakat Ali - Kanopy%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:360px 220px;z-index:2}
+.plan>.wm{display:inline-block}
+@media(min-width:600px){.plan>.wm{display:block}}
+img,video{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+@media print{body{display:none!important}}
 .arrive{margin:0}
 .full{margin:0;position:relative;overflow:hidden}
 .full img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
@@ -283,7 +289,7 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
    <div class="sub">Thirty-two private villas on your two acres, Sy No 45/1, off Kannur Main Road</div>
   </div>
   <figure class="h-img" style="margin:0">
-   <div class="frame"><div class="clip"><img src="images/windsor-grove-elevation.webp" alt="Front elevation of a Windsor Grove villa: three storeys in ivory plaster with stone cladding, wood louvres, glass balconies, a rooftop pergola and a two-car porch" width="1024" height="1536" fetchpriority="high"></div></div>
+   <div class="frame"><div class="clip wm"><img src="images/windsor-grove-elevation.webp" alt="Front elevation of a Windsor Grove villa: three storeys in ivory plaster with stone cladding, wood louvres, glass balconies, a rooftop pergola and a two-car porch" width="1024" height="1536" fetchpriority="high" draggable="false"></div></div>
    <figcaption class="cap">Indicative villa elevation, G+2, about 3,000 sq ft</figcaption>
   </figure>
   <div class="h-b">
@@ -305,14 +311,14 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
 </header>
 
 <section class="arrive" aria-label="The entrance">
- <figure class="full" id="arr"><img src="images/windsor-grove-entrance.jpg" alt="The Windsor Grove entrance: a stone and teak gateway with a glass security lounge, a paved drive and villas beyond" width="1600" height="900" loading="lazy"><figcaption>The north entrance: stone and teak gateway, glass security lounge, paved drive</figcaption></figure>
+ <figure class="full wm" id="arr"><img src="images/windsor-grove-entrance.jpg" alt="The Windsor Grove entrance: a stone and teak gateway with a glass security lounge, a paved drive and villas beyond" width="1600" height="900" loading="lazy" draggable="false"><figcaption>The north entrance: stone and teak gateway, glass security lounge, paved drive</figcaption></figure>
 </section>
 
 <section class="band" id="walk">
  <div class="w">
   <h2>Walk through Windsor Grove</h2>
   <p class="lede">From the north entrance, down the lane, past the villas and along the green walk, ending on the master plan. Tap for sound.</p>
-  <div class="vid"><video id="wv" src="images/windsor-grove-walkthrough.mp4" poster="images/windsor-grove-walkthrough-poster.jpg" controls muted loop playsinline preload="metadata" width="1280" height="720"></video></div>
+  <div class="vid"><div class="wm"><video id="wv" src="images/windsor-grove-walkthrough.mp4" poster="images/windsor-grove-walkthrough-poster.jpg" controls controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback muted loop playsinline preload="metadata" width="1280" height="720"></video></div></div>
   <p class="cap">Artistic walkthrough, about 40 seconds.</p>
  </div>
 </section>
@@ -329,7 +335,7 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
  <div class="w">
   <h2>The estate</h2>
   <p class="lede">A gated lane of 32 villas, a clubhouse, a court, a children's garden and a green belt with a walking path along the boundary. Your 11 villas are spread through both rows, not set aside in a corner.</p>
-  <div class="plan" id="plan"><img src="images/windsor-grove-master-plan.webp" alt="Master plan of Windsor Grove: 16 villas along the top and 16 along the bottom of a central lane, a clubhouse and court at the left end, a play area and garden, a green belt with a path along the top boundary, and a gated entrance at the bottom" width="1774" height="887" loading="lazy"></div>
+  <div class="plan" id="plan"><div class="wm"><img src="images/windsor-grove-master-plan-v2.webp" alt="Master plan of Windsor Grove: 16 villas along the top and 16 along the bottom of a central lane, a clubhouse and court at the left end, a play area and garden, a green belt with a path along the top boundary, and the gated north entrance at the bottom" width="1774" height="887" loading="lazy" draggable="false"></div></div>
   <p class="swipe">Swipe the plan sideways to see the whole estate.</p>
   <p class="cap">Indicative master plan. The final layout comes from our architect and the approving authority.</p>
   <div class="keys">
@@ -338,7 +344,7 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
    <div><b>3,000 sq ft</b><span>per villa, Ground + 2</span></div>
    <div><b>≈ 1.1×</b><span>built area to land area</span></div>
   </div>
-  <figure class="gw"><img src="images/windsor-grove-green-walk.jpg" alt="The green walk at Windsor Grove: a shaded gravel path between flowering plants, trees and the stone boundary wall, beside the villas" width="1600" height="900" loading="lazy"><figcaption>The green walk along the boundary, shaded by trees and frangipani</figcaption></figure>
+  <figure class="gw"><span class="wm" style="display:block"><img src="images/windsor-grove-green-walk.jpg" alt="The green walk at Windsor Grove: a shaded gravel path between flowering plants, trees and the stone boundary wall, beside the villas" width="1600" height="900" loading="lazy" draggable="false"></span><figcaption>The green walk along the boundary, shaded by trees and frangipani</figcaption></figure>
   <div class="tbl"><table class="stack">
    <thead><tr><th>Item</th><th>Proposal</th><th>Notes</th></tr></thead>
    <tbody id="spec"></tbody>
@@ -740,6 +746,10 @@ if('IntersectionObserver' in window && motion){
  setTimeout(()=>targets.forEach(el=>el.classList.add('in')),20000);
 }
 
+/* keep the media in the page: no right-click save, dragging or save and print shortcuts */
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('img,video'))e.preventDefault()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[spu]$/i.test(e.key))e.preventDefault()});
 /* play the walkthrough while it is on screen */
 {
  const v=$('#wv');
