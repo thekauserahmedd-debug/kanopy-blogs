@@ -4,188 +4,214 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Sy No 45/1 villa proposal</title>
-<meta name="claude:search" content="A joint development proposal for a 2-acre residential land parcel, showing the landowner's share of finished villas and what it is worth. It has an indicative villa site plan, a share calculator with sliders, a who-does-what table, the approval timeline, proposed safeguards and answers to common landowner worries. Set on a light ivory and sand ground with olive, rose and taupe with a serif headline face. Similar to a JDA term sheet or a real estate development pitch.">
+<title>Windsor Grove proposal</title>
+<meta name="claude:search" content="A private joint development proposal for Windsor Grove, a gated community of 32 villas on a 2-acre plot, addressed to the landowner. It shows a villa elevation render, a master plan, a calculator of the landowner's share, who does what, the approval timeline, safeguards and answers to common worries. Set in ivory, sand, olive, rose and taupe with an elegant serif face, like a luxury real estate brochure or JDA term sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
---bg:light-dark(#f4ede4,#1d1813);
---ink:light-dark(#3b2c22,#f1e8dd);
---soft:light-dark(#76604f,#bfae9d);
---line:light-dark(#e0d2c2,#3a3028);
---zone:light-dark(#e6d8c7,#27201a);
---soil:light-dark(#76593f,#3a2c22);
---sand:#e6d8c7;
---or:#b8898a;
---or2:light-dark(#94606a,#dcaeb0);
---ol:light-dark(#6f7358,#9da081);
---road:light-dark(#cdbfae,#4a4039);
---park:light-dark(#a3a68a,#5d6049);
-}
-:root[data-theme]{color-scheme:light}
+--bg:#f6f0e7;--ink:#2f261f;--soft:#6f5f51;--line:#ddcfbe;--zone:#ece2d4;
+--ol:#5d6146;--rose:#b98a8b;--rose2:#8f5f66;--gold:#b39a7e;--road:#cdbfae}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.08;margin:0}
-h1{font-size:clamp(36px,5vw,56px);font-weight:600;line-height:1.05}
-h2{font-size:clamp(30px,3.6vw,42px);font-weight:600;margin-bottom:10px}
-h3{font-size:22px;font-weight:700;margin-bottom:6px}
-p{margin:0 0 12px;max-width:68ch}
-.band{padding-block:clamp(32px,4.5vw,68px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif;overflow-x:clip}
+b,strong{font-weight:500}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.05;margin:0;color:var(--ink)}
+h2{font-size:clamp(34px,4.2vw,50px);margin-bottom:14px}
+h3{font-size:24px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 14px;max-width:66ch}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,110px);padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
 .w{max-width:1240px;margin:0 auto}
-.lede{color:var(--soft);font-size:18px;max-width:62ch}
-.small{font-size:13.5px;color:var(--soft)}
-.note{font-size:13.5px;color:var(--soft);margin-top:10px}
-
-/* hero */
-.hero{background:var(--zone);color:var(--ink)}
-.hero .lede{color:var(--soft)}
-.hero .top{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft);margin-bottom:18px}
-.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
-.figs div{border-top:2px solid #a3896f;padding-top:10px}
-.figs b{display:block;font:700 clamp(24px,2.8vw,34px)/1.1 'Cormorant Garamond',Georgia,serif;color:#f4ede4}
-.figs b.o{color:var(--or)}
-.figs span{font-size:13.5px;color:var(--soft)}
-#plan{width:100%;height:auto;display:block}
-@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
-
-nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
-nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:999px}
-nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--zone);outline:none}
-@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
-
-/* map of his questions */
-.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:18px}
-.qs a{background:var(--bg);padding:14px 16px;color:var(--ink);text-decoration:none;display:block}
-.qs a:hover{background:var(--zone)}
-.qs b{display:block;font-weight:600}
-.qs span{font-size:13.5px;color:var(--soft)}
-
-/* calculator */
+.lede{color:var(--soft);font-size:18.5px;max-width:60ch}
+.small,.note{font-size:14px;color:var(--soft)}
+.note{margin-top:14px}
+.it{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;color:var(--rose2)}
+.rule{width:64px;height:1px;background:var(--gold);margin:18px 0 22px}
 .zone{background:var(--zone)}
-.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);margin-top:22px}
-@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
-.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-top:18px}
-.ctl label output{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;color:var(--or2)}
-input[type=range]{width:100%;height:44px;accent-color:var(--or)}
-input[type=number]{font:16px Inter,sans-serif;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
-input:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-button{font:600 14.5px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.out{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.5vw,28px)}
-.big{font:700 clamp(40px,6vw,64px)/1 'Cormorant Garamond',Georgia,serif;color:var(--or2);margin:6px 0 4px}
-.rows{margin-top:16px;border-top:1px solid var(--line)}
-.rows div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
-.rows span:last-child{font-weight:600;text-align:right}
-.split{margin-top:20px}
-.bar{display:flex;height:44px;border-radius:8px;overflow:hidden;font-size:13.5px;font-weight:600}
-.bar div{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
-.b1{background:var(--or);color:#3b2c22}.b2{background:var(--ol);color:#f4ede4}.b3{background:var(--road);color:var(--ink)}
 
-/* scenarios */
-.sc{margin-top:22px;display:grid;gap:10px}
-.sc .r{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center}
-.sc .t{font-size:14.5px}
-.sc .t b{display:block}
-.sc .track{background:var(--zone);border-radius:6px}
-.sc .fill{background:var(--or);height:36px;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-weight:700;color:#3b2c22;white-space:nowrap}
+.bar0{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px max(5vw,18px);border-bottom:1px solid var(--line)}
+.mark{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.mark small{display:block;font:400 11.5px Jost,sans-serif;letter-spacing:.3em;color:var(--soft);margin-top:2px}
+.bar0 .small{text-align:right}
+
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(56px,9vw,112px);letter-spacing:.02em;line-height:.95;margin:6px 0 4px}
+.hero .sub{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,2.4vw,28px);color:var(--soft);line-height:1.3;max-width:28ch}
+.worth{margin-top:30px;padding:26px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.worth .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(48px,6vw,72px);line-height:1;color:var(--ol)}
+.worth .t{color:var(--soft);font-size:15.5px;margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.figs b{display:block;font:500 clamp(26px,3vw,38px)/1.1 'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+.figs span{font-size:14px;color:var(--soft)}
+.frame{padding:14px;border:1px solid var(--gold)}
+.frame img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.cap{font-size:13.5px;color:var(--soft);margin-top:10px;text-align:center}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}.frame img{aspect-ratio:4/5}}
+
+nav.scroll{display:flex;justify-content:center;gap:4px;padding:8px max(5vw,18px);border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;letter-spacing:.04em;padding:12px 14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--rose2);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+@media(max-width:1100px){nav.scroll{justify-content:flex-start}}
+
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.qs a{background:var(--bg);padding:18px 20px;color:var(--ink);text-decoration:none;display:block}
+.qs a:hover{background:var(--zone)}
+.qs b{display:block;font:600 21px/1.2 'Cormorant Garamond',Georgia,serif}
+.qs span{font-size:14px;color:var(--soft)}
+
+.plan{margin-top:30px;padding:14px;border:1px solid var(--gold);background:var(--bg)}
+.plan img{width:100%;height:auto}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.keys div{border-top:1px solid var(--gold);padding-top:12px}
+.keys b{display:block;font:500 32px/1.1 'Cormorant Garamond',Georgia,serif}
+.keys span{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.tbl{overflow-x:auto;margin-top:24px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 18px 'Cormorant Garamond',Georgia,serif;border-bottom:1px solid var(--gold)}
+td:first-child{font-weight:500}
+
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+@media(max-width:880px){.calc{grid-template-columns:minmax(0,1fr)}}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:400;margin-top:20px}
+.ctl label output{font:600 20px 'Cormorant Garamond',Georgia,serif;color:var(--rose2)}
+input[type=range]{width:100%;height:44px;accent-color:var(--ol)}
+input[type=number]{font:16px Jost,sans-serif;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--rose2);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+button{font:400 14.5px Jost,sans-serif;letter-spacing:.03em;min-height:44px;padding:8px 16px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ol);color:var(--bg);border-color:var(--ol)}
+.out{background:var(--bg);border:1px solid var(--gold);padding:clamp(20px,3vw,34px)}
+.big{font:500 clamp(48px,6.5vw,76px)/1 'Cormorant Garamond',Georgia,serif;color:var(--ol);margin:6px 0 4px}
+.rows{margin-top:18px;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.rows span:last-child{font-weight:500;text-align:right}
+.split{margin-top:22px}
+.sbar{display:flex;height:42px;overflow:hidden;font-size:13.5px}
+.sbar div{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.b1{background:var(--rose);color:#2f261f}.b2{background:var(--ol);color:#f6f0e7}.b3{background:var(--road);color:var(--ink)}
+.sc{margin-top:24px;display:grid;gap:12px}
+.sc .r{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px;align-items:center}
+.sc .t{font-size:15px}
+.sc .t b{display:block;font:600 20px 'Cormorant Garamond',Georgia,serif}
+.sc .track{background:var(--zone)}
+.sc .fill{background:var(--rose);height:38px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-weight:500;color:#2f261f;white-space:nowrap}
 @media(max-width:560px){.sc .r{grid-template-columns:minmax(0,1fr)}}
 
-/* responsibilities */
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,56px);margin-top:26px}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-.col h3{padding-bottom:10px;border-bottom:3px solid var(--ol)}
-.col.k h3{border-color:var(--or)}
+.col h3{padding-bottom:12px;border-bottom:1px solid var(--gold)}
 ul.tick{list-style:none;margin:0;padding:0}
-ul.tick li{padding:11px 0 11px 30px;border-bottom:1px solid var(--line);position:relative}
-ul.tick li::before{content:"";position:absolute;left:4px;top:18px;width:12px;height:12px;border-radius:3px;background:var(--ol)}
-.col.k ul.tick li::before{background:var(--or)}
-ul.tick small{display:block;color:var(--soft);font-size:13.5px}
+ul.tick li{padding:13px 0 13px 28px;border-bottom:1px solid var(--line);position:relative}
+ul.tick li::before{content:"";position:absolute;left:4px;top:22px;width:8px;height:8px;transform:rotate(45deg);background:var(--ol)}
+.col.k ul.tick li::before{background:var(--rose)}
+ul.tick small{display:block;color:var(--soft);font-size:14px}
 
-/* road */
-.road{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:18px}
-@media(max-width:860px){.road{grid-template-columns:minmax(0,1fr)}}
+.road{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:20px}
+@media(max-width:880px){.road{grid-template-columns:minmax(0,1fr)}}
 #roadsvg{width:100%;height:auto}
 
-/* timeline */
-ol.steps{list-style:none;margin:22px 0 0;padding:0;counter-reset:s;display:grid;gap:0}
-ol.steps li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
-ol.steps li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--ol);color:var(--bg);display:grid;place-items:center;font:700 15px 'Cormorant Garamond',Georgia,serif}
-ol.steps li.go::before{background:var(--or);color:#3b2c22}
-ol.steps .dur{font-weight:600;white-space:nowrap;color:var(--or2)}
-ol.steps p{margin:2px 0 0;color:var(--soft);font-size:15px}
-@media(max-width:560px){ol.steps li{grid-template-columns:44px minmax(0,1fr)}ol.steps .dur{grid-column:2}}
+ol.steps{list-style:none;margin:26px 0 0;padding:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+ol.steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:600 20px 'Cormorant Garamond',Georgia,serif;color:var(--ol)}
+ol.steps li.go::before{background:var(--ol);color:var(--bg);border-color:var(--ol)}
+ol.steps .dur{white-space:nowrap;color:var(--rose2);font-weight:500}
+ol.steps p{margin:2px 0 0;color:var(--soft);font-size:15.5px}
+@media(max-width:560px){ol.steps li{grid-template-columns:52px minmax(0,1fr)}ol.steps .dur{grid-column:2}}
 
-/* safeguards */
-.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(14px,2vw,24px);margin-top:20px}
-.sg div{padding-top:12px;border-top:2px solid var(--ol)}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(18px,3vw,34px);margin-top:26px}
+.sg div{padding-top:14px;border-top:1px solid var(--gold)}
 .sg p{font-size:15.5px;color:var(--soft)}
 
-/* faq */
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;padding:16px 0;font-weight:700;font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";font-size:24px;line-height:1;color:var(--or2)}
+summary{cursor:pointer;padding:18px 0;font:600 23px/1.25 'Cormorant Garamond',Georgia,serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 26px/1 Jost,sans-serif;color:var(--rose2)}
 details[open] summary::after{content:"–"}
 details p{color:var(--soft)}
 
-/* compare */
-.tbl{overflow-x:auto;margin-top:18px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:'Cormorant Garamond',Georgia,serif;font-size:14.5px}
-td:nth-child(2){font-weight:600}
-
-/* closing */
-.close{background:var(--zone);color:var(--ink)}
-.close p{color:var(--soft)}
-.close ol{margin:14px 0 0;padding-left:22px;max-width:68ch}
-.close li{margin-bottom:8px}
-.close .small{color:var(--soft)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.close{text-align:center}
+.close .w{max-width:760px}
+.close p{margin-inline:auto}
+.close ol{text-align:left;margin:18px auto 0;padding-left:22px;max-width:60ch}
+.close li{margin-bottom:10px}
+.close .rule{margin-inline:auto}
+footer{border-top:1px solid var(--line);padding:30px max(5vw,18px);text-align:center}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:500;color:var(--soft)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<header class="band hero">
- <div class="w">
-  <div class="top"><span>Proposal for Janab Liyakat Ali</span><span>Sy No 45/1 · off Kannur Main Road, Bengaluru North</span><span>From Kanopy · Preliminary, for discussion</span></div>
-  <div class="hgrid">
-   <div>
-    <h1>Your 2 acres can become about ₹33.6 crore of finished villas</h1>
-    <p class="lede" style="margin-top:16px">You keep 35% of everything we build: about 11 of 32 villas, finished to the same standard as the ones we sell. Kanopy pays for the construction, approvals, roads and amenities. Your part is to bring a clear title, settled cases and a 30 ft road.</p>
-    <div class="figs">
-     <div><b class="o">35%</b><span>of built area is yours</span></div>
-     <div><b>≈ 11</b><span>villas of 3,000 sq ft</span></div>
-     <div><b>₹0</b><span>you spend on construction</span></div>
-    </div>
+<div class="bar0">
+ <div class="mark">Windsor Grove<small>by Kanopy</small></div>
+ <div class="small">Private proposal<br>for discussion</div>
+</div>
+
+<header class="band">
+ <div class="w hero">
+  <div>
+   <div class="it">A private proposal for Janab Liyakat Ali</div>
+   <h1>Windsor Grove</h1>
+   <div class="sub">Thirty-two private villas on your two acres, Sy No 45/1, off Kannur Main Road</div>
+   <div class="worth">
+    <div class="n">₹33.6 crore</div>
+    <div class="t">The value of your share of finished villas at today's prices. You keep 35% of everything we build, to the same standard as the villas we sell. Kanopy pays for construction, approvals, roads and amenities.</div>
    </div>
-   <svg id="plan" viewBox="-14 -64 1010 494" role="img" aria-label="Indicative site plan of Sy No 45/1: 32 villas in two rows along an internal road, with the landowner's villas marked in orange"></svg>
+   <div class="figs">
+    <div><b>35%</b><span>of built area is yours</span></div>
+    <div><b>≈ 11 villas</b><span>of 3,000 sq ft each</span></div>
+    <div><b>₹0</b><span>you spend on building</span></div>
+   </div>
   </div>
+  <figure style="margin:0">
+   <div class="frame"><img src="images/windsor-grove-elevation.webp" alt="Front elevation of a Windsor Grove villa: three storeys in ivory plaster with stone cladding, wood louvres, glass balconies, a rooftop pergola and a two-car porch" width="1024" height="1536"></div>
+   <figcaption class="cap">Indicative villa elevation, G+2, about 3,000 sq ft</figcaption>
+  </figure>
  </div>
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#money">Your money</a><a href="#plan-s">The plan</a><a href="#roles">Who does what</a><a href="#road">The road</a><a href="#time">Timeline</a><a href="#safe">Safeguards</a><a href="#worries">Your worries</a><a href="#compare">Compare offers</a><a href="#next">Next steps</a>
+ <a href="#estate">The estate</a><a href="#money">Your share</a><a href="#roles">Who does what</a><a href="#road">The road</a><a href="#time">Timeline</a><a href="#safe">Safeguards</a><a href="#worries">Your questions</a><a href="#compare">Compare offers</a><a href="#next">Next steps</a>
 </nav>
 
 <section class="band">
  <div class="w">
-  <h2>Every question you asked is answered on this page</h2>
-  <p class="lede">You asked for seven things. Here is where each one is.</p>
+  <h2>Every point you raised, answered here</h2>
+  <p class="lede">You asked for seven things before deciding. Each one has its own section below.</p>
   <div class="qs" id="qs"></div>
  </div>
 </section>
 
-<section class="band zone" id="money">
+<section class="band zone" id="estate">
  <div class="w">
-  <h2>What you get, in villas and in rupees</h2>
-  <p class="lede">Move the sliders. The share is fixed at 35% of the total built-up area. The villa count and price are the two things the market and the approvals will decide.</p>
+  <h2>The estate</h2>
+  <p class="lede">A gated lane of 32 villas, a clubhouse, a court, a children's garden and a green belt with a walking path along the boundary. Your 11 villas are spread through both rows, not set aside in a corner.</p>
+  <div class="plan"><img src="images/windsor-grove-master-plan.webp" alt="Master plan of Windsor Grove: 16 villas along the top and 16 along the bottom of a central lane, a clubhouse and court at the left end, a play area and garden, a green belt with a path along the top boundary, and a gated entrance at the bottom" width="1774" height="887" loading="lazy"></div>
+  <p class="cap">Indicative master plan. The final layout comes from our architect and the approving authority.</p>
+  <div class="keys">
+   <div><b>2 acres</b><span>476 × 170 ft, Sy No 45/1</span></div>
+   <div><b>30–35</b><span>villas, 32 in the expected case</span></div>
+   <div><b>3,000 sq ft</b><span>per villa, Ground + 2</span></div>
+   <div><b>36 months</b><span>to build, from launch</span></div>
+  </div>
+  <div class="tbl"><table class="stack">
+   <thead><tr><th>Item</th><th>Proposal</th><th>Notes</th></tr></thead>
+   <tbody id="spec"></tbody>
+  </table></div>
+  <p class="note">The earlier summary also listed a cricket pitch. On 2 acres with 30–35 villas that may not fit alongside the other amenities; we will confirm it in the final layout rather than promise it now.</p>
+ </div>
+</section>
+
+<section class="band" id="money">
+ <div class="w">
+  <h2>Your share, in villas and in rupees</h2>
+  <p class="lede">Move the sliders. Your share is fixed at 35% of the total built-up area. The villa count and the selling price are the two things the approvals and the market will decide.</p>
   <div class="calc">
    <div class="ctl">
     <label for="v">Villas approved <output id="vo"></output></label>
@@ -204,41 +230,29 @@ td:nth-child(2){font-weight:600}
    <div class="out" aria-live="polite">
     <div class="small">Market value of your share at completion</div>
     <div class="big" id="val"></div>
-    <div id="valsub"></div>
+    <div id="valsub" class="small"></div>
     <div class="rows" id="rows"></div>
     <div class="split">
      <div class="small" style="margin-bottom:6px">Where the total sales go</div>
-     <div class="bar" id="bar"></div>
+     <div class="sbar" id="bar"></div>
     </div>
    </div>
   </div>
 
-  <h3 style="margin-top:44px">Even in the careful case, your share stays above ₹28 crore</h3>
+  <h3 style="margin-top:56px">Even in the careful case, your share stays above ₹28 crore</h3>
   <div class="sc" id="sc"></div>
-  <p class="note">All values are estimates at today's prices, for discussion. Your villas are real property: you can keep them, rent them or sell them when you choose. Villa size is taken as 3,000 sq ft (G+2) for every unit.</p>
+  <p class="note">All values are estimates at today's prices, for discussion. Your villas are real property: you can keep them, rent them or sell them when you choose. Every villa is taken as 3,000 sq ft (G+2).</p>
 
-  <h3 style="margin-top:40px">Why 35% is a fair share</h3>
+  <h3 style="margin-top:48px">Why 35% is a fair share</h3>
   <p>Kanopy puts in around ₹4,500 per sq ft built, all-in: construction, roads, clubhouse, power, water, sewage plant, approvals and finance. At 32 villas that is about ₹43 crore of our own money, at risk for nearly four years before the last villa sells. Your land is your investment; our money, our work and the risk are ours. We think 35% of built-up area, with the case costs funded upfront, is a fair balance between the two.</p>
   <p class="note">The earlier summary report quoted ₹80–85 crore as development cost and ₹105–110 crore as sales for 35 villas. That cost figure included the value of your share. Split out at 35 villas: your share about ₹36.75 crore plus Kanopy's spend about ₹47 crore makes about ₹84 crore, which matches.</p>
- </div>
-</section>
-
-<section class="band" id="plan-s">
- <div class="w">
-  <h2>The plan: a gated community of 30–35 villas</h2>
-  <p class="lede">The drawing at the top is an indicative layout, to show how 32 villas fit. The final layout comes from our architect and the approving authority.</p>
-  <div class="tbl"><table class="stack">
-   <thead><tr><th>Item</th><th>Proposal</th><th>Notes</th></tr></thead>
-   <tbody id="spec"></tbody>
-  </table></div>
-  <p class="note">The earlier summary also listed a cricket pitch. On 2 acres with 30–35 villas that may not fit alongside the other amenities; we will confirm it in the final layout rather than promise it now.</p>
  </div>
 </section>
 
 <section class="band zone" id="roles">
  <div class="w">
   <h2>Who does what</h2>
-  <p class="lede">Kanopy starts building only after three things are done: the land is converted, the cases are settled, and the 30 ft road is in place, with the government check on that road and land showing nothing against it. Until then, nothing is sold and your land is not touched.</p>
+  <p class="lede">Kanopy starts building only after the land is converted, the cases are settled and the 30 ft road is in place, with the government check on that road and land showing nothing against it. Until then, nothing is sold and your land is not touched.</p>
   <div class="two">
    <div class="col"><h3>You, the landowner</h3><ul class="tick" id="lo"></ul></div>
    <div class="col k"><h3>Kanopy, the developer</h3><ul class="tick" id="dev"></ul></div>
@@ -250,7 +264,7 @@ td:nth-child(2){font-weight:600}
  <div class="w">
   <h2>The 30 ft road is what makes the approval possible</h2>
   <div class="road">
-   <svg id="roadsvg" viewBox="0 0 640 300" role="img" aria-label="Access road from Kannur Main Road to Sy No 45/1, about 510 ft long, made of a 17 ft government strip and a 13 ft strip, with narrower 10 and 20 ft sections near the land"></svg>
+   <svg id="roadsvg" viewBox="0 0 640 300" role="img" aria-label="Access road from Kannur Main Road to Sy No 45/1, about 510 ft long, made of a 17 ft government strip and a 13 ft strip"></svg>
    <div>
     <p>The land is reached by a road of about 510 ft from Kannur Main Road. On the sketch it adds up to 30 ft, but it is made of separate strips: a 17 ft government strip plus a 13 ft strip shown against Sy No 45/1, and near your land it splits into 10 ft and 20 ft and 17 ft and 13 ft sections.</p>
     <p>For sanction, the authority needs one continuous road at least 30 ft wide, with no objections from anyone. Making that happen is the landowner's part, because it depends on your land and your neighbours. Kanopy's legal and liaison team will do the paperwork with you.</p>
@@ -264,7 +278,7 @@ td:nth-child(2){font-weight:600}
 <section class="band zone" id="time">
  <div class="w">
   <h2>About 6–8 months to launch, then 36 months to build</h2>
-  <p class="lede">Our team is ready to start as soon as the steps below are cleared. The fastest step to control is the first one: the sooner the cases close, the sooner everything else moves.</p>
+  <p class="lede">Our team is ready to start as soon as the steps below are cleared. The step that moves everything is the first one: the sooner the cases close, the sooner Windsor Grove launches.</p>
   <ol class="steps" id="steps"></ol>
   <p class="note">Durations are estimates and depend on the courts, land records and the approving authority (GBA / BBMP, to be confirmed). Every extra month the cases take moves the launch by a month.</p>
  </div>
@@ -280,8 +294,8 @@ td:nth-child(2){font-weight:600}
 
 <section class="band zone" id="worries">
  <div class="w">
-  <h2>Your worries, answered plainly</h2>
-  <div id="faq" style="margin-top:12px"></div>
+  <h2>Your questions, answered plainly</h2>
+  <div id="faq" style="margin-top:14px"></div>
  </div>
 </section>
 
@@ -296,10 +310,12 @@ td:nth-child(2){font-weight:600}
  </div>
 </section>
 
-<section class="band close" id="next">
+<section class="band zone close" id="next">
  <div class="w">
-  <h2>Next steps</h2>
-  <p>We would rather you check us than trust us. Here is how we suggest moving forward.</p>
+  <div class="it">The next step is yours</div>
+  <h2 style="margin-top:6px">See it for yourself before you sign</h2>
+  <div class="rule"></div>
+  <p>We would rather you check us than trust us.</p>
   <ol>
    <li>Visit our completed projects with us, see the build quality and meet the people living there.</li>
    <li>Share the land documents and the details of each case, so our lawyer can cost the settlement properly.</li>
@@ -307,9 +323,13 @@ td:nth-child(2){font-weight:600}
    <li>Agree the deposit amount and how the case costs are adjusted from it.</li>
    <li>Your lawyer and ours review the draft JDA. Sign only when you are comfortable.</li>
   </ol>
-  <p class="small" style="margin-top:22px">This is a preliminary proposal for discussion only, not a binding offer or legal agreement. All figures, timelines and approval requirements are estimates and subject to verification of title, survey records, access road and applicable rules. Any commitment will be made only in a duly signed and registered agreement.</p>
  </div>
 </section>
+
+<footer>
+ <div class="mark" style="font-size:18px">Windsor Grove<small>by Kanopy</small></div>
+ <p class="small" style="margin:16px auto 0;max-width:80ch">This is a preliminary proposal for discussion only, not a binding offer or legal agreement. Images are artistic impressions. All figures, timelines and approval requirements are estimates and subject to verification of title, survey records, access road and applicable rules. Any commitment will be made only in a duly signed and registered agreement.</p>
+</footer>
 
 <script>
 {
@@ -319,9 +339,8 @@ const cr=x=>'₹'+(x/1e7).toFixed(x>=1e9?1:2).replace(/\.?0+$/,'')+' crore';
 const cr1=x=>'₹'+(x/1e7).toFixed(1)+' cr';
 const lk=x=>x>=100?'₹'+(x/100).toFixed(2).replace(/\.?0+$/,'')+' crore':'₹'+x+' lakh';
 
-/* questions map */
 const Q=[
- ['Development plan','Layout, villas, sizes, amenities','#plan-s'],
+ ['Development plan','Layout, villas, sizes, amenities','#estate'],
  ['Feasibility and approvals','Road width, approvals, timelines','#time'],
  ['Commercial proposal','35% share, JDA structure, value','#money'],
  ['Project economics','Costs, prices, sales, margins','#money'],
@@ -330,37 +349,6 @@ const Q=[
  ['Company credentials','Project visits before you sign','#next']];
 $('#qs').innerHTML=Q.map(q=>`<a href="${q[2]}"><b>${q[0]}</b><span>${q[1]}</span></a>`).join('');
 
-/* site plan */
-{
- const s=2, L=476, D=170, R1=72.5, R2=97.5, ent=[326,356];
- const mine=new Set([0,3,6,9,12,15,18,21,24,27,30]);
- let h='';
- // plot with gable
- h+=`<path d="M0 0 L${200*s} ${-28*s} L${L*s} ${-8*s} L${L*s} ${D*s} L0 ${D*s} Z" fill="#5e4634" stroke="#e6d8c7" stroke-width="3"/>`;
- h+=`<path d="M0 0 L${200*s} ${-28*s} L${L*s} ${-8*s} L${L*s} 0 Z" fill="#9da081" opacity=".85"/>`;
- h+=`<text x="${200*s}" y="-16" fill="#f4ede4" font-size="17" font-weight="600" text-anchor="middle">Green buffer</text>`;
- // internal road
- h+=`<rect x="${56*s}" y="${R1*s}" width="${(L-56)*s}" height="${(R2-R1)*s}" fill="#a08f80"/>`;
- h+=`<rect x="${ent[0]*s}" y="${R2*s}" width="${(ent[1]-ent[0])*s}" height="${(D-R2)*s+58}" fill="#a08f80"/>`;
- h+=`<text x="${300*s}" y="${(R1+R2)/2*s+6}" fill="#fff" font-size="17" text-anchor="middle">Internal road, about 25 ft</text>`;
- // clubhouse + play
- h+=`<rect x="4" y="4" width="${56*s-8}" height="${R1*s-6}" fill="#c9b49b" rx="4"/><text x="${28*s}" y="${R1*s/2+6}" font-size="16" text-anchor="middle" fill="#2e261d" font-weight="600">Club</text>`;
- h+=`<rect x="4" y="${R1*s+2}" width="${56*s-8}" height="${(D-R1)*s-6}" fill="#9da081" rx="4"/><text x="${28*s}" y="${(R1+D)/2*s+6}" font-size="16" text-anchor="middle" fill="#f4ede4" font-weight="600">Play</text>`;
- h+=`<rect x="${56*s+4}" y="4" width="${24*s-8}" height="${R1*s-10}" fill="#9da081" rx="3"/>`;
- // villas
- const V=[]; for(let i=0;i<16;i++)V.push([80+i*24,0]);
- let x=56; for(let i=0;i<11;i++){V.push([x,R2]);x+=24} x=ent[1]; for(let i=0;i<5;i++){V.push([x,R2]);x+=24}
- V.forEach((v,i)=>{const m=mine.has(i);h+=`<rect x="${v[0]*s+3}" y="${v[1]*s+(v[1]?6:4)}" width="${24*s-6}" height="${R1*s-12}" rx="3" fill="${m?'#c4979a':'#e6d8c7'}"/>`});
- // labels
- h+=`<text x="${ent[0]*s+(ent[1]-ent[0])*s/2}" y="${D*s+76}" fill="#3b2c22" font-size="16" text-anchor="middle">Entry from 30 ft road ↓ Kannur Main Road</text>`;
- h+=`<text x="${L*s}" y="${D*s+30}" fill="#3b2c22" font-size="16" text-anchor="end">476 ft</text>`;
- h+=`<text x="${L*s+6}" y="${D*s/2}" fill="#3b2c22" font-size="16" transform="rotate(90 ${L*s+6} ${D*s/2})" text-anchor="middle">170 ft</text>`;
- h+=`<rect x="0" y="${D*s+18}" width="16" height="16" rx="3" fill="#c4979a"/><text x="24" y="${D*s+31}" fill="#3b2c22" font-size="16">Your 11 villas, spread through the layout</text>`;
- $('#plan').innerHTML=h;
-}
-
-/* calculator */
-const rowsEl=$('#rows');
 function calc(){
  const n=+$('#v').value, p=+$('#p').value, c=Math.max(0,+$('#c').value||0);
  const area=n*SQ, mine=area*SHARE, val=mine*p, total=area*p, spend=area*BUILD, dev=total-val-spend;
@@ -375,7 +363,7 @@ function calc(){
   ['Kanopy spends on building, all-in',cr(spend)],
   ['Case settlement',`${lk(c)}, paid by Kanopy now, adjusted from your deposit`],
   ['Your villas reduced by case cost?','No. Your 35% stays whole']];
- rowsEl.innerHTML=R.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
+ $('#rows').innerHTML=R.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
  const pc=x=>Math.max(0,x/total*100);
  $('#bar').innerHTML=`<div class="b1" style="width:${pc(val)}%">You ${pc(val).toFixed(0)}%</div><div class="b3" style="width:${pc(spend)}%">Build cost ${pc(spend).toFixed(0)}%</div><div class="b2" style="width:${pc(dev)}%">Kanopy ${pc(dev).toFixed(0)}%</div>`;
  document.querySelectorAll('[data-pre]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pre===n+','+p));
@@ -384,28 +372,25 @@ function calc(){
 document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{const [n,p]=b.dataset.pre.split(',');$('#v').value=n;$('#p').value=p;calc()}));
 calc();
 
-/* scenarios */
 const S=[['Careful case','30 villas at ₹9,000 / sq ft',30,9000],['Expected case','32 villas at ₹10,000 / sq ft',32,10000],['Good case','35 villas at ₹11,000 / sq ft',35,11000]];
 const sv=S.map(x=>x[2]*SQ*SHARE*x[3]), mx=Math.max(...sv);
 $('#sc').innerHTML=S.map((x,i)=>`<div class="r"><div class="t"><b>${x[0]}</b>${x[1]}</div><div class="track"><div class="fill" style="width:${sv[i]/mx*100}%">${cr1(sv[i])}</div></div></div>`).join('');
 
-/* spec */
 const SP=[
  ['Land','Sy No 45/1, about 2 acres (476 ft × 170 ft)','From the site sketch; to be confirmed by survey'],
  ['Villas','30–35 independent villas, Ground + 2 floors','32 used in the expected case'],
- ['Size','About 3,000 sq ft built-up each','Plots of roughly 24 × 72 ft in the indicative layout'],
+ ['Size','About 3,000 sq ft built-up each','Plots of roughly 24 × 72 ft'],
  ['Internal roads','About 20–25 ft wide','As required by the approving authority'],
- ['Amenities','Clubhouse, children\'s play area, jogging path, multi-use court, landscaped green buffer','Final list fixed in the approved layout'],
+ ['Amenities','Clubhouse, court, children\'s play area, garden, green belt with walking path','Final list fixed in the approved layout'],
  ['Services','Underground power, water supply, sewage treatment plant, rainwater harvesting, street lighting, gated security','All paid for by Kanopy'],
  ['Your villas','Built to exactly the same specification as the villas Kanopy sells','Specification sheet attached to the JDA'],
  ['Build period','36 months from launch','Plus a grace period to be agreed']];
 $('#spec').innerHTML=SP.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
-/* roles */
 const LO=[
  ['Clear title to Sy No 45/1','Original documents for our lawyer to verify; khata, tax and any dues cleared'],
  ['Settle all pending cases','The cost is the landowner\'s, but Kanopy pays it upfront and adjusts it from your deposit'],
- ['Secure the 30 ft access road','Give up any road strip needed from your land, and obtain neighbour consents where needed'],
+ ['Guarantee the 30 ft access road','Give up any road strip needed from your land, and obtain neighbour consents where needed'],
  ['Sign the applications','Land conversion, plan sanction and related forms, as the owner'],
  ['Sign the registered JDA','With a power of attorney limited to approvals and Kanopy\'s own share'],
  ['Do not sell, mortgage or promise the land to anyone else','From the day the JDA is signed'],
@@ -422,22 +407,17 @@ const DV=[
 const li=a=>a.map(x=>`<li>${x[0]}<small>${x[1]}</small></li>`).join('');
 $('#lo').innerHTML=li(LO); $('#dev').innerHTML=li(DV);
 
-/* road drawing */
 {
- const t=(x,y,s,a='start',w=400)=>`<text x="${x}" y="${y}" font-size="15" fill="currentColor" text-anchor="${a}" font-weight="${w}">${s}</text>`;
- let h=`<g style="color:var(--ink)">`;
- h+=`<rect x="0" y="236" width="640" height="56" fill="var(--road)"/>`+t(320,270,'Kannur Main Road','middle',600);
- h+=`<rect x="20" y="20" width="600" height="58" fill="#c4979a"/>`+`<text x="320" y="55" font-size="15" fill="#3b2c22" text-anchor="middle" font-weight="700">Sy No 45/1 · 2 acres</text>`;
- // road: 17 + 13
- h+=`<rect x="260" y="78" width="68" height="158" fill="#cdbfae"/><rect x="328" y="78" width="52" height="158" fill="#c4979a"/>`;
- h+=`<text x="294" y="160" font-size="15" fill="#3b2c22" text-anchor="middle" font-weight="600">17 ft</text><text x="354" y="160" font-size="15" fill="#3b2c22" text-anchor="middle" font-weight="600">13 ft</text>`;
+ const t=(x,y,s,a='start',w=400,f='#2f261f')=>`<text x="${x}" y="${y}" font-size="15" font-family="Jost,sans-serif" fill="${f}" text-anchor="${a}" font-weight="${w}">${s}</text>`;
+ let h=`<rect x="0" y="236" width="640" height="56" fill="#cdbfae"/>`+t(320,270,'Kannur Main Road','middle',500);
+ h+=`<rect x="20" y="20" width="600" height="58" fill="#b98a8b"/>`+t(320,55,'Sy No 45/1 · Windsor Grove · 2 acres','middle',500);
+ h+=`<rect x="260" y="78" width="68" height="158" fill="#8b8e6e"/><rect x="328" y="78" width="52" height="158" fill="#d9c3b0"/>`;
+ h+=t(294,160,'17 ft','middle',500,'#f6f0e7')+t(354,160,'13 ft','middle',500);
  h+=t(392,120,'About 510 ft long')+t(392,142,'Should read as one clear')+t(392,164,'30 ft road, end to end');
- h+=t(250,142,'Government','end',600)+t(250,164,'17 ft strip','end')+t(392,210,'13 ft strip shown against Sy No 45/1');
- h+=`</g>`;
+ h+=t(250,142,'Government','end',500)+t(250,164,'17 ft strip','end')+t(392,210,'13 ft strip shown against Sy No 45/1');
  $('#roadsvg').innerHTML=h;
 }
 
-/* steps */
 const ST=[
  ['Sign the JDA and pay the deposit','Kanopy pays the agreed deposit and starts funding the case settlement, adjusted from that deposit.','Week 0',0],
  ['Settle the cases and clear the title','You lead, with Kanopy\'s lawyers and money behind you. Compromise deeds, withdrawals, title cleared.','1–3 months',0],
@@ -449,7 +429,6 @@ const ST=[
  ['Build and hand over','Construction of all villas and amenities. Your villas handed over with occupancy certificate.','36 months',0]];
 $('#steps').innerHTML=ST.map(s=>`<li class="${s[3]?'go':''}"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><span class="dur">${s[2]}</span></li>`).join('');
 
-/* safeguards */
 const SG=[
  ['Development rights, not a sale','The JDA gives Kanopy the right to develop. Your title stays with you until villas are transferred to buyers.'],
  ['Your villas named before launch','Your 11 villas are numbered in a registered agreement before any sale, spread across the layout, not just the corner plots.'],
@@ -461,7 +440,6 @@ const SG=[
  ['Same quality as ours','Your villas follow the same specification sheet, attached to the JDA, and you may bring your own engineer to inspect.']];
 $('#sg').innerHTML=SG.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
 
-/* faq */
 const FQ=[
  ['What if Kanopy stops halfway?','Your villas are named in a registered agreement before launch, buyer money sits in a RERA account for this project only, and Kanopy can sell only its own villas. Kanopy\'s own money is in the ground from the first day, so stopping hurts us more than anyone. The JDA will also set out what happens if we default.'],
  ['Am I giving away my land?','No. A JDA is a development agreement, not a sale deed. You remain the owner while the project is built, and your villas come to you with an occupancy certificate.'],
@@ -473,7 +451,6 @@ const FQ=[
  ['How do I know Kanopy can deliver?','Do not take our word for it. Visit our completed projects with us before you sign, look at the quality and speak to the people who live there.']];
 $('#faq').innerHTML=FQ.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
 
-/* compare */
 const CM=[
  ['Is the share of built-up area, saleable area or revenue?','35% of total built-up area','Saleable area and revenue can be smaller than built-up area'],
  ['Who pays for settling the cases?','Kanopy pays upfront, adjusted from your deposit','If you must find the money yourself, the project may never start'],
