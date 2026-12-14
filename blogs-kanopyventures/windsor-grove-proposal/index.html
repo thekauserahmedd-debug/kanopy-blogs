@@ -296,8 +296,8 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
    <div class="worth">
     <div class="pair">
      <div><div class="lbl">At launch</div><div class="n" data-to="39.5" data-dec="1" data-pre="₹" data-suf=" cr">₹39.5 cr</div><div class="pps">≈ ₹11,750 / sq ft, 8–10 months away</div></div>
-     <div><div class="lbl">In 2 years</div><div class="n up" data-to="44.4" data-dec="1" data-pre="₹" data-suf=" cr">₹44.4 cr</div><div class="pps">≈ ₹13,200 / sq ft, during construction</div></div>
-     <div><div class="lbl">At handover</div><div class="n top" data-to="51.3" data-dec="1" data-pre="₹" data-suf=" cr">₹51.3 cr</div><div class="pps">≈ ₹15,275 / sq ft, about 30% above launch</div></div>
+     <div><div class="lbl">In 2 years</div><div class="n up" data-to="42.6" data-dec="1" data-pre="₹" data-suf=" cr">₹42.6 cr</div><div class="pps">≈ ₹12,700 / sq ft, during construction</div></div>
+     <div><div class="lbl">At handover</div><div class="n top" data-to="47" data-dec="1" data-pre="₹" data-suf=" cr">₹47.0 cr</div><div class="pps">≈ ₹14,000 / sq ft, about 19% above launch</div></div>
     </div>
     <div class="pps" style="margin-top:12px">Today's market price is ₹10,750 per sq ft. Villas go on sale at launch, after the cases, the road and the approvals, so your values are shown from launch.</div>
     <div class="t">The value of your share of finished villas. You keep 35% of everything we build, to the same standard as the villas we sell. Kanopy pays for construction, approvals, roads and amenities.</div>
@@ -394,10 +394,10 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
   <p class="note">All values are estimates, for discussion. Your villas are real property: you can keep them, rent them or sell them when you choose.</p>
 
   <h3 style="margin-top:52px">Two ways to sell your villas</h3>
-  <p class="small">Uses the villa count and launch price set above. Prices are taken to rise by about a tenth of the launch price each year, reaching about 30% above launch at handover: about ₹15,275 per sq ft on an ₹11,750 launch.</p>
+  <p class="small">Uses the villa count and launch price set above. Prices are taken to rise steadily, reaching about 19% above launch at handover: about ₹14,000 per sq ft on an ₹11,750 launch.</p>
   <div class="plans">
    <div class="pl"><h3>Sell as you go</h3><p class="small">About 3 villas a year from launch. Money comes to you in parts, every year.</p><div id="pa"></div><div class="tot2"><span>Total</span><b id="pat"></b></div></div>
-   <div class="pl"><h3>Hold and sell at handover</h3><p class="small">Keep all your villas until handover, then sell at about 30% above the launch price.</p><div id="pb"></div><div class="tot2"><span>Total</span><b id="pbt"></b></div></div>
+   <div class="pl"><h3>Hold and sell at handover</h3><p class="small">Keep all your villas until handover, then sell at about 19% above the launch price.</p><div id="pb"></div><div class="tot2"><span>Total</span><b id="pbt"></b></div></div>
   </div>
   <p class="note" id="pdiff"></p>
   <p class="note">Buyers usually pay in stages as construction progresses, so part of each year's sale money arrives over the following months. Future prices are estimates, not a promise.</p>
@@ -525,7 +525,7 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
 <script>
 {
 const $=s=>document.querySelector(s);
-const SQ=3000, SHARE=0.35, ACRES=2;
+const SQ=3000, SHARE=0.35, ACRES=2, HF=14000/11750;
 const COST=[['Construction of villas (structure, finishes, fittings)',3600],['Roads, drains, clubhouse, landscaping, gate and compound wall',400],['Power, water, sewage plant and other services',150],['Approvals, conversion, plan sanction, RERA and fees',150],['Finance, marketing and contingency',200]];
 const BUILD=COST.reduce((a,c)=>a+c[1],0);
 const cr=x=>'₹'+(x/1e7).toFixed(x>=1e9?1:2).replace(/\.?0+$/,'')+' crore';
@@ -577,7 +577,7 @@ function calc(){
  const R=[
   ['Total villas and built-up area',`${n} · ${area.toLocaleString('en-IN')} sq ft`],
   ['Your area at 35%',`${mine.toLocaleString('en-IN')} sq ft`],
-  ['Your share at handover, about 30% above launch',cr(val*1.3)],
+  ['Your share at handover, about 19% above launch',cr(val*HF)],
   ['Your share, per acre of land',cr(val/ACRES)],
   ['Total project sales',cr(total)],
   ['Kanopy spends on building, all-in',cr(spend)],
@@ -596,9 +596,9 @@ function calc(){
 function plans(mine,p){
  const vl=a=>(a/SQ).toFixed(1).replace(/\.0$/,'');
  let left=mine; const A=[];
- ['Year 1 after launch','Year 2','Year 3'].forEach((y,i)=>{const a=Math.min(3*SQ,left); left-=a; if(a>0)A.push([y,a,p*(1+0.1*i)])});
- if(left>0)A.push(['At handover',left,p*1.3]);
- const B=[['At handover',mine,p*1.3]];
+ ['Year 1 after launch','Year 2','Year 3'].forEach((y,i)=>{const a=Math.min(3*SQ,left); left-=a; if(a>0)A.push([y,a,p*(1+(HF-1)*i/3)])});
+ if(left>0)A.push(['At handover',left,p*HF]);
+ const B=[['At handover',mine,p*HF]];
  const all=[...A,...B].map(r=>r[1]*r[2]), mx=Math.max(...all);
  const row=r=>`<div class="pr"><span>${r[0]} · ${vl(r[1])} villas at ₹${Math.round(r[2]).toLocaleString('en-IN')}</span><b>${cr(r[1]*r[2])}</b><div class="k"><i style="width:${r[1]*r[2]/mx*100}%"></i></div></div>`;
  $('#pa').innerHTML=A.map(row).join(''); $('#pb').innerHTML=B.map(row).join('');
@@ -610,7 +610,7 @@ function plans(mine,p){
 document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{const [n,p]=b.dataset.pre.split(',');$('#v').value=n;$('#p').value=p;calc()}));
 calc();
 
-const S=[['Careful case','30 villas at today\'s ₹10,750 / sq ft',30,10750],['Expected case','32 villas at ₹11,750 / sq ft launch',32,11750],['Good case','35 villas at ₹12,500 / sq ft launch',35,12500],['Sell at handover','32 villas at ₹15,275 / sq ft',32,15275]];
+const S=[['Careful case','30 villas at today\'s ₹10,750 / sq ft',30,10750],['Expected case','32 villas at ₹11,750 / sq ft launch',32,11750],['Good case','35 villas at ₹12,500 / sq ft launch',35,12500],['Sell at handover','32 villas at ₹14,000 / sq ft',32,14000]];
 const sv=S.map(x=>x[2]*SQ*SHARE*x[3]), mx=Math.max(...sv);
 $('#sc').innerHTML=S.map((x,i)=>`<div class="r"><div class="t"><b>${x[0]}</b>${x[1]}</div><div class="track"><div class="fill" data-w="${sv[i]/mx*100}" style="width:${sv[i]/mx*100}%">${cr1(sv[i])}</div></div></div>`).join('');
 
@@ -698,7 +698,7 @@ $('#tm').innerHTML=TM.map(x=>`<div><div class="role">${x[0]}</div><h3>${x[1]}</h
 const FQ=[
  ['What if Kanopy stops halfway?','Your villas are named in a registered agreement before launch, buyer money sits in a RERA account for this project only, and Kanopy can sell only its own villas. Kanopy\'s own money is in the ground from the first day, so stopping hurts us more than anyone. The JDA will also set out what happens if we default.'],
  ['Am I giving away my land?','No. A JDA is a development agreement, not a sale deed. You remain the landowner until handover is done and every sale is registered. Kanopy\'s villas are sold under a GPA that covers only Kanopy\'s share; your villas are sold only with your own signature.'],
- ['Should I sell along the way or at the end?','Your choice, villa by villa. Selling about 3 villas a year gives you money every year. Holding till handover can bring about 30% more than the launch price. Many owners do a mix: sell a few for cash and hold the rest.'],
+ ['Should I sell along the way or at the end?','Your choice, villa by villa. Selling about 3 villas a year gives you money every year. Holding till handover can bring about 19% more than the launch price. Many owners do a mix: sell a few for cash and hold the rest.'],
  ['Do I have to pay anything?','You pay nothing towards construction, approvals, roads or amenities. The only costs that are yours are the case settlements, which Kanopy pays upfront and adjusts from your deposit, plus your own tax and your own lawyer.'],
  ['Will the case costs reduce my villas?','No. The case costs are adjusted from the deposit Kanopy pays you, not from your 35% share. Your villa count stays the same.'],
  ['When do I pay tax on my share?','For a registered JDA, capital gains on your share is generally taxed in the year the completion certificate is issued, not when you sign. Your chartered accountant should confirm this for your case.'],
