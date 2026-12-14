@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Windsor Grove proposal</title>
-<meta name="claude:search" content="A private joint development proposal for Windsor Grove, a gated community of 32 villas on a 2-acre plot, addressed to the landowner. It shows a villa elevation render, the share's value today, in two years and at handover, two selling plans, a master plan, a share calculator, cost breakdown, legal path and documents, who does what, the approval timeline, safeguards, the team and answers to common worries. With an entrance render and walkthrough video, phone-first, with gentle animations, in ivory, sand, olive, rose and taupe with an elegant serif face, like a luxury real estate brochure or JDA term sheet.">
+<meta name="claude:search" content="A private joint development proposal for Windsor Grove, a gated community of 32 villas on a 2-acre plot, addressed to the landowner. It shows a villa elevation render, the share's value at launch, in two years and at handover, two selling plans, a master plan, a share calculator, cost breakdown, legal path and documents, who does what, the approval timeline, safeguards, the team and answers to common worries. With an entrance render and walkthrough video, phone-first, with gentle animations, in ivory, sand, olive, rose and taupe with an elegant serif face, like a luxury real estate brochure or JDA term sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@ nav.scroll a:focus-visible{outline:2px solid var(--rose2);outline-offset:-4px}
 .worth .t{color:var(--soft);font-size:15px;margin-top:14px}
 .pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pair>div+div{border-left:1px solid var(--line);padding-left:10px}
-.worth .lbl{font-size:13px;color:var(--soft)}
+.worth .lbl{font-size:13px;line-height:1.3;color:var(--soft);white-space:nowrap}
 .worth .pair .n{font-size:clamp(27px,7.6vw,54px);margin-top:4px;white-space:nowrap}
 .worth .n.top{color:var(--ink)}
 @media(min-width:600px){.pair{gap:16px}.pair>div+div{padding-left:16px}}
@@ -295,10 +295,11 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
   <div class="h-b">
    <div class="worth">
     <div class="pair">
-     <div><div class="lbl">At today's price</div><div class="n" data-to="36.1" data-dec="1" data-pre="₹" data-suf=" cr">₹36.1 cr</div><div class="pps">₹10,750 / sq ft</div></div>
-     <div><div class="lbl">Two years from now</div><div class="n up" data-to="42.1" data-dec="1" data-pre="₹" data-suf=" cr">₹42.1 cr</div><div class="pps">≈ ₹12,550 / sq ft, if prices rise 8% a year</div></div>
-     <div><div class="lbl">If you sell at handover</div><div class="n top" data-to="47" data-dec="1" data-pre="₹" data-suf=" cr">₹47.0 cr</div><div class="pps">≈ ₹14,000 / sq ft, about 30% above launch</div></div>
+     <div><div class="lbl">At launch</div><div class="n" data-to="39.5" data-dec="1" data-pre="₹" data-suf=" cr">₹39.5 cr</div><div class="pps">≈ ₹11,750 / sq ft, 8–10 months away</div></div>
+     <div><div class="lbl">In 2 years</div><div class="n up" data-to="44.4" data-dec="1" data-pre="₹" data-suf=" cr">₹44.4 cr</div><div class="pps">≈ ₹13,200 / sq ft, during construction</div></div>
+     <div><div class="lbl">At handover</div><div class="n top" data-to="51.3" data-dec="1" data-pre="₹" data-suf=" cr">₹51.3 cr</div><div class="pps">≈ ₹15,275 / sq ft, about 30% above launch</div></div>
     </div>
+    <div class="pps" style="margin-top:12px">Today's market price is ₹10,750 per sq ft. Villas go on sale at launch, after the cases, the road and the approvals, so your values are shown from launch.</div>
     <div class="t">The value of your share of finished villas. You keep 35% of everything we build, to the same standard as the villas we sell. Kanopy pays for construction, approvals, roads and amenities.</div>
    </div>
    <div class="figs" style="margin-top:20px">
@@ -367,19 +368,19 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
    <div class="ctl">
     <label for="v">Villas approved <output id="vo"></output></label>
     <input type="range" id="v" min="30" max="35" step="1" value="32">
-    <label for="p">Selling price per sq ft <output id="po"></output></label>
-    <input type="range" id="p" min="8000" max="14000" step="250" value="10750">
+    <label for="p">Launch price per sq ft <output id="po"></output></label>
+    <input type="range" id="p" min="8000" max="16000" step="250" value="11750">
     <label for="c">Case settlement cost, ₹ lakh <output id="co"></output></label>
     <input type="number" id="c" min="0" step="5" value="50" inputmode="numeric">
     <p class="small" style="margin-top:6px">₹50 lakh is only an example. Put in the real figure once the cases are costed.</p>
     <div class="btns" role="group" aria-label="Presets">
-     <button type="button" data-pre="30,9000">Careful</button>
-     <button type="button" data-pre="32,10750" aria-pressed="true">Expected</button>
+     <button type="button" data-pre="30,10750">Careful</button>
+     <button type="button" data-pre="32,11750" aria-pressed="true">Expected</button>
      <button type="button" data-pre="35,12500">Good</button>
     </div>
    </div>
    <div class="out" aria-live="polite">
-    <div class="small">Market value of your share at completion</div>
+    <div class="small">Value of your share at the launch price</div>
     <div class="big" id="val"></div>
     <div id="valsub" class="small"></div>
     <div class="rows" id="rows"></div>
@@ -388,12 +389,12 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
    </div>
   </div>
 
-  <h3 style="margin-top:52px">Even in the careful case, your share stays above ₹28 crore</h3>
+  <h3 style="margin-top:52px">Even in the careful case, your share stays above ₹33 crore</h3>
   <div class="sc" id="sc"></div>
   <p class="note">All values are estimates, for discussion. Your villas are real property: you can keep them, rent them or sell them when you choose.</p>
 
   <h3 style="margin-top:52px">Two ways to sell your villas</h3>
-  <p class="small">Uses the villa count and launch price set above. Prices are taken to rise by about a tenth of the launch price each year, reaching about 30% above launch at handover: about ₹14,000 per sq ft on today's ₹10,750.</p>
+  <p class="small">Uses the villa count and launch price set above. Prices are taken to rise by about a tenth of the launch price each year, reaching about 30% above launch at handover: about ₹15,275 per sq ft on an ₹11,750 launch.</p>
   <div class="plans">
    <div class="pl"><h3>Sell as you go</h3><p class="small">About 3 villas a year from launch. Money comes to you in parts, every year.</p><div id="pa"></div><div class="tot2"><span>Total</span><b id="pat"></b></div></div>
    <div class="pl"><h3>Hold and sell at handover</h3><p class="small">Keep all your villas until handover, then sell at about 30% above the launch price.</p><div id="pb"></div><div class="tot2"><span>Total</span><b id="pbt"></b></div></div>
@@ -524,7 +525,7 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
 <script>
 {
 const $=s=>document.querySelector(s);
-const SQ=3000, SHARE=0.35, ACRES=2, GROW=0.08;
+const SQ=3000, SHARE=0.35, ACRES=2;
 const COST=[['Construction of villas (structure, finishes, fittings)',3600],['Roads, drains, clubhouse, landscaping, gate and compound wall',400],['Power, water, sewage plant and other services',150],['Approvals, conversion, plan sanction, RERA and fees',150],['Finance, marketing and contingency',200]];
 const BUILD=COST.reduce((a,c)=>a+c[1],0);
 const cr=x=>'₹'+(x/1e7).toFixed(x>=1e9?1:2).replace(/\.?0+$/,'')+' crore';
@@ -576,7 +577,7 @@ function calc(){
  const R=[
   ['Total villas and built-up area',`${n} · ${area.toLocaleString('en-IN')} sq ft`],
   ['Your area at 35%',`${mine.toLocaleString('en-IN')} sq ft`],
-  ['Your share two years from now, at 8% a year',cr(val*(1+GROW)**2)],
+  ['Your share at handover, about 30% above launch',cr(val*1.3)],
   ['Your share, per acre of land',cr(val/ACRES)],
   ['Total project sales',cr(total)],
   ['Kanopy spends on building, all-in',cr(spend)],
@@ -609,7 +610,7 @@ function plans(mine,p){
 document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{const [n,p]=b.dataset.pre.split(',');$('#v').value=n;$('#p').value=p;calc()}));
 calc();
 
-const S=[['Careful case','30 villas at ₹9,000 / sq ft',30,9000],['Expected case','32 villas at ₹10,750 / sq ft (today)',32,10750],['Good case','35 villas at ₹12,500 / sq ft',35,12500],['Sell at handover','32 villas at ₹13,975 / sq ft',32,13975]];
+const S=[['Careful case','30 villas at today\'s ₹10,750 / sq ft',30,10750],['Expected case','32 villas at ₹11,750 / sq ft launch',32,11750],['Good case','35 villas at ₹12,500 / sq ft launch',35,12500],['Sell at handover','32 villas at ₹15,275 / sq ft',32,15275]];
 const sv=S.map(x=>x[2]*SQ*SHARE*x[3]), mx=Math.max(...sv);
 $('#sc').innerHTML=S.map((x,i)=>`<div class="r"><div class="t"><b>${x[0]}</b>${x[1]}</div><div class="track"><div class="fill" data-w="${sv[i]/mx*100}" style="width:${sv[i]/mx*100}%">${cr1(sv[i])}</div></div></div>`).join('');
 
@@ -702,7 +703,7 @@ const FQ=[
  ['Will the case costs reduce my villas?','No. The case costs are adjusted from the deposit Kanopy pays you, not from your 35% share. Your villa count stays the same.'],
  ['When do I pay tax on my share?','For a registered JDA, capital gains on your share is generally taxed in the year the completion certificate is issued, not when you sign. Your chartered accountant should confirm this for your case.'],
  ['Someone else offered me 40%. Why take 35%?','Ask them 40% of what, and who pays for the cases and the road. A higher percentage of saleable area, with case costs and approvals on you, can leave you with less money and more risk. Use the comparison table on this page.'],
- ['What if villas sell for less than expected?','Your share is villas, not a fixed rupee amount, so you are not forced to sell at a bad time. The careful case on this page, at ₹9,000 per sq ft and 30 villas, still comes to about ₹28 crore.'],
+ ['What if villas sell for less than expected?','Your share is villas, not a fixed rupee amount, so you are not forced to sell at a bad time. The careful case on this page, 30 villas at today\'s ₹10,750 per sq ft with no rise at all, still comes to about ₹33.9 crore.'],
  ['What if approvals take longer?','Then the launch moves later, but your share does not change. Kanopy carries the cost of the waiting. The biggest thing that speeds it up is closing the cases quickly.'],
  ['How do I know Kanopy can deliver?','Three of our founders have built about 19.5 lakh sq ft between them. Do not take our word for it: visit our completed projects with us before you sign.']];
 $('#faq').innerHTML=FQ.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
