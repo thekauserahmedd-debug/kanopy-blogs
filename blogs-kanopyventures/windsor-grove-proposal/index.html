@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Windsor Grove proposal</title>
-<meta name="claude:search" content="A private joint development proposal for Windsor Grove, a gated community of 32 villas on a 2-acre plot, addressed to the landowner. It shows a villa elevation render, the share's value today, in two years and at handover, two selling plans, a master plan, a share calculator, cost breakdown, legal path and documents, who does what, the approval timeline, safeguards, the team and answers to common worries. Phone-first, with gentle animations, in ivory, sand, olive, rose and taupe with an elegant serif face, like a luxury real estate brochure or JDA term sheet.">
+<meta name="claude:search" content="A private joint development proposal for Windsor Grove, a gated community of 32 villas on a 2-acre plot, addressed to the landowner. It shows a villa elevation render, the share's value today, in two years and at handover, two selling plans, a master plan, a share calculator, cost breakdown, legal path and documents, who does what, the approval timeline, safeguards, the team and answers to common worries. With an entrance render and walkthrough video, phone-first, with gentle animations, in ivory, sand, olive, rose and taupe with an elegant serif face, like a luxury real estate brochure or JDA term sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -139,6 +139,16 @@ ul.tick small{display:block;color:var(--soft);font-size:14px}
 .lp p{color:var(--soft);font-size:15.5px}
 .docs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px;padding:0;list-style:none}
 .docs li{border:1px solid var(--gold);padding:5px 12px;font-size:14px;background:var(--bg)}
+.arrive{margin:0}
+.full{margin:0;position:relative;overflow:hidden}
+.full img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.full figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#f6f0e7;font:italic 500 19px/1.3 var(--serif);background:linear-gradient(transparent,rgba(47,38,31,.7))}
+.vid{margin-top:22px;border:1px solid var(--gold);padding:8px;background:var(--bg)}
+.vid video{width:100%;height:auto;display:block;background:#2f261f}
+.gw{margin:30px 0 0}
+.gw img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gw figcaption{font-size:13.5px;color:var(--soft);margin-top:8px;text-align:center}
+@media(min-width:600px){.full img{aspect-ratio:16/9;max-height:82vh}.full figcaption{padding:60px 5vw 22px;font-size:24px}.vid{padding:14px}}
 .plans{display:grid;gap:18px;margin-top:20px}
 .pl{background:var(--bg);border:1px solid var(--gold);padding:20px}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
@@ -243,6 +253,8 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
  .js .rv.in{opacity:1;transform:none}
  .js .plan img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1);transform:scale(1.04)}
  .js .plan.in img{transform:none}
+ .js .full img,.js .gw img{transition:transform 2s cubic-bezier(.2,.7,.2,1);transform:scale(1.08)}
+ .js .full.in img,.js .gw.in img{transform:none}
  .js .lp>li::after{transform-origin:top;transform:scaleY(0);transition:transform 1s .3s}
  .js .lp>li.in::after{transform:scaleY(1)}
  .qs a,.team div{transition:background .3s}
@@ -260,7 +272,7 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
 </div>
 
 <nav class="scroll" id="nav" aria-label="Sections">
- <a href="#points">Your 7 points</a><a href="#estate">The estate</a><a href="#money">Your share</a><a href="#legal">Legal</a><a href="#roles">Who does what</a><a href="#road">The road</a><a href="#time">Timeline</a><a href="#safe">Safeguards</a><a href="#team">The team</a><a href="#worries">Questions</a><a href="#compare">Compare</a><a href="#next">Next steps</a>
+ <a href="#points">Your 7 points</a><a href="#walk">Walkthrough</a><a href="#estate">The estate</a><a href="#money">Your share</a><a href="#legal">Legal</a><a href="#roles">Who does what</a><a href="#road">The road</a><a href="#time">Timeline</a><a href="#safe">Safeguards</a><a href="#team">The team</a><a href="#worries">Questions</a><a href="#compare">Compare</a><a href="#next">Next steps</a>
 </nav>
 
 <header class="band">
@@ -277,9 +289,9 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
   <div class="h-b">
    <div class="worth">
     <div class="pair">
-     <div><div class="lbl">At today's price</div><div class="n" data-to="33.6" data-dec="1" data-pre="₹" data-suf=" cr">₹33.6 cr</div><div class="pps">₹10,000 / sq ft</div></div>
-     <div><div class="lbl">Two years from now</div><div class="n up" data-to="39.2" data-dec="1" data-pre="₹" data-suf=" cr">₹39.2 cr</div><div class="pps">≈ ₹11,650 / sq ft, if prices rise 8% a year</div></div>
-     <div><div class="lbl">If you sell at handover</div><div class="n top" data-to="43.7" data-dec="1" data-pre="₹" data-suf=" cr">₹43.7 cr</div><div class="pps">≈ ₹13,000 / sq ft, about 30% above launch</div></div>
+     <div><div class="lbl">At today's price</div><div class="n" data-to="36.1" data-dec="1" data-pre="₹" data-suf=" cr">₹36.1 cr</div><div class="pps">₹10,750 / sq ft</div></div>
+     <div><div class="lbl">Two years from now</div><div class="n up" data-to="42.1" data-dec="1" data-pre="₹" data-suf=" cr">₹42.1 cr</div><div class="pps">≈ ₹12,550 / sq ft, if prices rise 8% a year</div></div>
+     <div><div class="lbl">If you sell at handover</div><div class="n top" data-to="47" data-dec="1" data-pre="₹" data-suf=" cr">₹47.0 cr</div><div class="pps">≈ ₹14,000 / sq ft, about 30% above launch</div></div>
     </div>
     <div class="t">The value of your share of finished villas. You keep 35% of everything we build, to the same standard as the villas we sell. Kanopy pays for construction, approvals, roads and amenities.</div>
    </div>
@@ -291,6 +303,19 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
   </div>
  </div>
 </header>
+
+<section class="arrive" aria-label="The entrance">
+ <figure class="full" id="arr"><img src="images/windsor-grove-entrance.jpg" alt="The Windsor Grove entrance: a stone and teak gateway with a glass security lounge, a paved drive and villas beyond" width="1600" height="900" loading="lazy"><figcaption>The north entrance: stone and teak gateway, glass security lounge, paved drive</figcaption></figure>
+</section>
+
+<section class="band" id="walk">
+ <div class="w">
+  <h2>Walk through Windsor Grove</h2>
+  <p class="lede">From the north entrance, down the lane, past the villas and along the green walk, ending on the master plan. Tap for sound.</p>
+  <div class="vid"><video id="wv" src="images/windsor-grove-walkthrough.mp4" poster="images/windsor-grove-walkthrough-poster.jpg" controls muted loop playsinline preload="metadata" width="1280" height="720"></video></div>
+  <p class="cap">Artistic walkthrough, about 40 seconds.</p>
+ </div>
+</section>
 
 <section class="band zone" id="points">
  <div class="w">
@@ -313,6 +338,7 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
    <div><b>3,000 sq ft</b><span>per villa, Ground + 2</span></div>
    <div><b>≈ 1.1×</b><span>built area to land area</span></div>
   </div>
+  <figure class="gw"><img src="images/windsor-grove-green-walk.jpg" alt="The green walk at Windsor Grove: a shaded gravel path between flowering plants, trees and the stone boundary wall, beside the villas" width="1600" height="900" loading="lazy"><figcaption>The green walk along the boundary, shaded by trees and frangipani</figcaption></figure>
   <div class="tbl"><table class="stack">
    <thead><tr><th>Item</th><th>Proposal</th><th>Notes</th></tr></thead>
    <tbody id="spec"></tbody>
@@ -336,13 +362,13 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
     <label for="v">Villas approved <output id="vo"></output></label>
     <input type="range" id="v" min="30" max="35" step="1" value="32">
     <label for="p">Selling price per sq ft <output id="po"></output></label>
-    <input type="range" id="p" min="8000" max="13000" step="250" value="10000">
+    <input type="range" id="p" min="8000" max="14000" step="250" value="10750">
     <label for="c">Case settlement cost, ₹ lakh <output id="co"></output></label>
     <input type="number" id="c" min="0" step="5" value="50" inputmode="numeric">
     <p class="small" style="margin-top:6px">₹50 lakh is only an example. Put in the real figure once the cases are costed.</p>
     <div class="btns" role="group" aria-label="Presets">
      <button type="button" data-pre="30,9000">Careful</button>
-     <button type="button" data-pre="32,10000" aria-pressed="true">Expected</button>
+     <button type="button" data-pre="32,10750" aria-pressed="true">Expected</button>
      <button type="button" data-pre="35,12500">Good</button>
     </div>
    </div>
@@ -361,7 +387,7 @@ footer{border-top:1px solid var(--line);padding:28px 18px 40px;text-align:center
   <p class="note">All values are estimates, for discussion. Your villas are real property: you can keep them, rent them or sell them when you choose.</p>
 
   <h3 style="margin-top:52px">Two ways to sell your villas</h3>
-  <p class="small">Uses the villa count and launch price set above. Prices are taken to rise by about a tenth of the launch price each year, reaching about 30% above launch at handover: ₹13,000 per sq ft on a ₹10,000 launch.</p>
+  <p class="small">Uses the villa count and launch price set above. Prices are taken to rise by about a tenth of the launch price each year, reaching about 30% above launch at handover: about ₹14,000 per sq ft on today's ₹10,750.</p>
   <div class="plans">
    <div class="pl"><h3>Sell as you go</h3><p class="small">About 3 villas a year from launch. Money comes to you in parts, every year.</p><div id="pa"></div><div class="tot2"><span>Total</span><b id="pat"></b></div></div>
    <div class="pl"><h3>Hold and sell at handover</h3><p class="small">Keep all your villas until handover, then sell at about 30% above the launch price.</p><div id="pb"></div><div class="tot2"><span>Total</span><b id="pbt"></b></div></div>
@@ -577,7 +603,7 @@ function plans(mine,p){
 document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{const [n,p]=b.dataset.pre.split(',');$('#v').value=n;$('#p').value=p;calc()}));
 calc();
 
-const S=[['Careful case','30 villas at ₹9,000 / sq ft',30,9000],['Expected case','32 villas at ₹10,000 / sq ft',32,10000],['Sell at handover','32 villas at ₹13,000 / sq ft',32,13000],['Good case','35 villas at ₹12,500 / sq ft',35,12500]];
+const S=[['Careful case','30 villas at ₹9,000 / sq ft',30,9000],['Expected case','32 villas at ₹10,750 / sq ft (today)',32,10750],['Good case','35 villas at ₹12,500 / sq ft',35,12500],['Sell at handover','32 villas at ₹13,975 / sq ft',32,13975]];
 const sv=S.map(x=>x[2]*SQ*SHARE*x[3]), mx=Math.max(...sv);
 $('#sc').innerHTML=S.map((x,i)=>`<div class="r"><div class="t"><b>${x[0]}</b>${x[1]}</div><div class="track"><div class="fill" data-w="${sv[i]/mx*100}" style="width:${sv[i]/mx*100}%">${cr1(sv[i])}</div></div></div>`).join('');
 
@@ -709,11 +735,19 @@ if('IntersectionObserver' in window && motion){
   el.querySelectorAll?.('.fill').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',150*i));
  }),{rootMargin:'0px 0px -8% 0px',threshold:0.08});
  targets.forEach(el=>revealObs.observe(el));
- revealObs.observe($('#plan'));
+ revealObs.observe($('#plan')); revealObs.observe($('#arr'));
  document.querySelectorAll('header [data-to]').forEach(el=>setTimeout(()=>count(el),500));
  setTimeout(()=>targets.forEach(el=>el.classList.add('in')),20000);
 }
 
+/* play the walkthrough while it is on screen */
+{
+ const v=$('#wv');
+ if(motion&&'IntersectionObserver' in window){
+  const vidObs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){const pr=v.play(); if(pr)pr.catch(()=>{})} else v.pause() }),{threshold:0.5});
+  vidObs.observe(v);
+ }
+}
 /* active section in the nav */
 const nav=$('#nav'), links=[...nav.querySelectorAll('a')];
 const secObs=new IntersectionObserver(es=>es.forEach(e=>{
