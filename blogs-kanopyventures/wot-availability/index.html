@@ -27,7 +27,9 @@ h2{font-size:30px}
 .stack-card h3{font-size:22px;margin-bottom:4px}
 .stack-card .sub{margin:0 0 12px;font-size:14px}
 .grid{display:grid;gap:4px}
-.grid div{font-size:13px;text-align:center;padding:6px 0;border-radius:4px;background:var(--cell);color:var(--mute)}
+.grid div{font-size:13px;line-height:1.15;text-align:center;padding:6px 0;border-radius:4px;background:var(--cell);color:var(--mute);display:flex;flex-direction:column;justify-content:center;min-height:42px}
+.grid .on b{font-size:13px}
+.grid .on small{font-size:11px;font-weight:600;opacity:.85;letter-spacing:.02em}
 .grid .h{background:none;font-weight:700}
 .grid .on{background:var(--hit);color:var(--onhit);font-weight:700;cursor:pointer}
 .grid .on.dim{opacity:.25}
@@ -35,7 +37,11 @@ h2{font-size:30px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:10px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--hit)}
 .legend i.o{background:var(--cell)}
-.filters{display:grid;gap:12px;margin:0 0 18px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;margin:0 0 18px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.filters label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}
+.filters select{width:100%;border-radius:10px;appearance:none;-webkit-appearance:none;padding-right:36px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23889' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;font-weight:600}
+.filters .wide{grid-column:span 2}
+.filters .count{grid-column:1/-1}
 .frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .frow>span{font-size:14px;font-weight:700;color:var(--mute);width:70px}
 .chip{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
@@ -69,7 +75,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.card:focus-visibl
 dialog{border:0;padding:0;width:min(760px,100vw);max-height:100dvh;border-radius:16px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(4,12,6,.6)}
 .cs-h{background:var(--field);color:var(--onf);padding:22px 24px;position:sticky;top:0;z-index:1}
-.cs-h p{margin:4px 0 0;color:#cfd8cb;font-size:14px}
+.cs-h{padding-right:72px!important}.cs-h p{margin:4px 0 0;color:#cfd8cb;font-size:14px}
 .cs-h h3{font-size:30px}
 .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,243,228,.12);color:var(--onf);font-size:22px;cursor:pointer}
 .cs-b{padding:20px 24px 26px}
@@ -87,20 +93,24 @@ dialog::backdrop{background:rgba(4,12,6,.6)}
 .cs-b tr.st td{font-weight:700;border-bottom:2px solid var(--ink)}
 .cs-b tr.tot td{font:700 17px Outfit,sans-serif;background:var(--cell)}
 .notes{font-size:13px;color:var(--mute);padding-left:18px}
-.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.btn{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--field);background:var(--field);color:var(--onf);cursor:pointer}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.btn svg{width:18px;height:18px;margin-right:8px;flex:none}
+.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--field);color:var(--onf);padding:10px 18px;border-radius:99px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--field);background:var(--field);color:var(--onf);cursor:pointer}
 .disc{border:1px solid #a0612b;background:light-dark(#fbf3e4,#2a2414);border-radius:10px;padding:12px 14px;font-size:14px;margin:-8px 0 18px}
 .disc>b:first-child{color:light-dark(#a0612b,var(--acc))}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn.o{background:none;color:var(--ink);border-color:var(--line)}
 footer{color:var(--mute);font-size:14px;padding:26px 0 40px}
-@media(max-width:600px){dialog{border-radius:0;height:100dvh}.frow>span{width:100%}.cs-b,.cs-h{padding-inline:16px}}
+@media(max-width:600px){.kpi b{font-size:24px}.wrap{padding:0 14px}header{padding:26px 0 22px}.kpis{grid-template-columns:1fr 1fr}h2{font-size:24px}dialog{border-radius:0;height:100dvh;max-width:100vw;margin:0}.cs-b,.cs-h{padding-inline:16px}.cs-h h3{font-size:24px}.big b{font-size:24px}.filters{grid-template-columns:1fr 1fr;padding:12px;gap:10px}.filters .wide{grid-column:1/-1}.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn{padding:0 10px}.acts .full{grid-column:1/-1}.grid{gap:3px}.grid div{min-height:40px;padding:4px 0}.grid .on b{font-size:12px}.grid .on small{font-size:10px}.cs-b table{font-size:14px}.stacks{gap:22px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 @media print{body>*:not(dialog){display:none}dialog{position:static;max-height:none;width:100%}.x,.acts{display:none}.cs-h{-webkit-print-color-adjust:exact;print-color-adjust:exact;position:static}}
 </style></head><body>
 <header><div class="wrap">
 <h1>WOT availability</h1>
-<p>Whispers of Trees, Yelahanka, North Bangalore. 3, 3.5 and 4 BHK homes in Block A and Block B. Tap any flat for its full cost sheet.</p>
+<p>Whispers of Trees, Yelahanka, North Bangalore. 3, 3.5 and 4 BHK homes in Block A and Block B. Tap any flat for its full cost sheet, then download or share it as a PDF.</p>
 <div class="kpis" id="kpis"></div>
 </div></header>
 
@@ -109,17 +119,19 @@ footer{color:var(--mute);font-size:14px;padding:26px 0 40px}
 <h2>Where the flats sit</h2>
 <p class="sub">Filled squares are available. The filters below also dim the squares that don't match.</p>
 <div class="stacks" id="stacks"></div>
-<div class="legend"><span><i></i>Available</span><span><i class="o"></i>Not available</span></div>
+<div class="legend"><span><i></i>Available</span><span><i class="o"></i>Not available</span><span>Under each flat: 3 / 3.5 / 4 = BHK · E = East, N = North, W = West facing</span></div>
 </section>
 
 <section id="list">
 <h2>Choose a home</h2>
 <p class="sub">Areas in sq ft. Prices are the all-inclusive total (A + B) from the cost sheet, and are indicative, not a final offer.</p>
 <div class="filters">
-<div class="frow" id="fb"><span>Block</span></div>
-<div class="frow" id="ft"><span>Type</span></div>
-<div class="frow" id="ff"><span>Facing</span></div>
-<div class="frow"><span>Find</span><input id="q" type="search" placeholder="Flat no, e.g. B-905" aria-label="Search flat number"><select id="sort" aria-label="Sort"><option value="">Sort: block and floor</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="ad">Built-up: largest first</option></select><span class="count" id="count"></span></div>
+<label>Block<select id="fb"></select></label>
+<label>BHK<select id="ft"></select></label>
+<label>Facing<select id="ff"></select></label>
+<label>Sort<select id="sort"><option value="">By floor</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="ad">Built-up: largest first</option></select></label>
+<label class="wide">Go to a flat<select id="fj"></select></label>
+<span class="count" id="count"></span>
 </div>
 <div id="out"></div>
 </section>
@@ -140,18 +152,21 @@ const A_=D.filter(d=>d.b=='A'),B_=D.filter(d=>d.b=='B');
 const lo=Math.min(...D.map(d=>d.c.T)),hi=Math.max(...D.map(d=>d.c.T));
 document.getElementById('kpis').innerHTML=[[D.length,'homes available','a'],[A_.length,'in Block A'],[B_.length,'in Block B'],['₹ '+(lo/1e7).toFixed(2)+'–'+(hi/1e7).toFixed(2)+' Cr','all-inclusive price range']].map(([v,l,c])=>`<div class="kpi"><b class="${c||''}">${v}</b><span>${l}</span></div>`).join('');
 // filters
-let st={b:'',t:'',f:'',q:'',s:''};
-const chips=(id,key,opts)=>{document.getElementById(id).insertAdjacentHTML('beforeend',opts.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="false">${l}</button>`).join(''))};
+let st={b:'',t:'',f:'',s:''};
 const n=(k,v)=>D.filter(d=>d[k]==v).length;
-chips('fb','b',[['','All'],['A',`Block A <small>${A_.length}</small>`],['B',`Block B <small>${B_.length}</small>`]]);
-chips('ft','t',[['','All'],['3BHK',`3 BHK <small>${n('k','3BHK')}</small>`],['3.5BHK',`3.5 BHK <small>${n('k','3.5BHK')}</small>`],['4BHK',`4 BHK <small>${n('k','4BHK')}</small>`]]);
-chips('ff','f',[['','All'],['East',`East facing <small>${n('fa','East')}</small>`],['North',`North facing <small>${n('fa','North')}</small>`],['West',`West facing <small>${n('fa','West')}</small>`]]);
-const match=d=>(!st.b||d.b==st.b)&&(!st.t||d.k==st.t)&&(!st.f||d.fa==st.f)&&(!st.q||d.f.toLowerCase().replace('-','').includes(st.q.toLowerCase().replace('-','')));
+const BK={'3BHK':'3','3.5BHK':'3.5','4BHK':'4'};
+const lab=d=>`${BK[d.k]} · ${d.fa[0]}`;
+const opts=(id,o)=>{document.getElementById(id).innerHTML=o.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')};
+opts('fb',[['','All blocks'],['A',`Block A (${A_.length})`],['B',`Block B (${B_.length})`]]);
+opts('ft',[['','All types'],['3BHK',`3 BHK (${n('k','3BHK')})`],['3.5BHK',`3.5 BHK (${n('k','3.5BHK')})`],['4BHK',`4 BHK (${n('k','4BHK')})`]]);
+opts('ff',[['','All facings'],['East',`East (${n('fa','East')})`],['North',`North (${n('fa','North')})`],['West',`West (${n('fa','West')})`]]);
+document.getElementById('fj').innerHTML='<option value="">Choose a flat to see its cost sheet</option>'+['A','B'].map(b=>`<optgroup label="Block ${b}">${D.filter(d=>d.b==b).map(d=>`<option value="${d.f}">${d.f} · ${TL[d.k]} · ${d.fa} · ${cr(d.c.T)}</option>`).join('')}</optgroup>`).join('');
+const match=d=>(!st.b||d.b==st.b)&&(!st.t||d.k==st.t)&&(!st.f||d.fa==st.f);
 // stacks
 const units={A:5,B:6};
 document.getElementById('stacks').innerHTML=['A','B'].map(b=>{const set=new Map(D.filter(d=>d.b==b).map(d=>[d.fl+'-'+d.u,d]));const u=units[b];
  let h=`<div class="grid" style="grid-template-columns:44px repeat(${u},minmax(0,1fr))"><div class="h"></div>`;for(let i=1;i<=u;i++)h+=`<div class="h">0${i}</div>`;
- for(let f=13;f>=0;f--){h+=`<div class="h">${f||'G'}</div>`;for(let i=1;i<=u;i++){const d=set.get(f+'-'+i);h+=d?`<div class="on" tabindex="0" role="button" data-f="${d.f}" title="${d.f} · ${TL[d.k]} · ${d.fa} facing">${d.f.slice(2)}</div>`:'<div>·</div>'}}
+ for(let f=13;f>=0;f--){h+=`<div class="h">${f||'G'}</div>`;for(let i=1;i<=u;i++){const d=set.get(f+'-'+i);h+=d?`<div class="on" tabindex="0" role="button" data-f="${d.f}" title="${d.f} · ${TL[d.k]} · ${d.fa} facing" aria-label="${d.f}, ${TL[d.k]}, ${d.fa} facing"><b>${d.f.slice(2)}</b><small>${lab(d)}</small></div>`:'<div>·</div>'}}
  const c=D.filter(d=>d.b==b);return `<div class="stack-card"><h3>Block ${b}</h3><p class="sub">${c.length} homes available</p>${h}</div></div>`}).join('');
 const card=d=>`<button class="card" data-f="${d.f}"><div class="ctop"><div><div class="cno">${d.f}</div><div class="cmeta">${FN[d.fl]} floor · <span class="face ${d.fa}"><i></i>${d.fa} facing</span></div></div><span class="bhk ${TC[d.k]}">${TL[d.k]}</span></div>
 <div class="areas"><div><b>${sq(d.bu)}</b><span>Built-up sq ft</span></div><div><b>${sq(d.sa)}</b><span>Saleable sq ft</span></div></div>
@@ -164,19 +179,30 @@ const draw=()=>{let r=D.filter(match);
   for(let f=0;f<=13;f++){const rf=rb.filter(d=>d.fl==f);if(rf.length)h+=`<div class="floor">${FN[f]} floor</div><div class="cards">${rf.map(card).join('')}</div>`}}
  document.getElementById('out').innerHTML=h||'<p class="sub">No homes match these filters.</p>';
  document.getElementById('count').textContent=`${r.length} of ${D.length} homes`;
- for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',st[c.dataset.k]==c.dataset.v);
  for(const c of document.querySelectorAll('.grid .on')){const d=D.find(x=>x.f==c.dataset.f);c.classList.toggle('dim',!match(d))}};
-document.querySelector('.filters').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){st[c.dataset.k]=c.dataset.v;draw()}});
-document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value.trim();draw()});
-document.getElementById('sort').addEventListener('change',e=>{st.s=e.target.value;draw()});
+for(const [id,k] of [['fb','b'],['ft','t'],['ff','f'],['sort','s']])document.getElementById(id).addEventListener('change',e=>{st[k]=e.target.value;draw()});
+document.getElementById('fj').addEventListener('change',e=>{if(e.target.value)open(e.target.value);e.target.value=''});
 // cost sheet
 const dlg=document.getElementById('cs');
+const pdfPath=d=>`cost-sheets/WOT-Cost-Sheet-${d.f}.pdf`,pdfUrl=d=>new URL(pdfPath(d),location.href).href;
+const shareText=d=>`Whispers of Trees, Yelahanka · Flat ${d.f} · ${TL[d.k]} · ${d.fa} facing · Cost sheet (indicative, not a final offer)`;
+let cur=null,curFile=null;
+const toast=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)};
+const copyLink=async d=>{try{await navigator.clipboard.writeText(pdfUrl(d));toast('Link to the PDF copied')}catch{prompt('Copy this link',pdfUrl(d))}};
+const share=async d=>{const title=`WOT cost sheet ${d.f}`,text=shareText(d);
+ try{
+  if(curFile&&navigator.canShare&&navigator.canShare({files:[curFile]})){await navigator.share({files:[curFile],title,text});return}
+  if(navigator.share){await navigator.share({title,text,url:pdfUrl(d)});return}
+ }catch(e){if(e.name=='AbortError')return;if(navigator.share&&e.name=='NotAllowedError'){try{await navigator.share({title,text,url:pdfUrl(d)});return}catch(e2){if(e2.name=='AbortError')return}}}
+ copyLink(d)};
 const row=(l,sub,v,cls='')=>`<tr class="${cls}"><td>${l}${sub?`<small>${sub}</small>`:''}</td><td class="r">${v}</td></tr>`;
-const open=f=>{const d=D.find(x=>x.f==f);if(!d)return;const c=d.c;
+const open=f=>{const d=D.find(x=>x.f==f);if(!d)return;const c=d.c;cur=d;curFile=null;
+ if(navigator.canShare)fetch(pdfPath(d)).then(r=>r.ok?r.blob():null).then(b=>{if(b&&cur==d)curFile=new File([b],`WOT-Cost-Sheet-${d.f}.pdf`,{type:'application/pdf'})}).catch(()=>{});
  dlg.innerHTML=`<div class="cs-h"><h3 id="csT">Flat ${d.f}</h3><p>Whispers of Trees · Cost sheet · Rates w.e.f. 1 Oct 2026</p><button class="x" aria-label="Close">×</button></div>
 <div class="cs-b">
 <div class="facts"><div><span>Type</span><b>${TL[d.k]}</b></div><div><span>Block · floor</span><b>${d.b} · ${FN[d.fl]}</b></div><div><span>Facing</span><b>${d.fa}</b></div><div><span>Built-up area</span><b>${sq(d.bu)} sq ft</b></div><div><span>Saleable area</span><b>${sq(d.sa)} sq ft</b></div><div><span>Car parks</span><b>${R.carSlots}</b></div></div>
 <div class="big"><span>Total consideration (A + B)</span><b>${inr(c.T)}</b></div>
+<div class="acts"><button class="btn" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share PDF</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(d)+'\n'+pdfUrl(d))}">WhatsApp</a><a class="btn o full" href="${pdfPath(d)}" download="WOT-Cost-Sheet-${d.f}.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download cost sheet (PDF)</a></div>
 <div class="disc"><b>Please note:</b> This cost sheet is for information only and is <b>not a final offer</b>. Prices, charges and availability may change without notice. <b>The final offer will be given only at the time of booking.</b></div>
 <h4>A · Basic sale value and GST</h4><table>
 ${row('Basic sale value',`${sq(d.sa)} sq ft × ₹ ${R.rate.toLocaleString('en-IN')} + ${R.carSlots} car parks (${inr(R.carPark)})`,inr(c.base))}
@@ -204,11 +230,11 @@ ${row('Total','100% of A + all of B',inr(c.T),'tot')}
 <li>Delayed payment interest attracts GST. Demands follow the construction milestone of the block the flat is in.</li>
 <li>This price list supersedes all previous price lists. Indicative only; the agreement for sale prevails.</li>
 </ul>
-<div class="acts"><a class="btn" href="cost-sheets/WOT-Cost-Sheet-${d.f}.pdf" download="WOT-Cost-Sheet-${d.f}.pdf">Download cost sheet (PDF)</a><button class="btn o" id="cl">Close</button></div>
+<div class="acts"><button class="btn full" id="cl">Close</button></div>
 </div>`;
  dlg.showModal();dlg.scrollTop=0;history.replaceState(null,'','#'+d.f)};
 const close=()=>{dlg.close();history.replaceState(null,'',location.pathname)};
-dlg.addEventListener('click',e=>{if(e.target==dlg||e.target.closest('.x')||e.target.id=='cl')close();});
+dlg.addEventListener('click',e=>{if(e.target.closest('#sh')){share(cur);return}if(e.target==dlg||e.target.closest('.x')||e.target.id=='cl')close();});
 dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
 document.getElementById('out').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.f)});
 const st2=document.getElementById('stacks');
