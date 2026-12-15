@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WOT availability</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="claude:search" content="A sorted list of the apartments allotted to the developer's share in a two-block residential project, split into Block A and Block B. Each block has a floor-by-unit stack chart that highlights the developer's flats, followed by a sortable, filterable table of flat number, type, floor, facing, undivided share, built-up, common and saleable area. Works like an inventory sheet or unit availability chart.">
+<meta name="claude:search" content="Availability and cost sheets for the developer's share of flats in a two-block apartment project. Stack charts per block show which flats are available; filters by block, 3, 3.5 or 4 BHK and east, north or west facing narrow a list of cards with built-up and saleable area and total price. Each flat opens a full cost sheet with charges, GST and a payment schedule, like a real-estate price list.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a0f);--ink:light-dark(#0f1a12,#eef2ea);--mute:light-dark(#5b6a5e,#9fb0a2);--line:light-dark(#e3e8e1,#22362a);--field:#0b2a12;--onf:#fbf3e4;--acc:#d9a066;--cell:light-dark(#f2f5f0,#132a19);--hit:light-dark(#0b2a12,#d9a066);--onhit:light-dark(#fbf3e4,#0b1a0f);--ba:light-dark(#0b2a12,#8fb894)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a0f);--ink:light-dark(#0f1a12,#eef2ea);--mute:light-dark(#5b6a5e,#9fb0a2);--line:light-dark(#e3e8e1,#22362a);--field:#0b2a12;--onf:#fbf3e4;--acc:#d9a066;--cell:light-dark(#f2f5f0,#132a19);--hit:light-dark(#0b2a12,#d9a066);--onhit:light-dark(#fbf3e4,#0b1a0f);--ba:light-dark(#0b2a12,#8fb894);--card:light-dark(#fff,#10241a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -28,127 +28,197 @@ h2{font-size:30px}
 .stack-card .sub{margin:0 0 12px;font-size:14px}
 .grid{display:grid;gap:4px}
 .grid div{font-size:13px;text-align:center;padding:6px 0;border-radius:4px;background:var(--cell);color:var(--mute)}
-.grid .h{background:none;font-weight:700;color:var(--mute)}
+.grid .h{background:none;font-weight:700}
 .grid .on{background:var(--hit);color:var(--onhit);font-weight:700;cursor:pointer}
+.grid .on.dim{opacity:.25}
 .grid .on:hover,.grid .on:focus{outline:2px solid var(--acc);outline-offset:1px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:10px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--hit)}
 .legend i.o{background:var(--cell)}
-.bars{display:grid;gap:8px;margin-top:6px}
-.bar{display:grid;grid-template-columns:100px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:14px}
-.bar .t{height:14px;background:var(--cell);border-radius:3px;overflow:hidden;display:flex}
-.bar .t span{display:block;height:100%}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:none;color:var(--ink);font:600 15px Manrope,sans-serif;padding:0 16px;min-height:44px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--field);color:var(--onf)}
-select,input{font:16px Manrope,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-input{flex:1 1 180px}
-.btn{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--field);background:none;color:var(--ink);cursor:pointer}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.count{color:var(--mute);font-size:14px;margin-left:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{font:600 13px Manrope,sans-serif;color:var(--mute);text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink);cursor:pointer;white-space:nowrap;user-select:none}
-th.n,td.n{text-align:right}
-th[aria-sort=ascending]::after{content:" ▲"}th[aria-sort=descending]::after{content:" ▼"}
-td{padding:9px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-td.fl{font-weight:700}
-tr.blk td{background:var(--field);color:var(--onf);font:600 16px Outfit,sans-serif;padding:10px 8px}
-tr.flr td{background:var(--cell);font-weight:700;font-size:13px;color:var(--mute);padding:6px 8px}
-tr.sel td{background:light-dark(#fdf1e2,#2a2414)}
-tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
-.pill{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--cell)}
+.filters{display:grid;gap:12px;margin:0 0 18px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow>span{font-size:14px;font-weight:700;color:var(--mute);width:70px}
+.chip{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--field);border-color:var(--field);color:var(--onf)}
+.chip small{font-weight:500;opacity:.7;margin-left:4px}
+input,select{font:16px Manrope,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink)}
+input{flex:1 1 200px}
+button:focus-visible,input:focus-visible,select:focus-visible,.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.count{color:var(--mute);font-size:14px}
+.floor{font:600 13px Manrope,sans-serif;color:var(--mute);margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.floor::after{content:"";flex:1;border-top:1px solid var(--line)}
+.blkh{font:600 24px Outfit,sans-serif;margin:30px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.card{text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;display:grid;gap:12px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cno{font:700 22px Outfit,sans-serif}
+.cmeta{font-size:13px;color:var(--mute)}
+.bhk{font:600 15px Outfit,sans-serif;padding:4px 12px;border-radius:99px;background:var(--ba);color:light-dark(#fbf3e4,#0b1a0f);white-space:nowrap}
+.bhk.t35{background:#a0612b}.bhk.t4{background:var(--acc);color:#1d1406}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0;border-block:1px solid var(--line)}
+.areas b{display:block;font:600 20px Outfit,sans-serif}
+.areas span{font-size:12px;color:var(--mute)}
+.cbot{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.price{font:700 22px Outfit,sans-serif;color:light-dark(#8a4f1f,var(--acc))}
+.cbot small{font-size:13px;color:var(--mute)}
+.face{display:inline-flex;align-items:center;gap:5px}
+.face i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.face.North i{background:#5fa36a}.face.West i{background:#8a99a8}
+/* cost sheet */
+dialog{border:0;padding:0;width:min(760px,100vw);max-height:100dvh;border-radius:16px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(4,12,6,.6)}
+.cs-h{background:var(--field);color:var(--onf);padding:22px 24px;position:sticky;top:0;z-index:1}
+.cs-h p{margin:4px 0 0;color:#cfd8cb;font-size:14px}
+.cs-h h3{font-size:30px}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,243,228,.12);color:var(--onf);font-size:22px;cursor:pointer}
+.cs-b{padding:20px 24px 26px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:18px}
+.facts div{background:var(--cell);border-radius:10px;padding:10px 12px}
+.facts span{display:block;font-size:12px;color:var(--mute)}
+.facts b{font:600 18px Outfit,sans-serif}
+.big{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--cell);border-left:4px solid var(--acc);border-radius:10px;padding:14px 16px;margin:6px 0 20px}
+.big b{font:700 30px Outfit,sans-serif}
+.cs-b h4{font:600 17px Outfit,sans-serif;margin:20px 0 6px}
+.cs-b table{width:100%;border-collapse:collapse;font-size:15px}
+.cs-b td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.cs-b td.r{text-align:right;white-space:nowrap}
+.cs-b td small{display:block;color:var(--mute);font-size:13px}
+.cs-b tr.st td{font-weight:700;border-bottom:2px solid var(--ink)}
+.cs-b tr.tot td{font:700 17px Outfit,sans-serif;background:var(--cell)}
+.notes{font-size:13px;color:var(--mute);padding-left:18px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--field);background:var(--field);color:var(--onf);cursor:pointer}
+.btn.o{background:none;color:var(--ink);border-color:var(--line)}
 footer{color:var(--mute);font-size:14px;padding:26px 0 40px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.blk,.stack tr.flr{padding-block:0}.stack tr.blk td,.stack tr.flr td{padding-inline-start:8px}.stack tr.blk td::before,.stack tr.flr td::before,.stack tfoot td::before{content:none}.stack tfoot td{padding-inline-start:0}.count{margin-left:0;width:100%}}
-@media print{.ctrl,.btn{display:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const r=c.closest('table').tHead.rows[0].cells[i];c.dataset.l=r?r.textContent.replace(/[▲▼]/g,'').trim():''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+@media(max-width:600px){dialog{border-radius:0;height:100dvh}.frow>span{width:100%}.cs-b,.cs-h{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media print{body>*:not(dialog){display:none}dialog{position:static;max-height:none;width:100%}.x,.acts{display:none}.cs-h{-webkit-print-color-adjust:exact;print-color-adjust:exact;position:static}}
+</style></head><body>
 <header><div class="wrap">
-<h1>WOT availability: 93 flats</h1>
-<p>Whispers of Trees, Schedule "E" property. Flats allotted to the developer, Anuka Developers Pvt Ltd, sorted by block, floor and unit.</p>
+<h1>WOT availability</h1>
+<p>Whispers of Trees, Yelahanka, North Bangalore. 3, 3.5 and 4 BHK homes in Block A and Block B. Tap any flat for its full cost sheet.</p>
 <div class="kpis" id="kpis"></div>
 </div></header>
 
 <main class="wrap">
 <section>
 <h2>Where the flats sit</h2>
-<p class="sub">Each square is one flat. Filled squares are builder's share. Tap one to jump to it in the list.</p>
+<p class="sub">Filled squares are available. The filters below also dim the squares that don't match.</p>
 <div class="stacks" id="stacks"></div>
-<div class="legend"><span><i></i>Builder's share</span><span><i class="o"></i>Not in this list</span></div>
-</section>
-
-<section>
-<h2>Mix by type</h2>
-<p class="sub">3 BHK makes up nearly two thirds of the builder's share. All 4 BHK flats are in Block A.</p>
-<div class="bars" id="bars"></div>
+<div class="legend"><span><i></i>Available</span><span><i class="o"></i>Not available</span></div>
 </section>
 
 <section id="list">
-<h2>Full list</h2>
-<p class="sub">Areas in sq ft, as in the agreement schedule. Click a column heading to sort.</p>
-<div class="ctrl">
-<div class="seg" role="group" aria-label="Block" id="blk"><button aria-pressed="true" data-v="">All</button><button aria-pressed="false" data-v="A">Block A</button><button aria-pressed="false" data-v="B">Block B</button></div>
-<select id="ty" aria-label="Type"><option value="">All types</option><option>3 BHK + 3T</option><option>3.5 BHK + 3T</option><option>4 BHK + 4T</option></select>
-<select id="fa" aria-label="Facing"><option value="">All facings</option><option>East</option><option>North</option><option>West</option></select>
-<input id="q" type="search" placeholder="Search flat no, e.g. B-905" aria-label="Search flat number">
-<button class="btn" id="csv">Download CSV</button>
-<span class="count" id="count"></span>
+<h2>Choose a home</h2>
+<p class="sub">Areas in sq ft. Prices are the all-inclusive total (A + B) from the cost sheet.</p>
+<div class="filters">
+<div class="frow" id="fb"><span>Block</span></div>
+<div class="frow" id="ft"><span>Type</span></div>
+<div class="frow" id="ff"><span>Facing</span></div>
+<div class="frow"><span>Find</span><input id="q" type="search" placeholder="Flat no, e.g. B-905" aria-label="Search flat number"><select id="sort" aria-label="Sort"><option value="">Sort: block and floor</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="ad">Built-up: largest first</option></select><span class="count" id="count"></span></div>
 </div>
-<table class="stack" id="tbl"><thead><tr>
-<th data-k="f">Flat no</th><th data-k="t">Type</th><th data-k="fl">Floor</th><th data-k="fa">Facing</th><th class="n" data-k="uds">Undivided share</th><th class="n" data-k="bu">Built-up</th><th class="n" data-k="ca">Common area</th><th class="n" data-k="sa">Saleable area</th>
-</tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table>
+<div id="out"></div>
 </section>
-<footer>Source: Schedule "E" property, pages 15 to 17 of the scanned agreement dated 13 Dec 2026. Floors: Ground, then 1 to 13.</footer>
+<footer>Cost sheets use the rates effective 1 October 2026 and are indicative; they are subject to change and to the final agreement. Stamp duty, registration and TDS are extra as per the notes in each cost sheet.</footer>
 </main>
+
+<dialog id="cs" aria-labelledby="csT"></dialog>
+
 <script>{
 const D=[{"f":"A-102","b":"A","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":1,"fa":"East","uds":947.5,"bu":1567.24,"ca":509.31,"sa":2077},{"f":"A-103","b":"A","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":1,"fa":"West","uds":945.88,"bu":1564.55,"ca":508.44,"sa":2073},{"f":"A-104","b":"A","u":4,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":1,"fa":"North","uds":1045.31,"bu":1729.02,"ca":561.89,"sa":2291},{"f":"A-202","b":"A","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":2,"fa":"East","uds":950.11,"bu":1571.54,"ca":510.71,"sa":2082},{"f":"A-203","b":"A","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":2,"fa":"West","uds":948.48,"bu":1568.85,"ca":509.83,"sa":2079},{"f":"A-204","b":"A","u":4,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":2,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"A-205","b":"A","u":5,"t":"3 BHK + 3T","k":"3BHK","fl":2,"fa":"North","uds":945.75,"bu":1564.33,"ca":508.37,"sa":2073},{"f":"A-301","b":"A","u":1,"t":"4 BHK + 4T","k":"4BHK","fl":3,"fa":"East","uds":1273.92,"bu":2107.16,"ca":684.77,"sa":2792},{"f":"A-302","b":"A","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":3,"fa":"East","uds":947.5,"bu":1567.24,"ca":509.31,"sa":2077},{"f":"A-401","b":"A","u":1,"t":"4 BHK + 4T","k":"4BHK","fl":4,"fa":"East","uds":1278.41,"bu":2114.59,"ca":687.18,"sa":2802},{"f":"A-402","b":"A","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":4,"fa":"East","uds":950.11,"bu":1571.54,"ca":510.71,"sa":2082},{"f":"A-403","b":"A","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":4,"fa":"West","uds":948.48,"bu":1568.85,"ca":509.83,"sa":2079},{"f":"A-404","b":"A","u":4,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":4,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"A-405","b":"A","u":5,"t":"3 BHK + 3T","k":"3BHK","fl":4,"fa":"North","uds":945.75,"bu":1564.33,"ca":508.37,"sa":2073},{"f":"A-505","b":"A","u":5,"t":"3 BHK + 3T","k":"3BHK","fl":5,"fa":"North","uds":943.27,"bu":1560.24,"ca":507.04,"sa":2067},{"f":"A-604","b":"A","u":4,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":6,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"A-605","b":"A","u":5,"t":"3 BHK + 3T","k":"3BHK","fl":6,"fa":"North","uds":945.75,"bu":1564.33,"ca":508.37,"sa":2073},{"f":"A-701","b":"A","u":1,"t":"4 BHK + 4T","k":"4BHK","fl":7,"fa":"East","uds":1273.92,"bu":2107.16,"ca":684.77,"sa":2792},{"f":"A-802","b":"A","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":8,"fa":"East","uds":950.11,"bu":1571.54,"ca":510.71,"sa":2082},{"f":"A-803","b":"A","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":8,"fa":"West","uds":948.48,"bu":1568.85,"ca":509.83,"sa":2079},{"f":"A-804","b":"A","u":4,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":8,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"A-805","b":"A","u":5,"t":"3 BHK + 3T","k":"3BHK","fl":8,"fa":"North","uds":945.75,"bu":1564.33,"ca":508.37,"sa":2073},{"f":"A-901","b":"A","u":1,"t":"4 BHK + 4T","k":"4BHK","fl":9,"fa":"East","uds":1273.92,"bu":2107.16,"ca":684.77,"sa":2792},{"f":"A-1001","b":"A","u":1,"t":"4 BHK + 4T","k":"4BHK","fl":10,"fa":"East","uds":1278.41,"bu":2114.59,"ca":687.18,"sa":2802},{"f":"A-1002","b":"A","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":10,"fa":"East","uds":950.11,"bu":1571.54,"ca":510.71,"sa":2082},{"f":"A-1003","b":"A","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":10,"fa":"West","uds":948.48,"bu":1568.85,"ca":509.83,"sa":2079},{"f":"A-1004","b":"A","u":4,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":10,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"A-1005","b":"A","u":5,"t":"3 BHK + 3T","k":"3BHK","fl":10,"fa":"North","uds":945.75,"bu":1564.33,"ca":508.37,"sa":2073},{"f":"A-1101","b":"A","u":1,"t":"4 BHK + 4T","k":"4BHK","fl":11,"fa":"East","uds":1273.92,"bu":2107.16,"ca":684.77,"sa":2792},{"f":"A-1102","b":"A","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":11,"fa":"East","uds":947.5,"bu":1567.24,"ca":509.31,"sa":2077},{"f":"A-1103","b":"A","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":11,"fa":"West","uds":945.88,"bu":1564.55,"ca":508.44,"sa":2073},{"f":"A-1104","b":"A","u":4,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":11,"fa":"North","uds":1045.31,"bu":1729.02,"ca":561.89,"sa":2291},{"f":"A-1105","b":"A","u":5,"t":"3 BHK + 3T","k":"3BHK","fl":11,"fa":"North","uds":943.27,"bu":1560.24,"ca":507.04,"sa":2067},{"f":"A-1201","b":"A","u":1,"t":"4 BHK + 4T","k":"4BHK","fl":12,"fa":"East","uds":1278.41,"bu":2114.59,"ca":687.18,"sa":2802},{"f":"A-1202","b":"A","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":12,"fa":"East","uds":950.11,"bu":1571.54,"ca":510.71,"sa":2082},{"f":"A-1203","b":"A","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":12,"fa":"West","uds":948.48,"bu":1568.85,"ca":509.83,"sa":2079},{"f":"A-1204","b":"A","u":4,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":12,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"A-1205","b":"A","u":5,"t":"3 BHK + 3T","k":"3BHK","fl":12,"fa":"North","uds":945.75,"bu":1564.33,"ca":508.37,"sa":2073},{"f":"A-1301","b":"A","u":1,"t":"4 BHK + 4T","k":"4BHK","fl":13,"fa":"East","uds":1273.92,"bu":2107.16,"ca":684.77,"sa":2792},{"f":"A-1303","b":"A","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":13,"fa":"West","uds":945.88,"bu":1564.55,"ca":508.44,"sa":2073},{"f":"A-1304","b":"A","u":4,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":13,"fa":"North","uds":1045.31,"bu":1729.02,"ca":561.89,"sa":2291},{"f":"A-1305","b":"A","u":5,"t":"3 BHK + 3T","k":"3BHK","fl":13,"fa":"North","uds":943.27,"bu":1560.24,"ca":507.04,"sa":2067},{"f":"B-G05","b":"B","u":5,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":0,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"B-G06","b":"B","u":6,"t":"3 BHK + 3T","k":"3BHK","fl":0,"fa":"North","uds":843.84,"bu":1395.77,"ca":453.59,"sa":1849},{"f":"B-103","b":"B","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":1,"fa":"East","uds":947.5,"bu":1567.24,"ca":509.31,"sa":2077},{"f":"B-104","b":"B","u":4,"t":"3 BHK + 3T","k":"3BHK","fl":1,"fa":"West","uds":862.19,"bu":1426.12,"ca":463.45,"sa":1890},{"f":"B-201","b":"B","u":1,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":2,"fa":"North","uds":1045.7,"bu":1729.67,"ca":562.09,"sa":2292},{"f":"B-203","b":"B","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":2,"fa":"East","uds":950.11,"bu":1571.54,"ca":510.71,"sa":2082},{"f":"B-206","b":"B","u":6,"t":"3 BHK + 3T","k":"3BHK","fl":2,"fa":"North","uds":843.84,"bu":1395.77,"ca":453.59,"sa":1849},{"f":"B-301","b":"B","u":1,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":3,"fa":"North","uds":1042.32,"bu":1724.07,"ca":560.28,"sa":2284},{"f":"B-302","b":"B","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":3,"fa":"East","uds":863.75,"bu":1428.71,"ca":464.29,"sa":1893},{"f":"B-303","b":"B","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":3,"fa":"East","uds":947.5,"bu":1567.24,"ca":509.31,"sa":2077},{"f":"B-304","b":"B","u":4,"t":"3 BHK + 3T","k":"3BHK","fl":3,"fa":"West","uds":862.19,"bu":1426.12,"ca":463.45,"sa":1890},{"f":"B-305","b":"B","u":5,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":3,"fa":"North","uds":1045.31,"bu":1729.02,"ca":561.89,"sa":2291},{"f":"B-306","b":"B","u":6,"t":"3 BHK + 3T","k":"3BHK","fl":3,"fa":"North","uds":833.75,"bu":1379.08,"ca":448.16,"sa":1827},{"f":"B-403","b":"B","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":4,"fa":"East","uds":950.11,"bu":1571.54,"ca":510.71,"sa":2082},{"f":"B-404","b":"B","u":4,"t":"3 BHK + 3T","k":"3BHK","fl":4,"fa":"West","uds":863.29,"bu":1427.95,"ca":464.05,"sa":1892},{"f":"B-405","b":"B","u":5,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":4,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"B-406","b":"B","u":6,"t":"3 BHK + 3T","k":"3BHK","fl":4,"fa":"North","uds":843.84,"bu":1395.77,"ca":453.59,"sa":1849},{"f":"B-501","b":"B","u":1,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":5,"fa":"North","uds":1042.32,"bu":1724.07,"ca":560.28,"sa":2284},{"f":"B-505","b":"B","u":5,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":5,"fa":"North","uds":1045.31,"bu":1729.02,"ca":561.89,"sa":2291},{"f":"B-603","b":"B","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":6,"fa":"East","uds":950.11,"bu":1571.54,"ca":510.71,"sa":2082},{"f":"B-604","b":"B","u":4,"t":"3 BHK + 3T","k":"3BHK","fl":6,"fa":"West","uds":863.29,"bu":1427.95,"ca":464.05,"sa":1892},{"f":"B-605","b":"B","u":5,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":6,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"B-606","b":"B","u":6,"t":"3 BHK + 3T","k":"3BHK","fl":6,"fa":"North","uds":843.84,"bu":1395.77,"ca":453.59,"sa":1849},{"f":"B-701","b":"B","u":1,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":7,"fa":"North","uds":1042.32,"bu":1724.07,"ca":560.28,"sa":2284},{"f":"B-704","b":"B","u":4,"t":"3 BHK + 3T","k":"3BHK","fl":7,"fa":"West","uds":862.19,"bu":1426.12,"ca":463.45,"sa":1890},{"f":"B-705","b":"B","u":5,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":7,"fa":"North","uds":1045.31,"bu":1729.02,"ca":561.89,"sa":2291},{"f":"B-802","b":"B","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":8,"fa":"East","uds":864.92,"bu":1430.64,"ca":464.92,"sa":1896},{"f":"B-803","b":"B","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":8,"fa":"East","uds":950.11,"bu":1571.54,"ca":510.71,"sa":2082},{"f":"B-804","b":"B","u":4,"t":"3 BHK + 3T","k":"3BHK","fl":8,"fa":"West","uds":863.29,"bu":1427.95,"ca":464.05,"sa":1892},{"f":"B-805","b":"B","u":5,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":8,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"B-806","b":"B","u":6,"t":"3 BHK + 3T","k":"3BHK","fl":8,"fa":"North","uds":843.84,"bu":1395.77,"ca":453.59,"sa":1849},{"f":"B-901","b":"B","u":1,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":9,"fa":"North","uds":1042.32,"bu":1724.07,"ca":560.28,"sa":2284},{"f":"B-902","b":"B","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":9,"fa":"East","uds":863.75,"bu":1428.71,"ca":464.29,"sa":1893},{"f":"B-903","b":"B","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":9,"fa":"East","uds":947.5,"bu":1567.24,"ca":509.31,"sa":2077},{"f":"B-904","b":"B","u":4,"t":"3 BHK + 3T","k":"3BHK","fl":9,"fa":"West","uds":862.19,"bu":1426.12,"ca":463.45,"sa":1890},{"f":"B-905","b":"B","u":5,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":9,"fa":"North","uds":1045.31,"bu":1729.02,"ca":561.89,"sa":2291},{"f":"B-906","b":"B","u":6,"t":"3 BHK + 3T","k":"3BHK","fl":9,"fa":"North","uds":833.75,"bu":1379.08,"ca":448.16,"sa":1827},{"f":"B-1003","b":"B","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":10,"fa":"East","uds":950.11,"bu":1571.54,"ca":510.71,"sa":2082},{"f":"B-1004","b":"B","u":4,"t":"3 BHK + 3T","k":"3BHK","fl":10,"fa":"West","uds":863.29,"bu":1427.95,"ca":464.05,"sa":1892},{"f":"B-1005","b":"B","u":5,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":10,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"B-1006","b":"B","u":6,"t":"3 BHK + 3T","k":"3BHK","fl":10,"fa":"North","uds":843.84,"bu":1395.77,"ca":453.59,"sa":1849},{"f":"B-1101","b":"B","u":1,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":11,"fa":"North","uds":1042.32,"bu":1724.07,"ca":560.28,"sa":2284},{"f":"B-1103","b":"B","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":11,"fa":"East","uds":947.5,"bu":1567.24,"ca":509.31,"sa":2077},{"f":"B-1104","b":"B","u":4,"t":"3 BHK + 3T","k":"3BHK","fl":11,"fa":"West","uds":862.19,"bu":1426.12,"ca":463.45,"sa":1890},{"f":"B-1106","b":"B","u":6,"t":"3 BHK + 3T","k":"3BHK","fl":11,"fa":"North","uds":833.75,"bu":1379.08,"ca":448.16,"sa":1827},{"f":"B-1201","b":"B","u":1,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":12,"fa":"North","uds":1045.7,"bu":1729.67,"ca":562.09,"sa":2292},{"f":"B-1202","b":"B","u":2,"t":"3 BHK + 3T","k":"3BHK","fl":12,"fa":"East","uds":864.92,"bu":1430.64,"ca":464.92,"sa":1896},{"f":"B-1203","b":"B","u":3,"t":"3 BHK + 3T","k":"3BHK","fl":12,"fa":"East","uds":950.11,"bu":1571.54,"ca":510.71,"sa":2082},{"f":"B-1204","b":"B","u":4,"t":"3 BHK + 3T","k":"3BHK","fl":12,"fa":"West","uds":863.29,"bu":1427.95,"ca":464.05,"sa":1892},{"f":"B-1205","b":"B","u":5,"t":"3.5 BHK + 3T","k":"3.5BHK","fl":12,"fa":"North","uds":1048.76,"bu":1734.73,"ca":563.74,"sa":2298},{"f":"B-1206","b":"B","u":6,"t":"3 BHK + 3T","k":"3BHK","fl":12,"fa":"North","uds":843.84,"bu":1395.77,"ca":453.59,"sa":1849}];
+// Rates from Cost_Sheet_Whispers_of_Trees.xlsx (w.e.f. 1 Oct 2026)
+const R={rate:9500,carPark:600000,carSlots:2,plc:{East:150,North:100,West:0},floorRise:25,frFrom:4,gstA:.05,club:200000,infra:300,maint:5,corpus:60,legal:50000,gstB:.18};
+const SCH=[['Booking amount','On booking',10],['Agreement amount','Within 30 days of booking',10],['Completion of foundation','Construction milestone',7],['Completion of ground floor','Construction milestone',7],['Completion of 2nd floor','Construction milestone',7],['Completion of 4th floor','Construction milestone',7],['Completion of 6th floor','Construction milestone',7],['Completion of 8th floor','Construction milestone',7],['Completion of 10th floor','Construction milestone',7],['Completion of 12th floor','Construction milestone',7],['Completion of terrace','Construction milestone',7],['Completion of internal plastering','Construction milestone',7],['Completion of flooring','Construction milestone',5],['On registration / possession','5% plus all other charges (B)',5]];
 const FN=['Ground','1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th','11th','12th','13th'];
-const fmt=(n,d=0)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const A=D.filter(d=>d.b=='A'),B=D.filter(d=>d.b=='B'),sum=(a,k)=>a.reduce((s,d)=>s+d[k],0);
-document.getElementById('kpis').innerHTML=[
- [D.length,'flats in total','a'],[A.length,'in Block A'],[B.length,'in Block B'],[fmt(sum(D,'sa')),'sq ft saleable']
-].map(([v,l,c])=>`<div class="kpi"><b class="${c||''}">${v}</b><span>${l}</span></div>`).join('');
+const TL={'3BHK':'3 BHK','3.5BHK':'3.5 BHK','4BHK':'4 BHK'},TC={'3BHK':'','3.5BHK':'t35','4BHK':'t4'},TT={'3BHK':'3 BHK + 3 toilets','3.5BHK':'3.5 BHK + 3 toilets','4BHK':'4 BHK + 4 toilets'};
+const inr=n=>'₹ '+Math.round(n).toLocaleString('en-IN');
+const cr=n=>n>=1e7?'₹ '+(n/1e7).toFixed(2)+' Cr':'₹ '+(n/1e5).toFixed(1)+' L';
+const sq=n=>n.toLocaleString('en-IN',{maximumFractionDigits:2});
+const cost=d=>{const s=d.sa,base=s*R.rate+R.carPark,plcR=R.plc[d.fa]||0,plc=s*plcR,fl=Math.max(0,d.fl-(R.frFrom-1)),fr=s*R.floorRise*fl,subA=base+plc+fr,gA=Math.round(subA*R.gstA),A=subA+gA;
+ const ob=[['Clubhouse membership','Fixed',R.club],['Infrastructure development','₹ '+R.infra+' / sq ft',s*R.infra],['Maintenance for 1 year','₹ '+R.maint+' / sq ft / month × 12',s*R.maint*12],['Corpus fund','₹ '+R.corpus+' / sq ft, one time',s*R.corpus],['Legal charges','Fixed',R.legal]];
+ const subB=ob.reduce((a,x)=>a+x[2],0),gB=Math.round(subB*R.gstB),B=subB+gB;
+ const pay=SCH.map(x=>[...x,Math.round(A*x[2]/100)]);const paid=pay.slice(0,-1).reduce((a,x)=>a+x[3],0);pay[pay.length-1][3]=A-paid+B;
+ return{base,plcR,plc,fl,fr,subA,gA,A,ob,subB,gB,B,T:A+B,pay}};
+D.forEach(d=>d.c=cost(d));
+const A_=D.filter(d=>d.b=='A'),B_=D.filter(d=>d.b=='B');
+const lo=Math.min(...D.map(d=>d.c.T)),hi=Math.max(...D.map(d=>d.c.T));
+document.getElementById('kpis').innerHTML=[[D.length,'homes available','a'],[A_.length,'in Block A'],[B_.length,'in Block B'],['₹ '+(lo/1e7).toFixed(2)+'–'+(hi/1e7).toFixed(2)+' Cr','all-inclusive price range']].map(([v,l,c])=>`<div class="kpi"><b class="${c||''}">${v}</b><span>${l}</span></div>`).join('');
+// filters
+let st={b:'',t:'',f:'',q:'',s:''};
+const chips=(id,key,opts)=>{document.getElementById(id).insertAdjacentHTML('beforeend',opts.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="false">${l}</button>`).join(''))};
+const n=(k,v)=>D.filter(d=>d[k]==v).length;
+chips('fb','b',[['','All'],['A',`Block A <small>${A_.length}</small>`],['B',`Block B <small>${B_.length}</small>`]]);
+chips('ft','t',[['','All'],['3BHK',`3 BHK <small>${n('k','3BHK')}</small>`],['3.5BHK',`3.5 BHK <small>${n('k','3.5BHK')}</small>`],['4BHK',`4 BHK <small>${n('k','4BHK')}</small>`]]);
+chips('ff','f',[['','All'],['East',`East facing <small>${n('fa','East')}</small>`],['North',`North facing <small>${n('fa','North')}</small>`],['West',`West facing <small>${n('fa','West')}</small>`]]);
+const match=d=>(!st.b||d.b==st.b)&&(!st.t||d.k==st.t)&&(!st.f||d.fa==st.f)&&(!st.q||d.f.toLowerCase().replace('-','').includes(st.q.toLowerCase().replace('-','')));
 // stacks
-const units={A:5,B:6},top={A:13,B:13};
-document.getElementById('stacks').innerHTML=['A','B'].map(b=>{
- const set=new Map(D.filter(d=>d.b==b).map(d=>[d.fl+'-'+d.u,d]));const n=units[b];
- let h=`<div class="grid" style="grid-template-columns:56px repeat(${n},minmax(0,1fr))"><div class="h"></div>`;
- for(let u=1;u<=n;u++)h+=`<div class="h">0${u}</div>`;
- for(let f=top[b];f>=0;f--){h+=`<div class="h">${f?f:'G'}</div>`;for(let u=1;u<=n;u++){const d=set.get(f+'-'+u);h+=d?`<div class="on" tabindex="0" role="button" data-f="${d.f}" title="${d.f} · ${d.t} · ${d.fa}">${d.f.slice(2)}</div>`:'<div>·</div>'}}
- const c=D.filter(d=>d.b==b);
- return `<div class="stack-card"><h3>Block ${b}</h3><p class="sub">${c.length} flats · ${fmt(sum(c,'sa'))} sq ft saleable</p>${h}</div></div>`}).join('');
-// bars
-const T=['3 BHK + 3T','3.5 BHK + 3T','4 BHK + 4T'];
-document.getElementById('bars').innerHTML=T.map(t=>{const a=A.filter(d=>d.t==t).length,b=B.filter(d=>d.t==t).length,m=60;
- return `<div class="bar"><span>${t.replace(' + ',' +')}</span><div class="t"><span style="width:${a/m*100}%;background:var(--ba)" title="Block A ${a}"></span><span style="width:${b/m*100}%;background:var(--acc)" title="Block B ${b}"></span></div><span><b>${a+b}</b> <small>(A ${a}, B ${b})</small></span></div>`}).join('')+
- '<div class="legend"><span><i style="background:var(--ba)"></i>Block A</span><span><i style="background:var(--acc)"></i>Block B</span></div>';
-// table
-let st={blk:'',ty:'',fa:'',q:'',k:null,dir:1,sel:''};
-try{const s=JSON.parse(localStorage.getItem('bsList')||'{}');Object.assign(st,s,{sel:''})}catch(e){}
-const save=()=>{try{localStorage.setItem('bsList',JSON.stringify({blk:st.blk,ty:st.ty,fa:st.fa,k:st.k,dir:st.dir}))}catch(e){}};
-const rows=()=>{let r=D.filter(d=>(!st.blk||d.b==st.blk)&&(!st.ty||d.t==st.ty)&&(!st.fa||d.fa==st.fa)&&(!st.q||d.f.toLowerCase().replace('-','').includes(st.q.toLowerCase().replace('-',''))));
- if(st.k)r=[...r].sort((x,y)=>(x[st.k]>y[st.k]?1:x[st.k]<y[st.k]?-1:0)*st.dir||(x.b>y.b?1:-1)||x.fl-y.fl||x.u-y.u);return r};
-const draw=()=>{const r=rows();let h='',lb='',lf=-1;const grouped=!st.k;
- for(const d of r){if(grouped&&d.b!=lb){const c=r.filter(x=>x.b==d.b);h+=`<tr class="blk"><td colspan="8">Block ${d.b} · ${c.length} flats</td></tr>`;lb=d.b;lf=-1}
-  if(grouped&&d.fl!=lf){h+=`<tr class="flr"><td colspan="8">${FN[d.fl]} floor</td></tr>`;lf=d.fl}
-  h+=`<tr id="r-${d.f}" class="${st.sel==d.f?'sel':''}"><td class="fl">${esc(d.f)}</td><td><span class="pill">${esc(d.t)}</span></td><td>${FN[d.fl]}</td><td>${esc(d.fa)}</td><td class="n">${fmt(d.uds,2)}</td><td class="n">${fmt(d.bu,2)}</td><td class="n">${fmt(d.ca,2)}</td><td class="n">${fmt(d.sa)}</td></tr>`}
- document.getElementById('tb').innerHTML=h||'<tr><td colspan="8">No flats match these filters.</td></tr>';
- document.getElementById('tf').innerHTML=r.length?`<tr><td>Total</td><td>${r.length} flats</td><td></td><td></td><td class="n">${fmt(sum(r,'uds'),2)}</td><td class="n">${fmt(sum(r,'bu'),2)}</td><td class="n">${fmt(sum(r,'ca'),2)}</td><td class="n">${fmt(sum(r,'sa'))}</td></tr>`:'';
- document.getElementById('count').textContent=`Showing ${r.length} of ${D.length}`;
- for(const b of document.querySelectorAll('#blk button'))b.setAttribute('aria-pressed',b.dataset.v==st.blk);
- for(const th of document.querySelectorAll('th'))th.setAttribute('aria-sort',th.dataset.k==st.k?(st.dir>0?'ascending':'descending'):'none');
- document.getElementById('ty').value=st.ty;document.getElementById('fa').value=st.fa;save()};
-document.getElementById('blk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.blk=b.dataset.v;draw()}});
-document.getElementById('ty').addEventListener('change',e=>{st.ty=e.target.value;draw()});
-document.getElementById('fa').addEventListener('change',e=>{st.fa=e.target.value;draw()});
+const units={A:5,B:6};
+document.getElementById('stacks').innerHTML=['A','B'].map(b=>{const set=new Map(D.filter(d=>d.b==b).map(d=>[d.fl+'-'+d.u,d]));const u=units[b];
+ let h=`<div class="grid" style="grid-template-columns:44px repeat(${u},minmax(0,1fr))"><div class="h"></div>`;for(let i=1;i<=u;i++)h+=`<div class="h">0${i}</div>`;
+ for(let f=13;f>=0;f--){h+=`<div class="h">${f||'G'}</div>`;for(let i=1;i<=u;i++){const d=set.get(f+'-'+i);h+=d?`<div class="on" tabindex="0" role="button" data-f="${d.f}" title="${d.f} · ${TL[d.k]} · ${d.fa} facing">${d.f.slice(2)}</div>`:'<div>·</div>'}}
+ const c=D.filter(d=>d.b==b);return `<div class="stack-card"><h3>Block ${b}</h3><p class="sub">${c.length} homes available</p>${h}</div></div>`}).join('');
+const card=d=>`<button class="card" data-f="${d.f}"><div class="ctop"><div><div class="cno">${d.f}</div><div class="cmeta">${FN[d.fl]} floor · <span class="face ${d.fa}"><i></i>${d.fa} facing</span></div></div><span class="bhk ${TC[d.k]}">${TL[d.k]}</span></div>
+<div class="areas"><div><b>${sq(d.bu)}</b><span>Built-up sq ft</span></div><div><b>${sq(d.sa)}</b><span>Saleable sq ft</span></div></div>
+<div class="cbot"><span class="price">${cr(d.c.T)}</span><small>View cost sheet →</small></div></button>`;
+const draw=()=>{let r=D.filter(match);
+ if(st.s){const k={pa:d=>d.c.T,pd:d=>-d.c.T,ad:d=>-d.bu}[st.s];r=[...r].sort((x,y)=>k(x)-k(y))}
+ let h='';
+ if(st.s)h=`<div class="cards">${r.map(card).join('')}</div>`;
+ else for(const b of ['A','B']){const rb=r.filter(d=>d.b==b);if(!rb.length)continue;h+=`<h3 class="blkh">Block ${b} <small class="count">· ${rb.length} homes</small></h3>`;
+  for(let f=0;f<=13;f++){const rf=rb.filter(d=>d.fl==f);if(rf.length)h+=`<div class="floor">${FN[f]} floor</div><div class="cards">${rf.map(card).join('')}</div>`}}
+ document.getElementById('out').innerHTML=h||'<p class="sub">No homes match these filters.</p>';
+ document.getElementById('count').textContent=`${r.length} of ${D.length} homes`;
+ for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',st[c.dataset.k]==c.dataset.v);
+ for(const c of document.querySelectorAll('.grid .on')){const d=D.find(x=>x.f==c.dataset.f);c.classList.toggle('dim',!match(d))}};
+document.querySelector('.filters').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){st[c.dataset.k]=c.dataset.v;draw()}});
 document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value.trim();draw()});
-document.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;
- if(st.k!=k){st.k=k;st.dir=1}else if(st.dir>0)st.dir=-1;else st.k=null;draw()});
-const jump=f=>{st={...st,blk:'',ty:'',fa:'',q:'',sel:f};document.getElementById('q').value='';draw();const el=document.getElementById('r-'+f);if(el)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-document.getElementById('stacks').addEventListener('click',e=>{const c=e.target.closest('.on');if(c)jump(c.dataset.f)});
-document.getElementById('stacks').addEventListener('keydown',e=>{const c=e.target.closest('.on');if(c&&(e.key=='Enter'||e.key==' ')){e.preventDefault();jump(c.dataset.f)}});
-document.getElementById('csv').addEventListener('click',()=>{const r=rows();const csv=['Flat No,Block,Type,Floor,Facing,Undivided Share (sft),Built Up (sft),Common Area (sft),Saleable Area (sft)',...r.map(d=>[d.f,d.b,d.t,FN[d.fl],d.fa,d.uds.toFixed(2),d.bu.toFixed(2),d.ca.toFixed(2),d.sa].join(','))].join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='builders-share-flats.csv';document.body.appendChild(a);a.click();a.remove()});
+document.getElementById('sort').addEventListener('change',e=>{st.s=e.target.value;draw()});
+// cost sheet
+const dlg=document.getElementById('cs');
+const row=(l,sub,v,cls='')=>`<tr class="${cls}"><td>${l}${sub?`<small>${sub}</small>`:''}</td><td class="r">${v}</td></tr>`;
+const open=f=>{const d=D.find(x=>x.f==f);if(!d)return;const c=d.c;
+ dlg.innerHTML=`<div class="cs-h"><h3 id="csT">Flat ${d.f}</h3><p>Whispers of Trees · Cost sheet · Rates w.e.f. 1 Oct 2026</p><button class="x" aria-label="Close">×</button></div>
+<div class="cs-b">
+<div class="facts"><div><span>Type</span><b>${TL[d.k]}</b></div><div><span>Block · floor</span><b>${d.b} · ${FN[d.fl]}</b></div><div><span>Facing</span><b>${d.fa}</b></div><div><span>Built-up area</span><b>${sq(d.bu)} sq ft</b></div><div><span>Saleable area</span><b>${sq(d.sa)} sq ft</b></div><div><span>Car parks</span><b>${R.carSlots}</b></div></div>
+<div class="big"><span>Total consideration (A + B)</span><b>${inr(c.T)}</b></div>
+<h4>A · Basic sale value and GST</h4><table>
+${row('Basic sale value',`${sq(d.sa)} sq ft × ₹ ${R.rate.toLocaleString('en-IN')} + ${R.carSlots} car parks (${inr(R.carPark)})`,inr(c.base))}
+${row('Preferred location charge (PLC)',`${d.fa} facing · ₹ ${c.plcR} / sq ft`,c.plc?inr(c.plc):'Nil')}
+${row('Floor rise',c.fl?`₹ ${R.floorRise} / sq ft × ${c.fl} floor${c.fl>1?'s':''} (from 4th floor)`:'Applies from the 4th floor',c.fr?inr(c.fr):'Nil')}
+${row('Taxable value','',inr(c.subA),'st')}
+${row('GST @ 5%','',inr(c.gA))}
+${row('Total cost of the unit incl. GST (A)','',inr(c.A),'tot')}
+</table>
+<h4>B · Other charges</h4><table>
+${c.ob.map(x=>row(x[0],x[1],inr(x[2]))).join('')}
+${row('Subtotal before GST','',inr(c.subB),'st')}
+${row('GST @ 18%','',inr(c.gB))}
+${row('Total other charges (B)','',inr(c.B),'tot')}
+</table>
+<h4>Payment schedule</h4><table>
+${c.pay.map(x=>row(`${x[0]} · ${x[2]}%`,x[1],inr(x[3]))).join('')}
+${row('Total','100% of A + all of B',inr(c.T),'tot')}
+</table>
+<h4>Notes</h4><ul class="notes">
+<li>Floor rise of ₹ 25 / sq ft per floor from the 4th floor. PLC: East ₹ 150, North ₹ 100, West nil per sq ft.</li>
+<li>Stamp duty and registration charges are paid by the buyer at registration, at prevailing government rates.</li>
+<li>1% TDS under Section 194-IA of the Income Tax Act is deducted by the buyer and paid to the Income Tax Department.</li>
+<li>GST and other statutory charges are at prevailing rates and may change; any new levies are payable on demand.</li>
+<li>Delayed payment interest attracts GST. Demands follow the construction milestone of the block the flat is in.</li>
+<li>This price list supersedes all previous price lists. Indicative only; the agreement for sale prevails.</li>
+</ul>
+<div class="acts"><button class="btn" id="pr">Print or save as PDF</button><button class="btn o" id="cl">Close</button></div>
+</div>`;
+ dlg.showModal();dlg.scrollTop=0;history.replaceState(null,'','#'+d.f)};
+const close=()=>{dlg.close();history.replaceState(null,'',location.pathname)};
+dlg.addEventListener('click',e=>{if(e.target==dlg||e.target.closest('.x')||e.target.id=='cl')close();if(e.target.id=='pr')window.print()});
+dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
+document.getElementById('out').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.f)});
+const st2=document.getElementById('stacks');
+st2.addEventListener('click',e=>{const c=e.target.closest('.on');if(c)open(c.dataset.f)});
+st2.addEventListener('keydown',e=>{const c=e.target.closest('.on');if(c&&(e.key=='Enter'||e.key==' ')){e.preventDefault();open(c.dataset.f)}});
 draw();
+if(location.hash.length>1)open(decodeURIComponent(location.hash.slice(1)));
 }</script>
 </body></html>
