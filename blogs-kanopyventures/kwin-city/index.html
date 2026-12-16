@@ -300,6 +300,7 @@ document.addEventListener('submit',function(e){
   </a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#toolkit">Tools</a></li>
     <li><a href="#phases">Phases</a></li>
     <li><a href="#connectivity">Connectivity</a></li>
     <li><a href="#projects">Nearby Projects</a></li>
@@ -353,6 +354,29 @@ document.addEventListener('submit',function(e){
   <img onerror="this.style.display='none'" src="https://kwincity.in/public/images/kwincityLogo1.png" alt="KWIN City official logo — Karnataka Government smart city initiative">
   <p>An initiative of the Government of Karnataka · KIADB · Invest Karnataka</p>
 </div>
+
+<!-- kwin-toolkit -->
+<section class="section" id="toolkit">
+  <div class="wrap">
+    <div class="section-label">Free KWIN City toolkit</div>
+    <h2 class="section-h2">Plan your plot purchase <em>with real numbers</em></h2>
+    <p class="section-sub">Five free tools built for buyers in the KWIN City corridor. No sign up needed.</p>
+    <div class="tk-grid"><a class="tk-card" href="/kwin-city/plot-cost-calculator/"><i>₹</i><b>Plot Cost Calculator</b><span>Stamp duty, registration and loan EMI. See your all in cost.</span><em>Open tool →</em></a><a class="tk-card" href="/kwin-city/plot-returns-calculator/"><i>📈</i><b>Plot Returns Calculator</b><span>Three growth scenarios and the break even growth you need.</span><em>Open tool →</em></a><a class="tk-card" href="/kwin-city/plot-area-converter/"><i>📐</i><b>Plot Area Converter</b><span>Sq ft, guntas, cents and acres. 30x40 and 40x60 included.</span><em>Open tool →</em></a><a class="tk-card" href="/kwin-city/plot-buyer-checklist/"><i>✅</i><b>Plot Buyer Checklist</b><span>17 checks on title, approvals and registration before you pay.</span><em>Open tool →</em></a><a class="tk-card" href="/kwin-city/corridor-map/"><i>🗺️</i><b>Corridor Map</b><span>An animated tour of Doddaballapur, the STRR and the airport side.</span><em>Open tool →</em></a></div>
+  </div>
+</section>
+<style>
+.tk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:30px}
+.tk-card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:var(--text);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.tk-card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(201,150,58,.18),transparent 60%);transform:translateX(-120%);transition:transform .8s}
+.tk-card:hover{transform:translateY(-5px);box-shadow:0 18px 34px -20px rgba(11,15,14,.45);border-color:var(--teal)}
+.tk-card:hover:before{transform:translateX(120%)}
+.tk-card i{font-style:normal;font-size:30px;line-height:1}
+.tk-card b{font-family:var(--serif);font-size:18px;color:var(--forest)}
+.tk-card span{font-size:14.5px;color:var(--muted);flex:1}
+.tk-card em{font-style:normal;font-weight:700;font-size:14px;color:var(--teal);margin-top:6px}
+@media(prefers-reduced-motion:reduce){.tk-card,.tk-card:before{transition:none}}
+</style>
+<!-- /kwin-toolkit -->
 
 <!-- ABOUT -->
 <section class="section" id="about">
