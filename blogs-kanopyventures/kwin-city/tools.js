@@ -203,7 +203,7 @@
     map.on('click', function () { map.scrollWheelZoom.enable(); });
     function icon(label, cls) { return L.divIcon({ className: 'pm ' + (cls || ''), html: '<span class="pin"><i></i><b>' + label + '</b></span>', iconSize: [0, 0] }); }
     var markers = {};
-    ids.forEach(function (id) { markers[id] = L.marker(PT[id].ll, { icon: icon(PT[id].n), title: PT[id].n }).addTo(map); markers[id].on('click', function () { pick(id, true); }); });
+    ids.forEach(function (id) { markers[id] = L.marker(PT[id].ll, { icon: icon(PT[id].n, (PT[id].p ? 'proj' : 'town') + (id === 'bandi' ? ' bandi' : '')), title: PT[id].n, zIndexOffset: id === 'bandi' ? 800 : (PT[id].p ? 400 : 0) }).addTo(map); markers[id].on('click', function () { pick(id, true); }); });
     var rings = L.layerGroup(), strr = L.layerGroup(), route = L.layerGroup().addTo(map);
     function drawRings() {
       rings.clearLayers(); var c = PT[origin].ll;
@@ -216,7 +216,8 @@
     L.polyline(['dabaspet', 'doddaballapur', 'devanahalli', 'hoskote'].map(function (k) { return PT[k].ll; }), { color: '#0D9E8D', weight: 4, opacity: .9, dashArray: '2 9', lineCap: 'round', interactive: false }).addTo(strr);
     strr.addTo(map);
     var all = L.latLngBounds(ids.map(function (k) { return PT[k].ll; }));
-    function fit() { map.fitBounds(all, { padding: [30, 30] }); }
+    var core = L.latLngBounds(['kwin', 'nelamangala', 'dabaspet', 'bandi', 'godrej', 'samooha', 'candrill', 'sattva', 'ashwa'].map(function (k) { return PT[k].ll; }));
+    function fit() { map.fitBounds(core, { padding: [36, 36] }); }
     var cards = $$('.mapcard[data-for]'), pills = $$('.pills[role=group] button'), obtns = $$('#origins button'), cur = null, timer;
     function fmt(n) { return String(n).replace(/\.0$/, ''); }
     function setOrigin(o) {
@@ -229,7 +230,7 @@
       $('#dt-body').innerHTML = rows.map(function (d) { var r = F[o][d]; return '<tr><th scope="row"><button type="button" data-id="' + d + '">' + PT[d].n + '</button><span class="bar"><i style="--w:' + (r.road / mx * 100).toFixed(1) + '%"></i></span></th><td>' + fmt(r.road) + ' km</td><td>' + r.min + ' min</td><td class="hide-s">' + fmt(r.air) + ' km</td></tr>'; }).join('');
       $$('#dt-body button').forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-id'), true); }); });
       pills.forEach(function (b) { b.hidden = b.getAttribute('data-id') === o; });
-      pick(cur && cur !== o ? cur : (o === 'kwin' ? 'dabaspet' : 'kwin'));
+      pick(cur && cur !== o ? cur : (o === 'kwin' ? 'bandi' : 'kwin'));
     }
     function pick(id, manual) {
       cur = id; route.clearLayers();
@@ -256,7 +257,8 @@
     $$('#dt-body button').forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-id'), true); }); });
     function tog(btn, layer) { btn.addEventListener('click', function () { var on = btn.classList.toggle('on'); on ? layer.addTo(map) : map.removeLayer(layer); }); }
     tog($('#t-rings'), rings); tog($('#t-strr'), strr);
-    $('#t-fit').addEventListener('click', function () { route.clearLayers(); fit(); });
+    $('#t-towns').addEventListener('click', function () { var on = this.classList.toggle('on'); $('#lmap').classList.toggle('hide-towns', !on); });
+    $('#t-fit').addEventListener('click', function () { route.clearLayers(); map.fitBounds(all, { padding: [30, 30] }); });
     var tour = $('#tour');
     tour.addEventListener('click', function () {
       if (timer) { stop(); return; }
@@ -264,7 +266,7 @@
       tour.textContent = 'Pause the tour'; track('corridor-map'); pick(seq[0]);
       timer = setInterval(function () { i = (i + 1) % seq.length; pick(seq[i]); }, 4200);
     });
-    fit(); setOrigin('kwin'); pick('dabaspet');
+    fit(); setOrigin('kwin'); pick('bandi');
     setTimeout(function () { map.invalidateSize(); fit(); }, 300);
     setWA('Hi Kanopy, I was looking at your KWIN City location map and want to know which plots are close to KWIN City, Nelamangala and Dabaspet.');
   }

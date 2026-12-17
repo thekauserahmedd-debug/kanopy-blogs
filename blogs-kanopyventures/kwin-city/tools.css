@@ -318,3 +318,23 @@ h1{max-width:20ch}
 .pills.o button.on{background:var(--gold);border-color:#7a5612;color:#1a1205}
 .pills button[hidden]{display:none}
 @media(max-width:560px){.compare{padding:14px}.compare .cmp{gap:6px}.compare .cmp div{padding:10px}.compare b{font-size:20px}.compare span{font-size:12px}}
+
+/* v8 projects */
+.pm.proj .pin b{background:#fff7e6;border-color:#C9963A;color:#2b1d05;font-size:12px}
+.pm.proj .pin i{background:#C9963A;border-radius:3px;width:13px;height:13px}
+.pm.bandi .pin b{background:#0B0F0E;color:#E8B55A;border-color:#E8B55A;font-size:14px;padding:7px 11px}
+.pm.bandi .pin i{background:#E8B55A;width:18px;height:18px;border-color:#0B0F0E;box-shadow:0 0 0 3px #E8B55A}
+.pm.kw .pin b{background:var(--gold);color:#1a1205;border-color:#7a5612}
+.pm.sel .pin b{background:var(--night);color:#fff;border-color:var(--night)}
+.hide-towns .pm.town:not(.kw):not(.sel){display:none}
+.pills.pj button{border-color:#C9963A;background:#fff7e6}
+.pills.pj button.bd{background:#0B0F0E;color:#E8B55A;border-color:#E8B55A}
+.pills.pj button.on{background:var(--night);color:#fff}
+.projbox{margin:14px 0;padding:14px;border-radius:12px;background:#fff7e6;border:1px solid #C9963A}
+.projbox>b{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7a5612}
+.projbox p{margin-top:8px}
+.projbox .fine{font-size:13.5px;color:var(--muted)}
+.dt.pt tr.hl th,.dt.pt tr.hl td{background:#0B0F0E;color:#E8B55A}
+.dt.pt tr.hl button{color:#E8B55A;border-color:#E8B55A}
+.dt.pt th,.dt.pt td{padding:10px 6px}
+.dt.pt tbody th{width:34%}
