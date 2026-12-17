@@ -298,3 +298,23 @@ h1{max-width:20ch}
 .dt .bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:4px;animation:grow 1.2s ease both}
 @keyframes grow{from{width:0}}
 @media(max-width:560px){.mapview .mstats b{font-size:21px}.mapview .mstats{grid-template-columns:1fr 1fr 1fr;gap:6px}.mapview .mstats div{padding:10px}.mapview .mstats span{font-size:12px}.lmap{height:62vh;min-height:380px}.mapcard .stats{gap:6px}.dt th,.dt td{font-size:14px;padding:11px 4px}.dt tbody th{width:56%}.pm .pin b{font-size:12.5px}}
+
+/* v7 compare + origin */
+.compare{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.compare h2{font:700 clamp(20px,4.4vw,26px) var(--serif);color:var(--night);margin-bottom:12px}
+.compare .cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.compare .cmp div{background:var(--teal-pale);border-radius:12px;padding:12px 14px}
+.compare .cmp .best{background:var(--night);color:#fff}
+.compare small{display:block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.compare .best small{color:var(--gold2)}
+.compare b{display:block;font:700 clamp(22px,5vw,32px) var(--serif);margin:3px 0;white-space:nowrap}
+.compare span{font-size:13.5px;color:var(--muted)}
+.compare .best span{color:rgba(255,255,255,.85)}
+.compare p{margin-top:12px;font-size:15.5px;line-height:1.65}
+.originbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.originbar>span{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.originbar .pills{margin-top:0}
+.pills button.on{background:var(--night);border-color:var(--night);color:#fff}
+.pills.o button.on{background:var(--gold);border-color:#7a5612;color:#1a1205}
+.pills button[hidden]{display:none}
+@media(max-width:560px){.compare{padding:14px}.compare .cmp{gap:6px}.compare .cmp div{padding:10px}.compare b{font-size:20px}.compare span{font-size:12px}}

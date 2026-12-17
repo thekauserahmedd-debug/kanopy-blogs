@@ -197,61 +197,76 @@
   /* ---------- corridor map (Leaflet + OpenStreetMap) ---------- */
   function initMap() {
     var raw = $('#mapdata'); if (!raw || !window.L) return;
-    var D = JSON.parse(raw.textContent), K = D.kwin, P = D.places, ids = Object.keys(P).sort(function (a, b) { return P[a].road - P[b].road; });
-    var map = L.map('lmap', { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView(K, 10);
+    var D = JSON.parse(raw.textContent), PT = D.pts, F = D.from, origin = 'kwin', ids = Object.keys(PT);
+    var map = L.map('lmap', { scrollWheelZoom: false }).setView(PT.kwin.ll, 10);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
     map.on('click', function () { map.scrollWheelZoom.enable(); });
     function icon(label, cls) { return L.divIcon({ className: 'pm ' + (cls || ''), html: '<span class="pin"><i></i><b>' + label + '</b></span>', iconSize: [0, 0] }); }
     var markers = {};
-    var kw = L.marker(K, { icon: icon('KWIN City', 'kw'), zIndexOffset: 1000, keyboard: true, title: 'KWIN City' }).addTo(map);
-    kw.on('click', function () { pick('kwin', true); });
-    ids.forEach(function (id) {
-      var m = L.marker(P[id].ll, { icon: icon(P[id].n), title: P[id].n }).addTo(map);
-      m.on('click', function () { pick(id, true); });
-      markers[id] = m;
-    });
+    ids.forEach(function (id) { markers[id] = L.marker(PT[id].ll, { icon: icon(PT[id].n), title: PT[id].n }).addTo(map); markers[id].on('click', function () { pick(id, true); }); });
     var rings = L.layerGroup(), strr = L.layerGroup(), route = L.layerGroup().addTo(map);
-    [10, 25, 50].forEach(function (km) {
-      L.circle(K, { radius: km * 1000, color: '#C9963A', weight: 1.5, dashArray: '6 7', fill: false, interactive: false }).addTo(rings);
-      var lat = K[0] + km / 111.2;
-      L.marker([lat, K[1]], { interactive: false, icon: L.divIcon({ className: 'ringlbl', html: '<b>' + km + ' km</b>', iconSize: [0, 0] }) }).addTo(rings);
-    });
+    function drawRings() {
+      rings.clearLayers(); var c = PT[origin].ll;
+      [10, 25, 50].forEach(function (km) {
+        L.circle(c, { radius: km * 1000, color: '#C9963A', weight: 1.5, dashArray: '6 7', fill: false, interactive: false }).addTo(rings);
+        L.marker([c[0] + km / 111.2, c[1]], { interactive: false, icon: L.divIcon({ className: 'ringlbl', html: '<b>' + km + ' km</b>', iconSize: [0, 0] }) }).addTo(rings);
+      });
+    }
     rings.addTo(map);
-    var sp = ['dabaspet', 'doddaballapur', 'devanahalli', 'hoskote'].map(function (k) { return P[k].ll; });
-    L.polyline(sp, { color: '#0D9E8D', weight: 4, opacity: .9, dashArray: '2 9', lineCap: 'round', interactive: false }).addTo(strr);
+    L.polyline(['dabaspet', 'doddaballapur', 'devanahalli', 'hoskote'].map(function (k) { return PT[k].ll; }), { color: '#0D9E8D', weight: 4, opacity: .9, dashArray: '2 9', lineCap: 'round', interactive: false }).addTo(strr);
     strr.addTo(map);
-    var all = L.latLngBounds([K]); ids.forEach(function (id) { all.extend(P[id].ll); });
+    var all = L.latLngBounds(ids.map(function (k) { return PT[k].ll; }));
     function fit() { map.fitBounds(all, { padding: [30, 30] }); }
-    fit();
-    var cards = $$('.mapcard[data-for]'), btns = $$('.pills button, .dt button'), order = ['kwin'].concat(ids), timer;
+    var cards = $$('.mapcard[data-for]'), pills = $$('.pills[role=group] button'), obtns = $$('#origins button'), cur = null, timer;
+    function fmt(n) { return String(n).replace(/\.0$/, ''); }
+    function setOrigin(o) {
+      origin = o;
+      obtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-origin') === o); });
+      ids.forEach(function (k) { var el = markers[k].getElement(); if (el) { el.classList.toggle('kw', k === o); el.classList.remove('sel'); } });
+      drawRings(); route.clearLayers();
+      var rows = Object.keys(F[o]).sort(function (a, b) { return F[o][a].road - F[o][b].road; }), mx = F[o][rows[rows.length - 1]].road;
+      $('#dt-title').textContent = 'Distance from ' + PT[o].n;
+      $('#dt-body').innerHTML = rows.map(function (d) { var r = F[o][d]; return '<tr><th scope="row"><button type="button" data-id="' + d + '">' + PT[d].n + '</button><span class="bar"><i style="--w:' + (r.road / mx * 100).toFixed(1) + '%"></i></span></th><td>' + fmt(r.road) + ' km</td><td>' + r.min + ' min</td><td class="hide-s">' + fmt(r.air) + ' km</td></tr>'; }).join('');
+      $$('#dt-body button').forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-id'), true); }); });
+      pills.forEach(function (b) { b.hidden = b.getAttribute('data-id') === o; });
+      pick(cur && cur !== o ? cur : (o === 'kwin' ? 'dabaspet' : 'kwin'));
+    }
     function pick(id, manual) {
-      route.clearLayers();
-      markers && Object.keys(markers).forEach(function (k) { markers[k].getElement() && markers[k].getElement().classList.toggle('sel', k === id); });
-      btns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-id') === id); });
-      cards.forEach(function (c) { var on = c.getAttribute('data-for') === id; c.hidden = !on; if (on) { c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap'); } });
-      if (id === 'kwin') { map.flyTo(K, 11, { duration: .9 }); }
+      cur = id; route.clearLayers();
+      ids.forEach(function (k) { var el = markers[k].getElement(); if (el) el.classList.toggle('sel', k === id && k !== origin); });
+      pills.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-id') === id); });
+      $$('#dt-body button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-id') === id); });
+      cards.forEach(function (c) { var on = c.getAttribute('data-for') === id; c.hidden = !on; if (on) {
+        var r = id === origin ? null : F[origin][id], st = c.querySelector('[data-stats]'), a = c.querySelector('[data-dir]');
+        st.innerHTML = r ? '<div><small>By road from ' + PT[origin].n + '</small><b>' + fmt(r.road) + ' km</b></div><div><small>Drive, no traffic</small><b>' + r.min + ' min</b></div><div><small>Straight line</small><b>' + fmt(r.air) + ' km</b></div>' : '<div><small>Measuring from here</small><b>' + PT[id].n + '</b></div>';
+        if (r) a.href = 'https://www.google.com/maps/dir/?api=1&origin=' + PT[origin].ll.join(',') + '&destination=' + PT[id].ll.join(',') + '&travelmode=driving'; a.textContent = r ? 'Live directions in Google Maps' : 'Open in Google Maps';
+        c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap'); } });
+      if (id === origin) { map.flyTo(PT[id].ll, 11, { duration: .9 }); }
       else {
-        var r = P[id], line = L.polyline([K].concat(r.geo, [r.ll]), { color: '#0A7B6E', weight: 6, opacity: .95, lineJoin: 'round' }).addTo(route);
-        L.polyline([K].concat(r.geo, [r.ll]), { color: '#fff', weight: 2, opacity: .85, dashArray: '1 10', lineCap: 'round' }).addTo(route);
-        line.bindTooltip(r.road + ' km  ·  ' + r.min + ' min', { permanent: true, direction: 'center', className: 'rt', opacity: 1 }).openTooltip();
+        var r2 = F[origin][id], pts = [PT[origin].ll].concat(r2.geo, [PT[id].ll]), line = L.polyline(pts, { color: '#0A7B6E', weight: 6, opacity: .95, lineJoin: 'round' }).addTo(route);
+        L.polyline(pts, { color: '#fff', weight: 2, opacity: .85, dashArray: '1 10', lineCap: 'round' }).addTo(route);
+        line.bindTooltip(fmt(r2.road) + ' km  ·  ' + r2.min + ' min', { permanent: true, direction: 'center', className: 'rt', opacity: 1 }).openTooltip();
         map.flyToBounds(line.getBounds(), { padding: [50, 50], duration: .9, maxZoom: 12 });
       }
       if (manual) { stop(); track('corridor-map'); }
     }
     function stop() { clearInterval(timer); timer = null; var t = $('#tour'); if (t) t.textContent = 'Play the tour'; }
-    btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-id'), true); var m = $('#lmap'); if (m && m.getBoundingClientRect().top < 0) m.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+    pills.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-id'), true); var m = $('#lmap'); if (m && m.getBoundingClientRect().top < 0) m.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+    obtns.forEach(function (b) { b.addEventListener('click', function () { stop(); setOrigin(b.getAttribute('data-origin')); track('corridor-map'); }); });
+    $$('#dt-body button').forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-id'), true); }); });
     function tog(btn, layer) { btn.addEventListener('click', function () { var on = btn.classList.toggle('on'); on ? layer.addTo(map) : map.removeLayer(layer); }); }
     tog($('#t-rings'), rings); tog($('#t-strr'), strr);
     $('#t-fit').addEventListener('click', function () { route.clearLayers(); fit(); });
     var tour = $('#tour');
     tour.addEventListener('click', function () {
       if (timer) { stop(); return; }
-      var i = 0; tour.textContent = 'Pause the tour'; track('corridor-map'); pick(order[0]);
-      timer = setInterval(function () { i = (i + 1) % order.length; pick(order[i]); }, 4200);
+      var seq = ids.filter(function (k) { return k !== origin; }).sort(function (a, b) { return F[origin][a].road - F[origin][b].road; }), i = 0;
+      tour.textContent = 'Pause the tour'; track('corridor-map'); pick(seq[0]);
+      timer = setInterval(function () { i = (i + 1) % seq.length; pick(seq[i]); }, 4200);
     });
-    pick('kwin');
+    fit(); setOrigin('kwin'); pick('dabaspet');
     setTimeout(function () { map.invalidateSize(); fit(); }, 300);
-    setWA('Hi Kanopy, I was looking at your KWIN City location map and want to know which plots are close to KWIN City, the STRR and the airport side.');
+    setWA('Hi Kanopy, I was looking at your KWIN City location map and want to know which plots are close to KWIN City, Nelamangala and Dabaspet.');
   }
 
   var inits = { cost: initCost, returns: initReturns, converter: initConv, checklist: initChecklist, map: initMap };
