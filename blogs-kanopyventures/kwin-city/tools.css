@@ -254,3 +254,47 @@ h1{max-width:20ch}
 .kv .tot span{min-width:0}
 .chart text{font-size:15px}
 @media(max-width:560px){.chart text{font-size:25px}}
+
+/* ===== v6 real map ===== */
+.mapview .mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.mapview .mstats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mapview .mstats small{display:block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.mapview .mstats b{white-space:nowrap;display:block;font:700 clamp(24px,5vw,34px)/1.1 var(--serif);color:var(--night);margin:4px 0 2px}
+.mapview .mstats span{font-size:13.5px;color:var(--muted)}
+.lmapbox{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px rgba(11,15,14,.14)}
+.lmap{height:min(640px,72vh);min-height:420px;background:#dfe6e2}
+.lmap .leaflet-control-attribution{font-size:11px}
+.mapctl{position:absolute;z-index:500;top:12px;left:62px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 74px)}
+.mapctl button{font:700 13px var(--sans);min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(11,15,14,.18);background:rgba(255,255,255,.96);color:var(--night);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mapctl button.on{background:var(--night);color:#fff;border-color:var(--night)}
+.maphint{position:absolute;z-index:500;left:12px;bottom:26px;background:rgba(11,15,14,.82);color:#fff;font:600 12.5px var(--sans);padding:7px 12px;border-radius:999px;pointer-events:none}
+.pm{background:none;border:0}
+.pm .pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.pm .pin b{order:1;font:700 13px/1 var(--sans);background:#fff;color:var(--night);padding:6px 9px;border-radius:8px;border:1.5px solid var(--teal)}
+.pm .pin i{order:2;width:14px;height:14px;border-radius:50%;background:var(--teal);border:3px solid #fff;margin-top:3px}
+.pm.sel .pin b{background:var(--night);color:#fff;border-color:var(--night)}
+.pm.sel .pin i{background:var(--gold2)}
+.pm.kw .pin b{background:var(--gold);color:#1a1205;border-color:#7a5612;font-size:15px;padding:8px 12px}
+.pm.kw .pin i{background:var(--gold);width:20px;height:20px;box-shadow:0 0 0 0 rgba(201,150,58,.7);animation:kwp 2s infinite}
+@keyframes kwp{to{box-shadow:0 0 0 22px rgba(201,150,58,0)}}
+.ringlbl b{position:absolute;transform:translate(-50%,-50%);font:700 12px var(--mono);color:#7a5612;background:rgba(255,247,226,.95);padding:2px 7px;border-radius:6px;border:1px solid #C9963A;white-space:nowrap}
+.rt{background:var(--night);color:#fff;border:0;font:700 14px var(--sans);padding:6px 10px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.rt:before{display:none}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pills button{font:700 14px var(--sans);min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--night);cursor:pointer}
+.pills button.on,.pills button:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.mapcard .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 4px}
+.mapcard .stats div{background:var(--teal-pale);border-radius:12px;padding:10px 12px}
+.mapcard .stats small{display:block;font-size:12px;color:var(--muted)}
+.mapcard .stats b{font:700 clamp(18px,4.6vw,26px) var(--serif);color:var(--night)}
+.mapcard .actions{margin-top:12px}
+.dt{width:100%;border-collapse:collapse;margin-top:14px}
+.dt th,.dt td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.dt thead th{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.dt tbody th{font-weight:600;width:52%}
+.dt td{font-weight:700;color:var(--night);white-space:nowrap}
+.dt button{all:unset;cursor:pointer;color:var(--night);font-weight:700;border-bottom:1.5px dotted var(--teal)}
+.dt .bar{display:block;height:6px;background:var(--teal-pale);border-radius:4px;margin-top:7px;overflow:hidden}
+.dt .bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:4px;animation:grow 1.2s ease both}
+@keyframes grow{from{width:0}}
+@media(max-width:560px){.mapview .mstats b{font-size:21px}.mapview .mstats{grid-template-columns:1fr 1fr 1fr;gap:6px}.mapview .mstats div{padding:10px}.mapview .mstats span{font-size:12px}.lmap{height:62vh;min-height:380px}.mapcard .stats{gap:6px}.dt th,.dt td{font-size:14px;padding:11px 4px}.dt tbody th{width:56%}.pm .pin b{font-size:12.5px}}

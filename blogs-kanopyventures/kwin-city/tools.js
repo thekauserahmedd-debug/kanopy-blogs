@@ -194,30 +194,64 @@
     update();
   }
 
-  /* ---------- corridor map ---------- */
+  /* ---------- corridor map (Leaflet + OpenStreetMap) ---------- */
   function initMap() {
-    var nodes = $$('.map .node'), cards = $$('.mapcard[data-for]'), btns = $$('.maplist button'), order = nodes.map(function (n) { return n.getAttribute('data-id'); }), timer;
+    var raw = $('#mapdata'); if (!raw || !window.L) return;
+    var D = JSON.parse(raw.textContent), K = D.kwin, P = D.places, ids = Object.keys(P).sort(function (a, b) { return P[a].road - P[b].road; });
+    var map = L.map('lmap', { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView(K, 10);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    map.on('click', function () { map.scrollWheelZoom.enable(); });
+    function icon(label, cls) { return L.divIcon({ className: 'pm ' + (cls || ''), html: '<span class="pin"><i></i><b>' + label + '</b></span>', iconSize: [0, 0] }); }
+    var markers = {};
+    var kw = L.marker(K, { icon: icon('KWIN City', 'kw'), zIndexOffset: 1000, keyboard: true, title: 'KWIN City' }).addTo(map);
+    kw.on('click', function () { pick('kwin', true); });
+    ids.forEach(function (id) {
+      var m = L.marker(P[id].ll, { icon: icon(P[id].n), title: P[id].n }).addTo(map);
+      m.on('click', function () { pick(id, true); });
+      markers[id] = m;
+    });
+    var rings = L.layerGroup(), strr = L.layerGroup(), route = L.layerGroup().addTo(map);
+    [10, 25, 50].forEach(function (km) {
+      L.circle(K, { radius: km * 1000, color: '#C9963A', weight: 1.5, dashArray: '6 7', fill: false, interactive: false }).addTo(rings);
+      var lat = K[0] + km / 111.2;
+      L.marker([lat, K[1]], { interactive: false, icon: L.divIcon({ className: 'ringlbl', html: '<b>' + km + ' km</b>', iconSize: [0, 0] }) }).addTo(rings);
+    });
+    rings.addTo(map);
+    var sp = ['dabaspet', 'doddaballapur', 'devanahalli', 'hoskote'].map(function (k) { return P[k].ll; });
+    L.polyline(sp, { color: '#0D9E8D', weight: 4, opacity: .9, dashArray: '2 9', lineCap: 'round', interactive: false }).addTo(strr);
+    strr.addTo(map);
+    var all = L.latLngBounds([K]); ids.forEach(function (id) { all.extend(P[id].ll); });
+    function fit() { map.fitBounds(all, { padding: [30, 30] }); }
+    fit();
+    var cards = $$('.mapcard[data-for]'), btns = $$('.pills button, .dt button'), order = ['kwin'].concat(ids), timer;
     function pick(id, manual) {
-      nodes.forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-id') === id); });
+      route.clearLayers();
+      markers && Object.keys(markers).forEach(function (k) { markers[k].getElement() && markers[k].getElement().classList.toggle('sel', k === id); });
       btns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-id') === id); });
       cards.forEach(function (c) { var on = c.getAttribute('data-for') === id; c.hidden = !on; if (on) { c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap'); } });
+      if (id === 'kwin') { map.flyTo(K, 11, { duration: .9 }); }
+      else {
+        var r = P[id], line = L.polyline([K].concat(r.geo, [r.ll]), { color: '#0A7B6E', weight: 6, opacity: .95, lineJoin: 'round' }).addTo(route);
+        L.polyline([K].concat(r.geo, [r.ll]), { color: '#fff', weight: 2, opacity: .85, dashArray: '1 10', lineCap: 'round' }).addTo(route);
+        line.bindTooltip(r.road + ' km  ·  ' + r.min + ' min', { permanent: true, direction: 'center', className: 'rt', opacity: 1 }).openTooltip();
+        map.flyToBounds(line.getBounds(), { padding: [50, 50], duration: .9, maxZoom: 12 });
+      }
       if (manual) { stop(); track('corridor-map'); }
     }
     function stop() { clearInterval(timer); timer = null; var t = $('#tour'); if (t) t.textContent = 'Play the tour'; }
-    nodes.forEach(function (n) {
-      n.addEventListener('click', function () { pick(n.getAttribute('data-id'), true); });
-      n.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(n.getAttribute('data-id'), true); } });
-    });
-    btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-id'), true); }); });
+    btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-id'), true); var m = $('#lmap'); if (m && m.getBoundingClientRect().top < 0) m.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+    function tog(btn, layer) { btn.addEventListener('click', function () { var on = btn.classList.toggle('on'); on ? layer.addTo(map) : map.removeLayer(layer); }); }
+    tog($('#t-rings'), rings); tog($('#t-strr'), strr);
+    $('#t-fit').addEventListener('click', function () { route.clearLayers(); fit(); });
     var tour = $('#tour');
-    if (tour) tour.addEventListener('click', function () {
+    tour.addEventListener('click', function () {
       if (timer) { stop(); return; }
-      var i = 0; tour.textContent = 'Pause the tour'; track('corridor-map');
-      pick(order[0]);
-      timer = setInterval(function () { i = (i + 1) % order.length; pick(order[i]); }, 3200);
+      var i = 0; tour.textContent = 'Pause the tour'; track('corridor-map'); pick(order[0]);
+      timer = setInterval(function () { i = (i + 1) % order.length; pick(order[i]); }, 4200);
     });
     pick('kwin');
-    setWA('Hi Kanopy, I was looking at your KWIN City corridor map and want to know which plots are close to KWIN City, STRR and the airport side.');
+    setTimeout(function () { map.invalidateSize(); fit(); }, 300);
+    setWA('Hi Kanopy, I was looking at your KWIN City location map and want to know which plots are close to KWIN City, the STRR and the airport side.');
   }
 
   var inits = { cost: initCost, returns: initReturns, converter: initConv, checklist: initChecklist, map: initMap };
