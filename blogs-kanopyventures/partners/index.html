@@ -65,11 +65,25 @@
   .pipe .eyebrow{color:var(--goldd)}
   .meter{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden;background:#f1ebe1;margin:10px 0 12px}
   .meter i{background:var(--c)}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{--c:var(--wine);display:flex;align-items:center;gap:7px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-weight:600}
-  .chip:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-  .chip b{color:var(--c)}
-  .chip.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+  .pipehead{display:flex;align-items:center;gap:12px;width:100%;background:none;color:var(--ink);padding:0;text-align:left}
+  .pipehead:hover:not(:disabled){transform:none;box-shadow:none}
+  #showing{margin-left:auto;font-size:12.5px;color:var(--mute)}
+  .chev{width:9px;height:9px;border:solid var(--goldd);border-width:0 2px 2px 0;transform:rotate(225deg);transition:transform .25s;margin:4px 4px 0}
+  .shut .chev{transform:rotate(45deg);margin-top:-4px}
+  .fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease,visibility .3s}
+  .fold>div{overflow:hidden;min-height:0}
+  .shut .fold{grid-template-rows:0fr;visibility:hidden}
+  .shut .meter{margin-bottom:0}
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px;align-items:start}
+  .stage h5{margin:0 0 7px;font:700 11px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  .stage>div{display:grid;gap:7px}
+  .stage.top{grid-column:1/-1}
+  .stage.top>div{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .chip{--c:var(--wine);display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:color-mix(in srgb,var(--c) 8%,#fff);color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 22%,#fff);border-left:5px solid var(--c);border-radius:11px;padding:9px 12px;font-weight:600}
+  .chip b{font:800 18px var(--head);color:var(--c)}
+  .chip.zero{opacity:.55}
+  .chip.on{background:var(--c);border-color:var(--c);color:#fff;opacity:1}
+  .chip.on b{color:#fff}
 
   .panel{padding:20px}
   .panel h2{font-size:23px;margin-bottom:14px}
@@ -157,8 +171,10 @@
     .hero h1{font-size:27px}
     main{padding:0 12px 30px}
     .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
-    .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
-    .chip{flex:none}
+    .pipe{padding:14px}
+    .stages{grid-template-columns:1fr}
+    .stage>div{grid-template-columns:1fr 1fr}
+    .chip{font-size:12.5px;padding:8px 10px;line-height:1.25}
     .bar input,.bar button{width:100%}
     table,tbody,tr,td{display:block;width:100%}
     thead{display:none}
@@ -218,10 +234,12 @@
       </form>
     </div>
 
-    <div class="card pipe">
-      <div class="eyebrow">Pipeline</div>
+    <div class="card pipe" id="pipe">
+      <button class="pipehead" id="pipeToggle" aria-expanded="true" aria-controls="pipeBody">
+        <span class="eyebrow">Pipeline</span><span id="showing"></span><span class="chev" aria-hidden="true"></span>
+      </button>
       <div class="meter" id="meter"></div>
-      <div class="chips" id="tiles"></div>
+      <div class="fold" id="pipeBody"><div><div class="stages" id="tiles"></div></div></div>
     </div>
 
     <div class="card" style="overflow:hidden">
@@ -437,6 +455,17 @@ function cell(main, sub) {
 function count(f) { return data.leads.filter(function (l) { return matches(l, f); }).length; }
 function pick(f) { filter = f; draw(); }
 
+var STAGES = [
+  ["Calling", ["New", "RNR", "Prospect", "Verified"]],
+  ["Site visit", ["Site Visit Scheduled", "Site Visit Done", "Post-Visit Prospect"]],
+  ["Closed", ["Booking", "Dead"]]
+];
+
+function fold(shut) {
+  $("pipe").classList.toggle("shut", shut);
+  $("pipeToggle").setAttribute("aria-expanded", String(!shut));
+}
+
 function kpi(label, f, colour) {
   var b = el("button", null, "kpi" + (filter === f ? " on" : ""));
   b.style.setProperty("--c", colour);
@@ -451,7 +480,12 @@ function kpi(label, f, colour) {
 function chip(f, cls) {
   var b = el("button", null, "chip " + cls + (filter === f ? " on" : ""));
   b.append(el("span", f), el("b", count(f)));
-  b.onclick = function () { pick(f); };
+  if (!count(f)) b.classList.add("zero");
+  b.onclick = function () {
+    pick(f);
+    // on a phone, fold the board away so the chosen leads are in view
+    if (matchMedia("(max-width:800px)").matches) { fold(true); $("pipe").scrollIntoView({ behavior: "smooth" }); }
+  };
   return b;
 }
 
@@ -476,10 +510,19 @@ function draw() {
     ? (waiting || due ? waiting + " waiting for an update, " + due + " follow-up" + (due === 1 ? "" : "s") + " due." : "Every open lead is up to date.")
     : count("Open leads") + " of your leads are being worked on.";
 
-  var chips = data.statuses.map(function (s) { return chip(s, tone(s)); });
-  chips.unshift(chip("All", ""));
-  if (presales) chips.splice(1, 0, chip("Follow-up due", "s1"));
-  $("tiles").replaceChildren.apply($("tiles"), chips);
+  var top = [chip("All", "")];
+  if (presales) top.push(chip("Follow-up due", "s1"));
+  var groups = [["", top]].concat(STAGES.map(function (g) {
+    return [g[0], g[1].map(function (s) { return chip(s, tone(s)); })];
+  }));
+  $("tiles").replaceChildren.apply($("tiles"), groups.map(function (g) {
+    var box = el("div", null, g[0] ? "stage" : "stage top"), list = el("div");
+    list.append.apply(list, g[1]);
+    if (g[0]) box.append(el("h5", g[0]));
+    box.append(list);
+    return box;
+  }));
+  $("showing").textContent = "Showing: " + filter + " (" + count(filter) + ")";
 
   $("meter").replaceChildren.apply($("meter"), data.statuses.filter(count).map(function (s) {
     var i = el("i", null, tone(s));
@@ -589,6 +632,7 @@ $("out").onclick = signOut;
 $("refresh").onclick = function () { load(function () { say("Updated."); }); };
 $("search").oninput = draw;
 $("upForm").elements.status.onchange = statusChanged;
+$("pipeToggle").onclick = function () { fold(!$("pipe").classList.contains("shut")); };
 $("dClose").onclick = function () { $("dlg").close(); };
 $("addToggle").onclick = function () { $("addBox").classList.toggle("hide"); };
 
