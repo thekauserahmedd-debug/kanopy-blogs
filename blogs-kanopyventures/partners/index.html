@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kanopy – Partner Leads</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root{--g:#1f3d2b;--gold:#b8913f;--bg:#f5f3ee;--line:#e2ddd2;--mute:#6b6b63}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#1c1c1a;font-size:15px}
+  header{background:var(--g);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  header b{font-size:17px}
+  header small{display:block;color:#d9c79c}
+  main{max-width:1100px;margin:0 auto;padding:16px}
+  button,input,select,textarea{font:inherit}
+  input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+  button{border:0;border-radius:8px;padding:10px 16px;background:var(--g);color:#fff;cursor:pointer}
+  button.alt{background:#fff;color:var(--g);border:1px solid var(--g)}
+  header button{background:transparent;border:1px solid #ffffff66;padding:6px 10px;white-space:nowrap}
+  header>div:last-child{display:flex;gap:6px;flex-shrink:0}
+  button:disabled{opacity:.5}
+  .hide{display:none!important}
+  .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+  #login{max-width:360px;margin:60px auto}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:14px}
+  .tile{background:#fff;color:#1c1c1a;border:1px solid var(--line);text-align:left;padding:10px 12px}
+  .tile strong{display:block;font-size:24px;color:var(--g)}
+  .tile span{font-size:12px;color:var(--mute)}
+  .tile.on{border:2px solid var(--gold);padding:9px 11px}
+  .tile.warn strong{color:#a9431e}
+  .bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .bar input{flex:1;min-width:180px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .full{grid-column:1/-1}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--mute);font-weight:600}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#faf7ef}
+  td small{display:block;color:var(--mute)}
+  .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;background:#eee;white-space:nowrap}
+  .s0{background:#e3ecfa;color:#1d4a8c}.s1{background:#fdf0d5;color:#855800}.s2,.s3{background:#e8f1e4;color:#2e5d24}
+  .s4,.s5,.s6{background:#efe6f7;color:#59308a}.s7{background:var(--g);color:#fff}.s8{background:#f6e1db;color:#8c2f12}
+  #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1c1c1a;color:#fff;padding:12px 18px;border-radius:10px;max-width:90%;z-index:9}
+  dialog{border:0;border-radius:14px;padding:18px;width:min(560px,94vw);max-height:90vh}
+  dialog::backdrop{background:#0007}
+  dl{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin:12px 0}
+  dt{color:var(--mute);font-size:13px}dd{margin:0;overflow-wrap:anywhere}
+  .log{border-top:1px solid var(--line);padding:8px 0;font-size:13px}
+  .log small{color:var(--mute)}
+  a{color:var(--g)}
+  @media(max-width:700px){
+    main{padding:10px}
+    .tiles{grid-template-columns:repeat(3,1fr)}
+    table,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    table{background:none;border:0}
+    tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:8px 0}
+    td{border:0;padding:3px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div id="login" class="box hide">
+  <h2 style="margin-top:0">Kanopy Partner Leads</h2>
+  <form id="loginForm">
+    <label for="code">Your passcode</label>
+    <input id="code" type="password" autocomplete="current-password" required>
+    <p><button>Sign in</button></p>
+  </form>
+</div>
+
+<div id="app" class="hide">
+  <header>
+    <div><b>Kanopy Partner Leads</b><small id="who"></small></div>
+    <div><button id="refresh">Refresh</button> <button id="out">Sign out</button></div>
+  </header>
+  <main>
+    <div class="tiles" id="tiles"></div>
+
+    <div class="box hide" id="addBox">
+      <button id="addToggle">+ Add a lead</button>
+      <form id="addForm" class="grid hide" style="margin-top:14px">
+        <div><label>Name *</label><input name="name" required maxlength="80"></div>
+        <div><label>Mobile *</label><input name="mobile" type="tel" required></div>
+        <div><label>Alternate mobile</label><input name="altMobile" type="tel"></div>
+        <div><label>Email</label><input name="email" type="email"></div>
+        <div><label>Project</label><input name="project" list="projects"><datalist id="projects"></datalist></div>
+        <div><label>Lead's location</label><input name="location"></div>
+        <div><label>Budget</label><input name="budget"></div>
+        <div class="full"><label>Notes</label><textarea name="notes" rows="2" maxlength="500"></textarea></div>
+        <div class="full"><button>Submit lead</button></div>
+      </form>
+    </div>
+
+    <div class="bar">
+      <input id="search" placeholder="Search name, mobile or lead ID">
+      <button class="alt" id="csv">Download list</button>
+    </div>
+    <table>
+      <thead><tr><th>Lead</th><th>Mobile</th><th>Status</th><th>Visit / follow-up</th><th>Pre-sales remarks</th><th>Last update</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="hide" style="text-align:center;color:var(--mute)">No leads here yet.</p>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <div style="display:flex;justify-content:space-between;gap:10px">
+    <h3 id="dTitle" style="margin:0"></h3>
+    <button class="alt" id="dClose">Close</button>
+  </div>
+  <dl id="dInfo"></dl>
+
+  <form id="upForm" class="grid">
+    <div><label>Status</label><select name="status"></select></div>
+    <div><label>Site visit date</label><input name="visitDate" type="date"></div>
+    <div><label>Next follow-up</label><input name="followUp" type="date"></div>
+    <div class="full"><label>Call remarks (Prime Path can read this)</label><textarea name="note" rows="2" maxlength="500"></textarea></div>
+    <div class="full"><button>Save update</button></div>
+  </form>
+
+  <form id="noteForm">
+    <label>Add a note for pre-sales</label>
+    <textarea name="note" rows="2" maxlength="500" required></textarea>
+    <p><button>Send note</button></p>
+  </form>
+
+  <h4 style="margin-bottom:4px">History</h4>
+  <div id="log"></div>
+</dialog>
+
+<div id="msg" class="hide"></div>
+
+<script>
+var API_URL = "https://script.google.com/macros/s/AKfycbzLG3ZW_g6WY_KHyorEKs9PrjKL07yOLkhIp2qRrJYis8ZcFZ90FNMdFa2QhG-gCw43/exec";
+var $ = function (id) { return document.getElementById(id); };
+var code = "", data = null, filter = "All", openId = "", timer;
+
+function store(v) { try { v ? localStorage.setItem("kv_code", v) : localStorage.removeItem("kv_code"); } catch (e) {} }
+function saved() { try { return localStorage.getItem("kv_code") || ""; } catch (e) { return ""; } }
+
+function say(t) {
+  // An open dialog sits above the page, so the message has to live inside it to be seen.
+  ($("dlg").open ? $("dlg") : document.body).appendChild($("msg"));
+  $("msg").textContent = t; $("msg").classList.remove("hide");
+  clearTimeout(timer); timer = setTimeout(function () { $("msg").classList.add("hide"); }, 4500);
+}
+
+/* The body is sent as plain text on purpose: Apps Script cannot answer a CORS preflight. */
+function call(fn, args, ok, done) {
+  fetch(API_URL, { method: "POST", body: JSON.stringify({ fn: fn, args: [code].concat(args) }) })
+    .then(function (r) { return r.json(); })
+    .catch(function () { return { ok: false, error: "Could not reach the server. Check your internet and try again." }; })
+    .then(function (r) {
+      if (done) done();
+      if (r.ok) return ok(r.data);
+      var m = r.error.replace(/^Error:\s*/, "");
+      if (m === "LOGIN") { signOut(); say("That passcode is not valid."); } else say(m);
+    });
+}
+
+/* Builds an element. Text is always set as text, never as HTML. */
+function el(tag, text, cls) {
+  var e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+function load(after) {
+  call("getData", [], function (d) {
+    data = d; store(code);
+    $("login").classList.add("hide"); $("app").classList.remove("hide");
+    var partner = d.me.role === "partner";
+    $("who").textContent = d.me.name + (partner ? " · channel partner" : " · pre-sales");
+    $("addBox").classList.toggle("hide", !partner);
+    $("projects").replaceChildren.apply($("projects"), d.projects.map(function (p) { return new Option(p); }));
+    draw();
+    if (after) after();
+  });
+}
+
+function signOut() {
+  code = ""; data = null; store("");
+  if ($("dlg").open) $("dlg").close();
+  $("app").classList.add("hide"); $("login").classList.remove("hide");
+  $("rows").replaceChildren(); $("code").value = "";
+}
+
+function isOpen(l) { return data.closed.indexOf(l.status) < 0; }
+var SPECIAL = {
+  "All": function () { return true; },
+  "Not updated today": function (l) { return isOpen(l) && (l.updatedOn.slice(0, 10) !== data.today || l.status === "New"); },
+  "Follow-up due": function (l) { return isOpen(l) && l.followUp && l.followUp <= data.today; }
+};
+function matches(l, f) { return SPECIAL[f] ? SPECIAL[f](l) : l.status === f; }
+
+function visible() {
+  var q = $("search").value.trim().toLowerCase();
+  return data.leads.filter(function (l) {
+    return matches(l, filter) && (!q || (l.name + " " + l.mobile + " " + l.altMobile + " " + l.id).toLowerCase().indexOf(q) > -1);
+  });
+}
+
+function pill(s) { return el("span", s, "pill s" + data.statuses.indexOf(s)); }
+
+function nice(d) {
+  if (!d) return "";
+  var m = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return Number(d.slice(8, 10)) + " " + m[Number(d.slice(5, 7)) - 1] + d.slice(10);
+}
+
+function cell(main, sub) {
+  var td = el("td");
+  if (main) td.append(main);
+  if (sub) td.append(el("small", sub));
+  return td;
+}
+
+function draw() {
+  var names = ["All"].concat(data.statuses);
+  if (data.me.role === "presales") names.splice(1, 0, "Not updated today", "Follow-up due");
+  $("tiles").replaceChildren.apply($("tiles"), names.map(function (n) {
+    var count = data.leads.filter(function (l) { return matches(l, n); }).length;
+    var b = el("button", null, "tile" + (n === filter ? " on" : "") + (SPECIAL[n] && n !== "All" && count ? " warn" : ""));
+    b.append(el("strong", count), el("span", n));
+    b.onclick = function () { filter = n; draw(); };
+    return b;
+  }));
+
+  var list = visible();
+  $("rows").replaceChildren.apply($("rows"), list.map(function (l) {
+    var tr = el("tr");
+    var dates = [l.visitDate && "Visit " + nice(l.visitDate), l.followUp && "Follow-up " + nice(l.followUp)].filter(Boolean).join(" · ");
+    tr.append(cell(el("b", l.name), l.id + (data.me.role === "presales" ? " · " + l.partner : "")),
+      cell(l.mobile), cell(pill(l.status)), cell(dates), cell(l.remarks), cell(nice(l.updatedOn), l.updatedBy));
+    tr.tabIndex = 0;
+    tr.onclick = function () { openLead(l); };
+    tr.onkeydown = function (e) { if (e.key === "Enter") openLead(l); };
+    return tr;
+  }));
+  $("empty").classList.toggle("hide", list.length > 0);
+}
+
+function openLead(l) {
+  openId = l.id;
+  var presales = data.me.role === "presales";
+  $("dTitle").textContent = l.name + " · " + l.id;
+  var tel = el("a", l.mobile); tel.href = "tel:" + l.mobile;
+  var info = [["Mobile", tel], ["Alternate", l.altMobile], ["Email", l.email], ["Project", l.project],
+    ["Location", l.location], ["Budget", l.budget], ["Partner notes", l.partnerNotes], ["Added", nice(l.addedOn) + " by " + l.addedBy],
+    ["Status", pill(l.status)], ["Site visit", nice(l.visitDate)], ["Follow-up", nice(l.followUp)], ["Remarks", l.remarks]];
+  $("dInfo").replaceChildren();
+  info.forEach(function (p) {
+    if (!p[1]) return;
+    var dd = el("dd"); dd.append(p[1]);
+    $("dInfo").append(el("dt", p[0]), dd);
+  });
+  $("upForm").classList.toggle("hide", !presales);
+  $("noteForm").classList.toggle("hide", presales);
+  $("upForm").reset(); $("noteForm").reset();
+  var f = $("upForm").elements;
+  f.status.replaceChildren.apply(f.status, data.statuses.map(function (s) { return new Option(s); }));
+  f.status.value = l.status; f.visitDate.value = l.visitDate; f.followUp.value = l.followUp;
+  $("log").textContent = "Loading…";
+  if (!$("dlg").open) $("dlg").showModal();
+  call("getHistory", [l.id], function (rows) {
+    if (openId !== l.id) return;
+    $("log").replaceChildren.apply($("log"), rows.map(function (h) {
+      var d = el("div", null, "log");
+      d.append(el("small", nice(h.when) + " · " + h.by));
+      d.append(el("div", h.from === h.to ? (h.note ? "Note: " + h.note : "Checked, no change") :
+        (h.from ? h.from + " → " : "") + h.to + (h.note ? ": " + h.note : "")));
+      return d;
+    }));
+  });
+}
+
+function submit(form, fn, args, done) {
+  var b = form.querySelector("button");
+  b.disabled = true;
+  call(fn, args, done, function () { b.disabled = false; });
+}
+
+function formValues(form) { return Object.fromEntries(new FormData(form)); }
+
+$("loginForm").onsubmit = function (e) { e.preventDefault(); code = $("code").value.trim(); load(); };
+$("out").onclick = signOut;
+$("refresh").onclick = function () { load(function () { say("Updated."); }); };
+$("search").oninput = draw;
+$("dClose").onclick = function () { $("dlg").close(); };
+$("addToggle").onclick = function () { $("addForm").classList.toggle("hide"); };
+
+$("addForm").onsubmit = function (e) {
+  e.preventDefault();
+  var form = e.target;
+  submit(form, "addLead", [formValues(form)], function (id) { form.reset(); load(function () { say("Lead added: " + id); }); });
+};
+$("upForm").onsubmit = function (e) {
+  e.preventDefault();
+  submit(e.target, "updateLead", [openId, formValues(e.target)], function () { $("dlg").close(); load(function () { say("Saved."); }); });
+};
+$("noteForm").onsubmit = function (e) {
+  e.preventDefault();
+  submit(e.target, "addNote", [openId, e.target.elements.note.value], function () { $("dlg").close(); load(function () { say("Note sent."); }); });
+};
+
+$("csv").onclick = function () {
+  var cols = ["id", "addedOn", "partner", "name", "mobile", "project", "status", "visitDate", "followUp", "remarks", "updatedOn"];
+  var q = function (v) { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  var text = [cols].concat(visible().map(function (l) { return cols.map(function (c) { return l[c]; }); }))
+    .map(function (r) { return r.map(q).join(","); }).join("\n");
+  var a = el("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+  a.download = "partner-leads-" + data.today + ".csv";
+  a.click();
+};
+
+code = saved();
+if (code) load(); else $("login").classList.remove("hide");
+</script>
+</body>
+</html>

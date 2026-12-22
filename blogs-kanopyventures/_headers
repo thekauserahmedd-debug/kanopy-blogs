@@ -9,3 +9,5 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /wot-availability/*
   X-Robots-Tag: noindex, nofollow, noarchive
+/partners/*
+  X-Robots-Tag: noindex, nofollow, noarchive
