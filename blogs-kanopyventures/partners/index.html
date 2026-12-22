@@ -6,85 +6,206 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Kanopy – Partner Leads</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <style>
-  :root{--g:#1f3d2b;--gold:#b8913f;--bg:#f5f3ee;--line:#e2ddd2;--mute:#6b6b63}
+  @font-face{font-family:Inter;src:url(/fonts/InterVariable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  :root{--plum:#331b31;--wine:#4b1e3b;--gold:#c9a96a;--goldd:#96742f;--sand:#e8d5b5;--bg:#faf6f0;--ink:#2e1a24;--mute:#776872;--line:#ece3d6;
+    --serif:Newsreader,Georgia,serif;--head:"Plus Jakarta Sans",Inter,system-ui,sans-serif;--shadow:0 1px 2px #331b310a,0 10px 30px -18px #331b3140}
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#1c1c1a;font-size:15px}
-  header{background:var(--g);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  header b{font-size:17px}
-  header small{display:block;color:#d9c79c}
-  main{max-width:1100px;margin:0 auto;padding:16px}
-  button,input,select,textarea{font:inherit}
-  input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
-  label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
-  button{border:0;border-radius:8px;padding:10px 16px;background:var(--g);color:#fff;cursor:pointer}
-  button.alt{background:#fff;color:var(--g);border:1px solid var(--g)}
-  header button{background:transparent;border:1px solid #ffffff66;padding:6px 10px;white-space:nowrap}
-  header>div:last-child{display:flex;gap:6px;flex-shrink:0}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;margin:0}
+  h1 em,h2 em{color:var(--gold)}
+  button,input,select,textarea{font:inherit;color:inherit}
+  input,select,textarea{width:100%;padding:11px 13px;border:1px solid #ddd2c2;border-radius:10px;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:3px solid #c9a96a55;border-color:var(--gold)}
+  button:focus-visible,tr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  label{display:block;font:600 12px var(--head);color:var(--mute);margin-bottom:5px}
+  button{border:0;border-radius:10px;padding:11px 18px;background:linear-gradient(135deg,var(--wine),var(--plum));color:#fff;font:700 13.5px var(--head);cursor:pointer}
+  button.gold{background:linear-gradient(135deg,#e3c78c,var(--gold));color:var(--plum)}
+  button.alt{background:#fff;color:var(--wine);border:1px solid #ddd2c2}
   button:disabled{opacity:.5}
+  a{color:var(--wine)}
   .hide{display:none!important}
-  .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-  #login{max-width:360px;margin:60px auto}
-  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:14px}
-  .tile{background:#fff;color:#1c1c1a;border:1px solid var(--line);text-align:left;padding:10px 12px}
-  .tile strong{display:block;font-size:24px;color:var(--g)}
-  .tile span{font-size:12px;color:var(--mute)}
-  .tile.on{border:2px solid var(--gold);padding:9px 11px}
-  .tile.warn strong{color:#a9431e}
-  .bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-  .bar input{flex:1;min-width:180px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .eyebrow{font:700 11px var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+
+  #login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+  .brand{background:radial-gradient(900px 500px at 0 0,#6b2f56 0,transparent 60%),radial-gradient(700px 500px at 100% 100%,#c9a96a40 0,transparent 60%),var(--plum);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+  .brand img{width:170px}
+  .brand h1{font-size:clamp(32px,4.2vw,54px);line-height:1.08;margin:12px 0}
+  .brand p{color:var(--sand);max-width:380px;margin:0}
+  .signin{display:flex;align-items:center;justify-content:center;padding:32px}
+  .signin form{width:100%;max-width:340px}
+  .signin h2{font-size:30px}
+  .signin button{width:100%;margin-top:16px}
+
+  header{background:var(--plum);color:#fff;border-bottom:3px solid var(--gold);padding:10px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  header img{width:104px;display:block}
+  header .left,header .right{display:flex;align-items:center;gap:14px}
+  header .title{border-left:1px solid #ffffff2e;padding-left:14px;font:700 14px var(--head)}
+  header .title small{display:block;font:500 12px Inter,system-ui,sans-serif;color:var(--sand)}
+  header button{background:#ffffff14;border:1px solid #ffffff2e;padding:8px 13px;white-space:nowrap}
+
+  .hero{background:radial-gradient(800px 300px at 85% -40%,#c9a96a55,transparent 70%),linear-gradient(120deg,var(--plum),var(--wine) 60%,#6b2f56);color:#fff;padding:30px 24px 84px}
+  .hero>div{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .hero h1{font-size:34px;margin:6px 0 2px}
+  .hero p{margin:0;color:var(--sand)}
+  main{max-width:1200px;margin:-56px auto 0;padding:0 24px 40px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:16px}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+  .kpi{--c:var(--wine);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);text-align:left;padding:16px 18px;position:relative;overflow:hidden}
+  .kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+  .kpi:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-28px;bottom:-36px;background:var(--c);opacity:.11}
+  .kpi span{display:block;font:600 12.5px var(--head);color:var(--mute)}
+  .kpi strong{display:block;font:800 34px/1.15 var(--head);color:var(--c)}
+  .kpi.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+
+  .pipe{padding:16px 18px}
+  .pipe .eyebrow{color:var(--goldd)}
+  .meter{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden;background:#f1ebe1;margin:10px 0 12px}
+  .meter i{background:var(--c)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{--c:var(--wine);display:flex;align-items:center;gap:7px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-weight:600}
+  .chip:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+  .chip b{color:var(--c)}
+  .chip.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+
+  .panel{padding:20px}
+  .panel h2{font-size:23px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
   .full{grid-column:1/-1}
-  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-size:12px;color:var(--mute);font-weight:600}
+
+  .bar{display:flex;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line);align-items:center}
+  .bar h2{font-size:22px;margin-right:auto}
+  .bar input{width:320px;max-width:100%}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font:700 11px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:#fbf8f3}
   tbody tr{cursor:pointer}
-  tbody tr:hover{background:#faf7ef}
-  td small{display:block;color:var(--mute)}
-  .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;background:#eee;white-space:nowrap}
-  .s0{background:#e3ecfa;color:#1d4a8c}.s1{background:#fdf0d5;color:#855800}.s2,.s3{background:#e8f1e4;color:#2e5d24}
-  .s4,.s5,.s6{background:#efe6f7;color:#59308a}.s7{background:var(--g);color:#fff}.s8{background:#f6e1db;color:#8c2f12}
-  #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1c1c1a;color:#fff;padding:12px 18px;border-radius:10px;max-width:90%;z-index:9}
-  dialog{border:0;border-radius:14px;padding:18px;width:min(560px,94vw);max-height:90vh}
-  dialog::backdrop{background:#0007}
-  dl{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin:12px 0}
-  dt{color:var(--mute);font-size:13px}dd{margin:0;overflow-wrap:anywhere}
-  .log{border-top:1px solid var(--line);padding:8px 0;font-size:13px}
+  tbody tr:hover{background:#fdf9f1}
+  tbody tr:last-child td{border-bottom:0}
+  td small{display:block;color:var(--mute);font-size:12px}
+  .who{display:flex;align-items:center;gap:11px}
+  .avatar{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--head);background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+  #empty{text-align:center;color:var(--mute);padding:36px;margin:0}
+
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font:700 11.5px var(--head);white-space:nowrap;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+  .pill:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+  .s0{--c:#2157d6}.s1{--c:#b45309}.s2{--c:#0369a1}.s3{--c:#0f766e}.s4{--c:#6d28d9}.s5{--c:#8b25b5}.s6{--c:#be185d}.s7{--c:#15803d}.s8{--c:#dc2626}
+
+  dialog{border:0;border-radius:18px;padding:0;width:min(600px,94vw);max-height:92vh;color:var(--ink);box-shadow:0 30px 80px -20px #1c0d1b80}
+  dialog::backdrop{background:#1c0d1b99;backdrop-filter:blur(3px)}
+  .dhead{position:sticky;top:0;z-index:1;background:var(--plum);color:#fff;border-bottom:3px solid var(--gold);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .dhead h3{font-size:22px}
+  .dhead button{background:#ffffff14;border:1px solid #ffffff2e;padding:8px 13px}
+  .dbody{padding:4px 20px 20px}
+  .replies{display:flex;flex-direction:column;gap:6px}
+  button.reply{background:var(--bg);color:var(--ink);border:1px solid var(--line);text-align:left;font:500 13px Inter,system-ui,sans-serif;padding:9px 12px}
+  button.reply:hover{border-color:var(--gold);background:#fdf6e6}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  button.day{background:#fff;color:var(--wine);border:1px solid #ddd2c2;padding:5px 10px;font-size:12px;border-radius:99px}
+  dl{display:grid;grid-template-columns:110px 1fr;gap:7px 10px;margin:14px 0;padding:14px;background:var(--bg);border-radius:12px}
+  dt{color:var(--mute);font-size:12.5px}dd{margin:0;overflow-wrap:anywhere;font-weight:500}
+  .dbody h4{font:700 11px var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--goldd);margin:20px 0 10px}
+  .log{border-left:2px solid var(--sand);padding:0 0 12px 14px;position:relative;font-size:13.5px}
+  .log:before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
   .log small{color:var(--mute)}
-  a{color:var(--g)}
-  @media(max-width:700px){
-    main{padding:10px}
-    .tiles{grid-template-columns:repeat(3,1fr)}
+  #msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--plum);border:1px solid var(--gold);color:#fff;padding:12px 20px;border-radius:12px;max-width:90%;z-index:9;box-shadow:var(--shadow)}
+
+  /* each lead carries the colour of its status */
+  tbody tr{background:color-mix(in srgb,var(--c) 7%,#fff);transition:background .2s,transform .2s,box-shadow .2s}
+  tbody tr:hover{background:color-mix(in srgb,var(--c) 14%,#fff)}
+  tbody td:first-child{box-shadow:inset 5px 0 0 var(--c)}
+  tbody tr.s8 b{color:#b91c1c}
+  .avatar{background:var(--c);color:#fff}
+  .pill{background:var(--c);color:#fff}
+  .pill:before{background:#fff}
+
+  /* movement */
+  button{transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}
+  button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px -10px #331b3170}
+  button:active:not(:disabled){transform:scale(.97)}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+  @keyframes grow{from{transform:scaleX(0)}}
+  @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.95)}}
+  @keyframes drift{to{background-position:100% 60%,0 40%,0 0}}
+  @keyframes beat{50%{box-shadow:0 0 0 7px #c2410c26}}
+  .brand{background-size:160% 160%,160% 160%,auto;animation:drift 9s ease-in-out infinite alternate}
+  .brand>*,.signin form{animation:rise .7s both}
+  .brand>:nth-child(2){animation-delay:.12s}.signin form{animation-delay:.2s}
+  .intro .hero>div{animation:rise .5s both}
+  .intro .kpi,.intro .pipe,.intro tbody tr{animation:rise .5s both;animation-delay:calc(var(--i,0)*70ms)}
+  .intro .meter{transform-origin:left;animation:grow .9s .35s both}
+  .kpi.alert{animation:beat 1.8s ease-in-out infinite}
+  dialog[open]{animation:pop .28s ease-out}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  @media(max-width:800px){
+    #login{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .brand{padding:28px 22px}
+    .brand img{width:130px}
+    .brand .foot{display:none}
+    header{padding:9px 14px}
+    header img{width:76px}
+    header .title small{display:none}
+    header .title{font-size:12px;padding-left:10px}
+    header .left{gap:10px}
+    header .right{gap:6px}
+    header button{padding:7px 9px;font-size:12px}
+    .hero{padding:22px 14px 76px}
+    .hero h1{font-size:27px}
+    main{padding:0 12px 30px}
+    .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
+    .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+    .chip{flex:none}
+    .bar input,.bar button{width:100%}
     table,tbody,tr,td{display:block;width:100%}
     thead{display:none}
-    table{background:none;border:0}
-    tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:8px 0}
-    td{border:0;padding:3px 12px}
+    tbody tr{border-bottom:1px solid var(--line);padding:11px 0}
+    td{border:0;padding:3px 16px}
+    td:empty{display:none}
   }
 </style>
 </head>
 <body>
 
-<div id="login" class="box hide">
-  <h2 style="margin-top:0">Kanopy Partner Leads</h2>
-  <form id="loginForm">
-    <label for="code">Your passcode</label>
-    <input id="code" type="password" autocomplete="current-password" required>
-    <p><button>Sign in</button></p>
-  </form>
+<div id="login" class="hide">
+  <div class="brand">
+    <img src="/images/kanopy-logo.svg" alt="Kanopy Ventures">
+    <div>
+      <div class="eyebrow">In partnership with Prime Path</div>
+      <h1>Partner Lead <em>Desk</em></h1>
+      <p>Register a lead, follow every call and site visit, and see it through to booking.</p>
+    </div>
+    <div class="foot eyebrow">Kanopy Ventures · Bengaluru</div>
+  </div>
+  <div class="signin">
+    <form id="loginForm">
+      <h2>Welcome</h2>
+      <p style="color:var(--mute);margin:4px 0 20px">Sign in with the passcode Kanopy gave you.</p>
+      <label for="code">Your passcode</label>
+      <input id="code" type="password" autocomplete="current-password" required>
+      <button>Sign in</button>
+    </form>
+  </div>
 </div>
 
 <div id="app" class="hide">
   <header>
-    <div><b>Kanopy Partner Leads</b><small id="who"></small></div>
-    <div><button id="refresh">Refresh</button> <button id="out">Sign out</button></div>
+    <div class="left"><img src="/images/kanopy-logo.svg" alt="Kanopy Ventures"><div class="title">Kanopy × Prime Path<small id="who"></small></div></div>
+    <div class="right"><button id="refresh">Refresh</button><button id="out">Sign out</button></div>
   </header>
+  <div class="hero"><div>
+    <div><div class="eyebrow" id="today"></div><h1 id="hello"></h1><p id="summary"></p></div>
+    <button class="gold hide" id="addToggle">+ Add a lead</button>
+  </div></div>
   <main>
-    <div class="tiles" id="tiles"></div>
+    <div class="kpis" id="kpis"></div>
 
-    <div class="box hide" id="addBox">
-      <button id="addToggle">+ Add a lead</button>
-      <form id="addForm" class="grid hide" style="margin-top:14px">
+    <div class="card panel hide" id="addBox">
+      <h2>New lead</h2>
+      <form id="addForm" class="grid">
         <div><label>Name *</label><input name="name" required maxlength="80"></div>
         <div><label>Mobile *</label><input name="mobile" type="tel" required></div>
         <div><label>Alternate mobile</label><input name="altMobile" type="tel"></div>
@@ -97,30 +218,42 @@
       </form>
     </div>
 
-    <div class="bar">
-      <input id="search" placeholder="Search name, mobile or lead ID">
-      <button class="alt" id="csv">Download list</button>
+    <div class="card pipe">
+      <div class="eyebrow">Pipeline</div>
+      <div class="meter" id="meter"></div>
+      <div class="chips" id="tiles"></div>
     </div>
-    <table>
-      <thead><tr><th>Lead</th><th>Mobile</th><th>Status</th><th>Visit / follow-up</th><th>Pre-sales remarks</th><th>Last update</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <p id="empty" class="hide" style="text-align:center;color:var(--mute)">No leads here yet.</p>
+
+    <div class="card" style="overflow:hidden">
+      <div class="bar">
+        <h2 id="listTitle"></h2>
+        <input id="search" placeholder="Search name, mobile or lead ID">
+        <button class="alt" id="csv">Download list</button>
+      </div>
+      <table>
+        <thead><tr><th>Lead</th><th>Mobile</th><th>Status</th><th>Visit / follow-up</th><th>Pre-sales remarks</th><th>Last update</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="hide">No leads here yet.</p>
+    </div>
   </main>
 </div>
 
 <dialog id="dlg">
-  <div style="display:flex;justify-content:space-between;gap:10px">
-    <h3 id="dTitle" style="margin:0"></h3>
-    <button class="alt" id="dClose">Close</button>
+  <div class="dhead">
+    <h3 id="dTitle"></h3>
+    <button id="dClose">Close</button>
   </div>
+  <div class="dbody">
   <dl id="dInfo"></dl>
 
   <form id="upForm" class="grid">
-    <div><label>Status</label><select name="status"></select></div>
-    <div><label>Site visit date</label><input name="visitDate" type="date"></div>
-    <div><label>Next follow-up</label><input name="followUp" type="date"></div>
-    <div class="full"><label>Call remarks (Prime Path can read this)</label><textarea name="note" rows="2" maxlength="500"></textarea></div>
+    <div class="full"><label>Status *</label><select name="status" required></select></div>
+    <div class="full" id="replyBox"><label>Quick replies · tap to copy and fill the remarks</label><div class="replies" id="replies"></div></div>
+    <div class="full"><label>Call remarks * (Prime Path can read this)</label><textarea name="note" rows="3" maxlength="500" required></textarea></div>
+    <div id="visitBox"><label>Site visit date *</label><input name="visitDate" type="date"></div>
+    <div id="nextBox"><label>Next follow-up date *</label><input name="followUp" type="date">
+      <div class="quick" id="days"></div></div>
     <div class="full"><button>Save update</button></div>
   </form>
 
@@ -130,14 +263,67 @@
     <p><button>Send note</button></p>
   </form>
 
-  <h4 style="margin-bottom:4px">History</h4>
+  <h4>History</h4>
   <div id="log"></div>
+  </div>
 </dialog>
 
 <div id="msg" class="hide"></div>
 
 <script>
 var API_URL = "https://script.google.com/macros/s/AKfycbzLG3ZW_g6WY_KHyorEKs9PrjKL07yOLkhIp2qRrJYis8ZcFZ90FNMdFa2QhG-gCw43/exec";
+/* Ready-made remarks shown to pre-sales for each status. Edit the wording here. */
+var REPLIES = {
+  "RNR": [
+    "Called, no response. Will try again.",
+    "Called twice, not picking up. Sent project details on WhatsApp.",
+    "Phone switched off or not reachable. Will call again.",
+    "Line was busy. Will call back later today."
+  ],
+  "Prospect": [
+    "Spoke to the customer and explained the project. Interested, wants more details.",
+    "Customer asked for a callback at a convenient time.",
+    "Shared brochure, location and price details on WhatsApp. Will follow up.",
+    "Customer is comparing options. Will discuss again after they review."
+  ],
+  "Verified": [
+    "Requirement verified: budget, location and timeline match the project.",
+    "Customer confirmed interest and wants to plan a site visit.",
+    "Discussed plot sizes, pricing and payment plan. Customer will confirm a visit date.",
+    "Customer wants to discuss with family before fixing a visit."
+  ],
+  "Site Visit Scheduled": [
+    "Site visit confirmed. Location shared on WhatsApp.",
+    "Site visit fixed with family. Will reconfirm a day before.",
+    "Customer asked to reschedule the visit. New date set.",
+    "Reminder call done. Customer confirmed the visit."
+  ],
+  "Site Visit Done": [
+    "Site visit completed. Customer liked the project.",
+    "Site visit completed. Price sheet and payment plan shared.",
+    "Site visit completed. Customer will discuss with family and revert.",
+    "Site visit completed. Customer raised questions on pricing. Will follow up."
+  ],
+  "Post-Visit Prospect": [
+    "Discussing preferred unit and final price.",
+    "Customer is checking home loan eligibility. Will follow up.",
+    "Customer asked for documents for legal verification. Shared and following up.",
+    "Customer wants a second visit with family before deciding."
+  ],
+  "Booking": [
+    "Booking confirmed. Token amount received.",
+    "Booking confirmed. Documentation in progress."
+  ],
+  "Dead": [
+    "Not interested.",
+    "Budget does not match.",
+    "Looking for a different location.",
+    "Already purchased elsewhere.",
+    "Wrong or invalid number.",
+    "No response after repeated attempts."
+  ]
+};
+
 var $ = function (id) { return document.getElementById(id); };
 var code = "", data = null, filter = "All", openId = "", timer;
 
@@ -175,13 +361,36 @@ function el(tag, text, cls) {
 function load(after) {
   call("getData", [], function (d) {
     data = d; store(code);
+    if ($("app").classList.contains("hide")) intro();
     $("login").classList.add("hide"); $("app").classList.remove("hide");
     var partner = d.me.role === "partner";
     $("who").textContent = d.me.name + (partner ? " · channel partner" : " · pre-sales");
-    $("addBox").classList.toggle("hide", !partner);
+    $("addToggle").classList.toggle("hide", !partner);
+    var h = new Date().getHours();
+    $("hello").textContent = (h < 12 ? "Good morning, " : h < 17 ? "Good afternoon, " : "Good evening, ") + d.me.name;
+    $("today").textContent = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
     $("projects").replaceChildren.apply($("projects"), d.projects.map(function (p) { return new Option(p); }));
     draw();
     if (after) after();
+  });
+}
+
+/* Entrance animation plays once after signing in, not on every filter or search. */
+function intro() {
+  $("app").classList.add("intro");
+  setTimeout(function () { $("app").classList.remove("intro"); }, 1600);
+}
+
+function countUp(node, to) {
+  if (!to || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var start = null;
+  node.textContent = 0;
+  setTimeout(function () { node.textContent = to; }, 900);   // in case frames are paused
+  requestAnimationFrame(function step(t) {
+    if (start === null) start = t;
+    var p = Math.min((t - start) / 800, 1);
+    node.textContent = Math.round(to * p);
+    if (p < 1) requestAnimationFrame(step);
   });
 }
 
@@ -189,12 +398,14 @@ function signOut() {
   code = ""; data = null; store("");
   if ($("dlg").open) $("dlg").close();
   $("app").classList.add("hide"); $("login").classList.remove("hide");
-  $("rows").replaceChildren(); $("code").value = "";
+  $("rows").replaceChildren(); $("code").value = ""; $("addBox").classList.add("hide"); filter = "All";
 }
 
 function isOpen(l) { return data.closed.indexOf(l.status) < 0; }
 var SPECIAL = {
   "All": function () { return true; },
+  "Open leads": function (l) { return isOpen(l); },
+  "Site visits": function (l) { return l.status === "Site Visit Scheduled" || l.status === "Site Visit Done"; },
   "Not updated today": function (l) { return isOpen(l) && (l.updatedOn.slice(0, 10) !== data.today || l.status === "New"); },
   "Follow-up due": function (l) { return isOpen(l) && l.followUp && l.followUp <= data.today; }
 };
@@ -207,7 +418,8 @@ function visible() {
   });
 }
 
-function pill(s) { return el("span", s, "pill s" + data.statuses.indexOf(s)); }
+function tone(s) { return "s" + data.statuses.indexOf(s); }
+function pill(s) { return el("span", s, "pill " + tone(s)); }
 
 function nice(d) {
   if (!d) return "";
@@ -222,29 +434,101 @@ function cell(main, sub) {
   return td;
 }
 
+function count(f) { return data.leads.filter(function (l) { return matches(l, f); }).length; }
+function pick(f) { filter = f; draw(); }
+
+function kpi(label, f, colour) {
+  var b = el("button", null, "kpi" + (filter === f ? " on" : ""));
+  b.style.setProperty("--c", colour);
+  var number = el("strong", count(f));
+  b.append(el("span", label), number);
+  if (f === "Not updated today" && count(f)) b.classList.add("alert");
+  if ($("app").classList.contains("intro")) countUp(number, count(f));
+  b.onclick = function () { pick(f); };
+  return b;
+}
+
+function chip(f, cls) {
+  var b = el("button", null, "chip " + cls + (filter === f ? " on" : ""));
+  b.append(el("span", f), el("b", count(f)));
+  b.onclick = function () { pick(f); };
+  return b;
+}
+
+function who(l) {
+  var box = el("div", null, "who"), text = el("div");
+  var initials = l.name.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase();
+  text.append(el("b", l.name), el("small", l.id + (data.me.role === "presales" ? " · " + l.partner : "")));
+  box.append(el("span", initials, "avatar " + tone(l.status)), text);
+  return box;
+}
+
 function draw() {
-  var names = ["All"].concat(data.statuses);
-  if (data.me.role === "presales") names.splice(1, 0, "Not updated today", "Follow-up due");
-  $("tiles").replaceChildren.apply($("tiles"), names.map(function (n) {
-    var count = data.leads.filter(function (l) { return matches(l, n); }).length;
-    var b = el("button", null, "tile" + (n === filter ? " on" : "") + (SPECIAL[n] && n !== "All" && count ? " warn" : ""));
-    b.append(el("strong", count), el("span", n));
-    b.onclick = function () { filter = n; draw(); };
-    return b;
+  var presales = data.me.role === "presales";
+  var cards = [kpi("Total leads", "All", "#4b1e3b"),
+    presales ? kpi("Not updated today", "Not updated today", "#c2410c") : kpi("Open leads", "Open leads", "#2157d6"),
+    kpi("Site visits", "Site visits", "#6d28d9"), kpi("Bookings", "Booking", "#15803d")];
+  cards.forEach(function (c, i) { c.style.setProperty("--i", i + 1); });
+  $("kpis").replaceChildren.apply($("kpis"), cards);
+
+  var due = count("Follow-up due"), waiting = count("Not updated today");
+  $("summary").textContent = presales
+    ? (waiting || due ? waiting + " waiting for an update, " + due + " follow-up" + (due === 1 ? "" : "s") + " due." : "Every open lead is up to date.")
+    : count("Open leads") + " of your leads are being worked on.";
+
+  var chips = data.statuses.map(function (s) { return chip(s, tone(s)); });
+  chips.unshift(chip("All", ""));
+  if (presales) chips.splice(1, 0, chip("Follow-up due", "s1"));
+  $("tiles").replaceChildren.apply($("tiles"), chips);
+
+  $("meter").replaceChildren.apply($("meter"), data.statuses.filter(count).map(function (s) {
+    var i = el("i", null, tone(s));
+    i.style.flex = count(s);
+    i.title = s + ": " + count(s);
+    return i;
   }));
 
   var list = visible();
-  $("rows").replaceChildren.apply($("rows"), list.map(function (l) {
-    var tr = el("tr");
+  $("listTitle").textContent = filter === "All" ? "All leads" : filter;
+  $("rows").replaceChildren.apply($("rows"), list.map(function (l, i) {
+    var tr = el("tr", null, tone(l.status));
+    tr.style.setProperty("--i", Math.min(i, 8) + 6);
     var dates = [l.visitDate && "Visit " + nice(l.visitDate), l.followUp && "Follow-up " + nice(l.followUp)].filter(Boolean).join(" · ");
-    tr.append(cell(el("b", l.name), l.id + (data.me.role === "presales" ? " · " + l.partner : "")),
-      cell(l.mobile), cell(pill(l.status)), cell(dates), cell(l.remarks), cell(nice(l.updatedOn), l.updatedBy));
+    tr.append(cell(who(l)), cell(l.mobile), cell(pill(l.status)), cell(dates), cell(l.remarks), cell(nice(l.updatedOn), l.updatedBy));
     tr.tabIndex = 0;
     tr.onclick = function () { openLead(l); };
     tr.onkeydown = function (e) { if (e.key === "Enter") openLead(l); };
     return tr;
   }));
   $("empty").classList.toggle("hide", list.length > 0);
+}
+
+function addDays(day, n) {
+  var d = new Date(day + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function copy(text) {
+  if (!navigator.clipboard) return say("Added to the remarks.");
+  navigator.clipboard.writeText(text).then(function () { say("Copied and added to the remarks."); },
+    function () { say("Added to the remarks."); });
+}
+
+/* Shows the replies and date boxes that belong to the chosen status. */
+function statusChanged() {
+  var f = $("upForm").elements, s = f.status.value;
+  var closed = data.closed.indexOf(s) > -1, visit = s === "Site Visit Scheduled";
+  $("visitBox").classList.toggle("hide", !visit);
+  f.visitDate.required = visit;
+  $("nextBox").classList.toggle("hide", closed);
+  f.followUp.required = !closed;
+  var list = REPLIES[s] || [];
+  $("replyBox").classList.toggle("hide", !list.length);
+  $("replies").replaceChildren.apply($("replies"), list.map(function (text) {
+    var b = el("button", text, "reply"); b.type = "button";
+    b.onclick = function () { f.note.value = text; copy(text); };
+    return b;
+  }));
 }
 
 function openLead(l) {
@@ -265,8 +549,19 @@ function openLead(l) {
   $("noteForm").classList.toggle("hide", presales);
   $("upForm").reset(); $("noteForm").reset();
   var f = $("upForm").elements;
-  f.status.replaceChildren.apply(f.status, data.statuses.map(function (s) { return new Option(s); }));
-  f.status.value = l.status; f.visitDate.value = l.visitDate; f.followUp.value = l.followUp;
+  var options = data.statuses.filter(function (s) { return s !== "New"; }).map(function (s) { return new Option(s); });
+  options.unshift(new Option("Choose a status", ""));
+  f.status.replaceChildren.apply(f.status, options);
+  f.status.value = l.status === "New" ? "" : l.status;
+  f.visitDate.value = l.visitDate;
+  f.followUp.min = data.today;
+  f.followUp.value = l.followUp > data.today ? l.followUp : "";
+  $("days").replaceChildren.apply($("days"), [["Today", 0], ["Tomorrow", 1], ["In 3 days", 3], ["In a week", 7]].map(function (d) {
+    var b = el("button", d[0], "day"); b.type = "button";
+    b.onclick = function () { f.followUp.value = addDays(data.today, d[1]); };
+    return b;
+  }));
+  statusChanged();
   $("log").textContent = "Loading…";
   if (!$("dlg").open) $("dlg").showModal();
   call("getHistory", [l.id], function (rows) {
@@ -282,7 +577,7 @@ function openLead(l) {
 }
 
 function submit(form, fn, args, done) {
-  var b = form.querySelector("button");
+  var b = form.querySelector("button:not([type=button])");
   b.disabled = true;
   call(fn, args, done, function () { b.disabled = false; });
 }
@@ -293,8 +588,9 @@ $("loginForm").onsubmit = function (e) { e.preventDefault(); code = $("code").va
 $("out").onclick = signOut;
 $("refresh").onclick = function () { load(function () { say("Updated."); }); };
 $("search").oninput = draw;
+$("upForm").elements.status.onchange = statusChanged;
 $("dClose").onclick = function () { $("dlg").close(); };
-$("addToggle").onclick = function () { $("addForm").classList.toggle("hide"); };
+$("addToggle").onclick = function () { $("addBox").classList.toggle("hide"); };
 
 $("addForm").onsubmit = function (e) {
   e.preventDefault();
