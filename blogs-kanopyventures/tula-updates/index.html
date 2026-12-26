@@ -60,6 +60,19 @@ h2{font:500 clamp(24px,3.4vw,34px)/1.15 var(--serif);margin:0 0 8px}
 .gcard h4{font:700 11px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--goldd);margin:14px 0 4px}
 .gcard ul{margin:0;padding-left:18px;font-size:14.5px}
 .gcard li{margin-bottom:5px}
+.trgrp{margin:0 0 18px}
+.trgrp h3{font:700 12px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--goldd);margin:0 0 8px}
+.tr{display:grid;grid-template-columns:minmax(150px,1.3fr) 90px minmax(120px,1.2fr) minmax(140px,1.6fr);gap:14px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14.5px}
+.tr:last-child{border-bottom:0}
+.tr b{font-weight:600}
+.tr .qty{font:500 20px var(--serif);color:var(--wine)}
+.tr .qty small{font:12px system-ui;color:var(--mute)}
+.bar{height:8px;background:var(--sand);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--goldd),var(--gold));border-radius:99px}
+.tr .nt{color:#54424c;font-size:13.5px}
+.st{font:700 11px var(--head);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;display:inline-block}
+.st.done{background:#dff1e6;color:var(--ok)}.st.prog{background:#f7ecd2;color:var(--mid)}.st.todo{background:#ece8f6;color:var(--soft)}
+@media(max-width:700px){.tr{grid-template-columns:1fr 1fr}.tr .bar{grid-column:1/-1}}
 .note{font-size:13.5px;background:#fff8e8;border:1px solid #efdcae;border-radius:12px;padding:12px 14px;margin-top:16px;color:#5b4720}
 ol.log{list-style:none;margin:0;padding:0;border-left:2px solid var(--sand)}
 ol.log li{position:relative;padding:0 0 22px 26px}
@@ -86,7 +99,7 @@ footer{margin-top:50px;padding:28px 0 50px;border-top:1px solid var(--line);colo
 </div></header>
 
 <nav class="tabs"><div class="wrap">
-  <a href="#why">Why blog</a><a href="#plan">Blog plan</a><a href="#keywords">Search numbers</a><a href="#google">Google tools</a><a href="#log">What we have done</a><a href="#next">Coming next</a>
+  <a href="#why">Why blog</a><a href="#plan">Blog plan</a><a href="#keywords">Search numbers</a><a href="#google">Google tools</a><a href="#tracker">Monthly tracker</a><a href="#log">What we have done</a><a href="#next">Coming next</a>
 </div></nav>
 
 <div class="wrap"><div class="kpis" id="kpis"></div></div>
@@ -180,6 +193,12 @@ footer{margin-top:50px;padding:28px 0 50px;border-top:1px solid var(--line);colo
   </div>
   <div class="card tw"><table id="gscTable"></table></div>
   <div class="note"><b>What this tells us.</b> Almost every click today comes from people who already know Tula's name ("tula properties", "rhythms of earth"). Searches by buyers who do not know Tula yet, such as "farm land projects near bangalore" or "managed farmland", show Tula far down the results (positions 20 to 57). Reaching those buyers is exactly what the blog is for, so we will track these rows first.</div>
+</section>
+
+<section id="tracker">
+  <h2>Monthly deliverables tracker</h2>
+  <p class="lead">What the service agreement promises each month, and how much is done. <b id="trkMonth"></b> A line marked "to be updated" will be filled in as soon as the count is confirmed. Nothing here is estimated.</p>
+  <div id="trk"></div>
 </section>
 
 <section id="log">
@@ -282,6 +301,39 @@ const LOG = [
  {d:"16 Dec 2026", t:"Fresh working copy of the website built", p:"One shared header and footer for every page, plus a simple system for writing and publishing blog posts.", tag:"Setup"}
 ];
 
+const TRACK_MONTH = "Month 1 runs from 15 Dec 2026 to 14 Jan 2027.";
+// done: number, or null = to be updated. state: done | prog | todo
+const TRACK = [
+ ["Social media", [
+  ["Static posts",6,null,"prog","Counts to be filled from the social content calendar"],
+  ["Reels",8,null,"prog","Built from Tula's footage"],
+  ["Carousel posts",6,null,"prog","Instagram and LinkedIn"],
+  ["LinkedIn posts and updates",8,null,"prog","In addition to the 20 pieces above"],
+  ["YouTube videos adapted and reposted",6,null,"prog","From Tula's existing videos"],
+  ["Meta page management",null,null,"prog","Ongoing: publishing, comments and messages, enquiries passed to sales the same day"]
+ ]],
+ ["Search (SEO)", [
+  ["SEO blog articles",10,2,"prog","2 live, 8 scheduled to publish every 3 days to 19 Jan"],
+  ["Backlinks",50,0,"todo","Starts next; each is logged with URL, anchor text and date"],
+  ["Directory listings (Google, Bing Places, Justdial, Sulekha)",4,1,"prog","Google Business Profile live; the other three next"]
+ ]],
+ ["Google Business Profile", [
+  ["Business Profile posts",4,null,"prog","First posts published; count to be confirmed"],
+  ["Review replies",null,null,"done","All reviews replied to, within the 2-day target"]
+ ]],
+ ["Website", [
+  ["Website change requests",10,5,"prog","Hidden homepage button, Rhythms video, snow effect, new blog layout, 2027 retitle"],
+  ["Security updates and backups",null,null,"done","Full backup taken; daily host backups"],
+  ["Uptime monitoring",null,null,"todo","Being set up"]
+ ]],
+ ["Sales team and reporting", [
+  ["Sales team creatives",15,null,"prog","On request, first version within 48 hours"],
+  ["Monthly content calendar",1,0,"todo","Due 5 working days before the month starts"],
+  ["Monthly performance report",1,0,"todo","Due by the 7th of the following month"],
+  ["Monthly review call",1,0,"todo","To be scheduled"]
+ ]]
+];
+
 const GSC = [
  ["tula properties","18","40","1.5"],
  ["rhythms of earth","3","16","1.1"],
@@ -297,6 +349,7 @@ const GSC = [
 
 const NEXT = [
  ["Submit the sitemap in Search Console","After the 2027 changes go live","This week"],
+ ["Fill the tracker counts (social posts, reels, carousels, LinkedIn, YouTube, Business Profile posts)","Counts confirmed from the content calendar","This week"],
  ["Finish the Business Profile fixes","New description, website link, categories, services, questions and answers","This week"],
  ["Add Business Profile figures to this page","Views, calls, directions and website clicks since launch","This week"],
  ["Write and queue posts 3 to 10","Approved titles go in as scheduled drafts","This week"],
@@ -326,6 +379,12 @@ const seen=new Set(); const rows=kws.filter(k=>!seen.has(k[0])&&seen.add(k[0]));
 document.getElementById('kwtable').innerHTML = '<tr><th>Search phrase</th><th>Searches a month (India)</th><th>Difficulty (0 to 100)</th></tr>'+rows.map(k=>`<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td></tr>`).join('');
 
 document.getElementById('logList').innerHTML = LOG.map(l=>`<li><time>${l.d}</time><span class="tag">${l.tag}</span><h3>${l.t}</h3><p>${l.p}</p></li>`).join('');
+document.getElementById('trkMonth').textContent = TRACK_MONTH;
+document.getElementById('trk').innerHTML = TRACK.map(g=>`<div class="trgrp"><h3>${g[0]}</h3><div class="card">`+g[1].map(r=>{
+ const [n,t,d,st,nt]=r; const lab={done:'Done',prog:'In progress',todo:'Not started'}[st];
+ const qty = t==null ? (st==='done'?'<span class="st done">Done</span>':'<span class="st prog">Ongoing</span>') : (d==null ? `<span class="qty">&ndash; <small>of ${t}</small></span>` : `<span class="qty">${d} <small>of ${t}</small></span>`);
+ const bar = (t!=null&&d!=null) ? `<div class="bar"><i style="width:${Math.min(100,Math.round(d/t*100))}%"></i></div>` : (d==null&&t!=null?'<span class="nt">to be updated</span>':(st==='done'?'<span class="nt"></span>':(t==null?'<span class="nt"></span>':`<span class="st ${st}">${lab}</span>`)));
+ return `<div class="tr"><b>${n}</b>${qty}${bar}<span class="nt">${nt}</span></div>`}).join('')+`</div></div>`).join('');
 document.getElementById('gscTable').innerHTML = '<tr><th>What people searched</th><th>Clicks</th><th>Times shown</th><th>Average position</th></tr>'+GSC.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td><td>${g[3]}</td></tr>`).join('');
 document.getElementById('nextTable').innerHTML = '<tr><th>Task</th><th>Detail</th><th>When</th></tr>'+NEXT.map(n=>`<tr><td><b>${n[0]}</b></td><td>${n[1]}</td><td>${n[2]}</td></tr>`).join('');
 </script>
