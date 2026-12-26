@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tula Projects: Website and Blog Progress | Kanopy Ventures</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--plum:#331b31;--wine:#4b1e3b;--gold:#c9a96a;--goldd:#96742f;--sand:#e8d5b5;--bg:#faf6f0;--ink:#2e1a24;--mute:#776872;--line:#ece3d6;--card:#fff;--ok:#2f7d4f;--mid:#b07a1f;--soft:#6b5f8a;
+--serif:Newsreader,Georgia,serif;--head:"Plus Jakarta Sans",system-ui,sans-serif;--shadow:0 1px 2px #331b310a,0 14px 34px -20px #331b3140}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
+a{color:var(--goldd)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{background:linear-gradient(135deg,var(--plum),var(--wine));color:#fff;padding:54px 0 64px}
+.eyebrow{font:700 12px var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font:500 clamp(30px,5vw,52px)/1.1 var(--serif);margin:12px 0 14px}
+h1 em{color:var(--gold)}
+header.top p{max-width:680px;color:#e9dccd;margin:0 0 6px;font-size:17px}
+.stamp{font-size:13px;color:#c9b8a6;margin-top:14px}
+nav.tabs{position:sticky;top:0;z-index:5;background:#fffdf9ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow:auto;padding-top:10px;padding-bottom:10px}
+nav.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);font:600 13px var(--head);padding:8px 14px;border-radius:99px}
+nav.tabs a:hover{background:var(--sand)}
+section{padding:44px 0 6px}
+h2{font:500 clamp(24px,3.4vw,34px)/1.15 var(--serif);margin:0 0 8px}
+.lead{color:var(--mute);max-width:720px;margin:0 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:26px 0 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.kpi b{display:block;font:500 34px/1 var(--serif);color:var(--wine)}
+.kpi span{font-size:13px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.why .card{padding:18px}
+.why h3{font:700 15px var(--head);margin:0 0 6px;color:var(--wine)}
+.why p{margin:0;font-size:14.5px;color:#54424c}
+.post{padding:20px 22px;margin-bottom:14px}
+.post .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pill{font:700 11px var(--head);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--sand);color:var(--plum)}
+.pill.live{background:#dff1e6;color:var(--ok)}
+.pill.sched{background:#ece8f6;color:var(--soft)}
+.post h3{font:500 22px/1.25 var(--serif);margin:0 0 4px}
+.post .meta{font-size:13px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:14px}
+.cols h4{font:700 11px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--goldd);margin:0 0 5px}
+.cols p{margin:0;font-size:14.5px}
+.kw{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;background:#fffdf9}
+.chip b{font-size:15px;color:var(--wine)}
+.out{font:700 12px var(--head);padding:5px 11px;border-radius:99px;margin-left:auto}
+.out.strong{background:#dff1e6;color:var(--ok)}
+.out.good{background:#f7ecd2;color:var(--mid)}
+.out.trust{background:#ece8f6;color:var(--soft)}
+.note{font-size:13.5px;background:#fff8e8;border:1px solid #efdcae;border-radius:12px;padding:12px 14px;margin-top:16px;color:#5b4720}
+ol.log{list-style:none;margin:0;padding:0;border-left:2px solid var(--sand)}
+ol.log li{position:relative;padding:0 0 22px 26px}
+ol.log li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+ol.log time{font:700 12px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--goldd)}
+ol.log h3{font:700 16px var(--head);margin:2px 0 3px}
+ol.log p{margin:0;color:#54424c;font-size:14.5px}
+.tag{font:700 10px var(--head);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--plum);color:#fff;margin-left:6px;vertical-align:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:700 11px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.tw{overflow:auto;padding:4px 8px}
+footer{margin-top:50px;padding:28px 0 50px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+@media(max-width:640px){header.top{padding:38px 0 56px}.out{margin-left:0}}
+@media print{nav.tabs{display:none}.post,.kpi,.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Kanopy Ventures · Progress for Tula Properties</div>
+  <h1>Tula website and blog: <em>what we have done, and what is next</em></h1>
+  <p>A running record of the updates made to tulaprojects.com, the blog posts published and planned, and what each post is meant to achieve for Tula.</p>
+  <div class="stamp">Last updated: <span id="updated"></span></div>
+</div></header>
+
+<nav class="tabs"><div class="wrap">
+  <a href="#why">Why blog</a><a href="#plan">Blog plan</a><a href="#keywords">Search numbers</a><a href="#log">What we have done</a><a href="#next">Coming next</a>
+</div></nav>
+
+<div class="wrap"><div class="kpis" id="kpis"></div></div>
+
+<div class="wrap">
+
+<section id="why">
+  <h2>Why Tula is publishing a blog</h2>
+  <p class="lead">Most people search Google, or ask ChatGPT, before they ever call a developer. Each post answers one question a real buyer asks, in plain words, and leads to one action: book a site visit.</p>
+  <div class="why">
+    <div class="card"><h3>1. Be found for the right searches</h3><p>Buyers type things like "apartments in Yelahanka" or "managed farmland near Bangalore". A post written for each question gives Tula a page that can appear for it.</p></div>
+    <div class="card"><h3>2. Build trust before the first call</h3><p>RERA, BHK choice and plot-versus-apartment are the worries buyers have. Clear, honest answers (no promised returns) make Tula the builder they already trust.</p></div>
+    <div class="card"><h3>3. Turn readers into site visits</h3><p>Every post has a contents list, links to the project pages and brochure, a "Book a site visit" button and a WhatsApp share button.</p></div>
+    <div class="card"><h3>4. Appear in AI answers</h3><p>ChatGPT, Gemini and Google's AI summaries quote pages that answer a question directly and carry structured question-and-answer data. Every post has both.</p></div>
+    <div class="card"><h3>5. Give social media something to share</h3><p>Each post becomes an Instagram or WhatsApp update, so the website, social posts and search all point to the same project pages.</p></div>
+    <div class="card"><h3>6. Keep the site fresh</h3><p>A new post every three days tells Google the site is active, and each one adds a link to older posts and project pages, strengthening the whole site.</p></div>
+  </div>
+</section>
+
+<section id="plan">
+  <h2>The blog plan: one post every 3 days</h2>
+  <p class="lead">Each post below is written for one search question. Scheduled posts go live by themselves at 9:00 am India time on their date.</p>
+  <div id="posts"></div>
+  <div class="note"><b>A fair expectation.</b> New pages usually need about 2 to 4 months before Google settles their position, and nobody can promise a rank. The labels show where each post has the best chance, based on how many people search and how crowded that search is. Real results (impressions, clicks, enquiries) will be added to this page from Google Search Console as they arrive.</div>
+</section>
+
+<section id="keywords">
+  <h2>Search numbers behind the plan</h2>
+  <p class="lead">Monthly searches in India (Google data via Ubersuggest, checked 26 Dec 2026). "Difficulty" runs 0 to 100: lower means fewer strong sites compete. Under 30 is considered approachable for a site that is just starting out.</p>
+  <div class="card tw"><table id="kwtable"></table></div>
+  <p class="lead" style="margin-top:12px;font-size:13.5px">"Too small to measure" means Google's tools show no volume. These phrases are still worth answering: they are how buyers and AI assistants phrase real questions, and they cost nothing to compete for.</p>
+</section>
+
+<section id="log">
+  <h2>What we have done so far</h2>
+  <p class="lead">Newest first. This list is updated whenever something goes live.</p>
+  <ol class="log" id="logList"></ol>
+</section>
+
+<section id="next">
+  <h2>Coming next</h2>
+  <div class="card tw"><table id="nextTable"></table></div>
+</section>
+
+<footer>Prepared by Kanopy Ventures for Tula Properties. Search figures are estimates from third-party tools and change monthly. This page is for the Tula team and is not listed on Google.</footer>
+</div>
+
+<script>
+/* ================== UPDATE ONLY THIS BLOCK ================== */
+const UPDATED = "26 December 2026";
+
+// outlook: strong | good | trust
+const POSTS = [
+ {n:1, date:"22 Dec 2026", status:"live", url:"https://tulaprojects.com/blogs/apartments-in-yelahanka-buyers-guide/",
+  title:"Apartments in Yelahanka (2027): A Buyer's Guide to Location, Travel Times and Daily Life",
+  asks:"Is Yelahanka a good place to buy an apartment, and how far is it from the airport and tech parks?",
+  goal:"Be the first page a Yelahanka apartment buyer reads, then lead them to Whispers of Trees.",
+  help:"Targets the biggest apartment search for the area. Ends with a RERA checklist, a site-visit button and the project brochure.",
+  kw:[["apartments in yelahanka","1,600","15"]], outlook:"strong", outlookText:"Best chance"},
+ {n:2, date:"22 Dec 2026", status:"live", url:"https://tulaprojects.com/blogs/whispers-of-trees-7-acres-293-homes/",
+  title:"Whispers of Trees: What 7 Acres and 293 Homes Mean for How You Live",
+  asks:"How much land and open space does a project really give each home?",
+  goal:"Explain the project's strongest fact (293 homes on 7 acres) in plain words.",
+  help:"A page buyers and AI assistants can quote about Whispers of Trees. Carries the RERA number and links to the brochure.",
+  kw:[], outlook:"trust", outlookText:"Brand and trust"},
+ {n:3, date:"Tue 29 Dec 2026", status:"scheduled",
+  title:"3, 3.5 or 4 BHK in Yelahanka: How to Choose for Your Family",
+  asks:"Which home size is right for my family and budget?",
+  goal:"Catch buyers who are deciding on size, which is a late-stage, high-intent question.",
+  help:"Whispers of Trees offers 3, 3.5 and 4 BHK homes, so the post leads naturally to the project.",
+  kw:[["3 bhk apartments in bangalore","480","20"],["3 bhk apartments in yelahanka","70","27"]], outlook:"good", outlookText:"Good chance"},
+ {n:4, date:"Fri 1 Jan 2027", status:"scheduled",
+  title:"Living Near Kempegowda Airport: The Real Daily Commute from Yelahanka",
+  asks:"How long does it really take to reach the airport and the office from here?",
+  goal:"Win the airport-corridor buyer, including frequent flyers and people working in North Bengaluru.",
+  help:"Honest travel times build trust and keep the reader on Tula's site instead of a listing portal.",
+  kw:[["apartments near bangalore airport","320","18"],["apartments near kempegowda airport","40","28"]], outlook:"good", outlookText:"Good chance"},
+ {n:5, date:"Mon 4 Jan 2027", status:"scheduled",
+  title:"Managed Farmland Near Bangalore: What You Own and What Is Managed for You",
+  asks:"What does managed farmland actually mean, and what do I own?",
+  goal:"Feed the Rhythms of Earth Phase 2 interest list.",
+  help:"The biggest search in the whole plan. Explains the model clearly and ends with a join-the-list call to action.",
+  kw:[["managed farmland near bangalore","1,600","38"],["farmland near chikkaballapur","40","35"]], outlook:"good", outlookText:"Good chance, more competition"},
+ {n:6, date:"Thu 7 Jan 2027", status:"scheduled",
+  title:"Plots, Villas or Apartments: Which Suits You in Bangalore?",
+  asks:"Should I buy a plot, a villa or an apartment?",
+  goal:"Reach buyers early in their decision and show where apartments fit.",
+  help:"Early-stage readers become repeat visitors. Links to both Whispers of Trees and Rhythms of Earth.",
+  kw:[["plot vs apartment","30","13"]], outlook:"trust", outlookText:"Early-stage readers"},
+ {n:7, date:"Sun 10 Jan 2027", status:"scheduled",
+  title:"RERA Explained: 5 Things to Check Before You Pay a Booking Amount",
+  asks:"How do I check a builder and project are properly registered?",
+  goal:"Show Tula as the careful, transparent builder.",
+  help:"The most trust-building topic in real estate. 'RERA Karnataka' is searched 33,100 times a month, but mostly by people looking for the government site, so this post is about trust and AI answers more than traffic.",
+  kw:[["rera karnataka","33,100","28"],["rera registration check karnataka","Too small to measure","4"]], outlook:"trust", outlookText:"Trust and AI answers"},
+ {n:8, date:"Wed 13 Jan 2027", status:"scheduled",
+  title:"Why We Put a Tree on Every Balcony",
+  asks:"What makes a green apartment different from an ordinary one?",
+  goal:"Tell the brand story that sets Whispers of Trees apart.",
+  help:"Highly shareable on Instagram and WhatsApp. Backs up the 'living among trees' message of the project.",
+  kw:[["eco friendly apartments bangalore","20","15"]], outlook:"trust", outlookText:"Brand and sharing"},
+ {n:9, date:"Sat 16 Jan 2027", status:"scheduled",
+  title:"What Is a Low-Density Apartment Project, and Why Does It Matter?",
+  asks:"What does low density mean for daily life?",
+  goal:"Own the phrase 'low-density' for Tula before others do.",
+  help:"Few people search this today, but buyers and AI assistants ask it more each year. Being the clear answer early is the point.",
+  kw:[["low density apartments bangalore","Too small to measure","4"]], outlook:"trust", outlookText:"Positioning"},
+ {n:10, date:"Tue 19 Jan 2027", status:"scheduled",
+  title:"Month 1 Round-Up: What's New at Tula",
+  asks:"What is Tula up to?",
+  goal:"Give existing readers and followers a reason to return.",
+  help:"Links back to every earlier post and to the project pages, and works as a ready-made social media update.",
+  kw:[], outlook:"trust", outlookText:"Returning visitors"}
+];
+
+const LOG = [
+ {d:"26 Dec 2026", t:"Blog posts now publish on a schedule", p:"A post dated in the future stays hidden and goes live by itself at 9:00 am India time on its date. The 10-post plan above is set up this way.", tag:"Blog"},
+ {d:"26 Dec 2026", t:"New professional blog post layout", p:"Breadcrumb trail, tag chips, reading time, contents list that follows the reader, FAQ dropdowns, links to Whispers of Trees, the web brochure and the other projects, a site-visit button, WhatsApp share and a 'Keep reading' section.", tag:"Website"},
+ {d:"26 Dec 2026", t:"First post retitled for 2027", p:"'Apartments in Yelahanka' now carries the year 2027, ahead of buyers searching in the new year.", tag:"Blog"},
+ {d:"23 to 26 Dec 2026", t:"Homepage touches", p:"Rhythms of Earth now plays its video (muted, with controls). The homepage snow reacts to the cursor. The top-right 'Enquire now' button was removed from the homepage.", tag:"Website"},
+ {d:"23 to 26 Dec 2026", t:"Automatic publishing and backup", p:"A change approved on our side now reaches tulaprojects.com within a minute, with no manual uploading. A full backup of the live site was taken before going live, so it can be restored if ever needed.", tag:"Setup"},
+ {d:"22 Dec 2026", t:"First two blog posts published", p:"Apartments in Yelahanka buyer's guide, and Whispers of Trees: what 7 acres and 293 homes mean. A new blog page and a 'From Our Blog' section on the homepage show the newest post first.", tag:"Blog"},
+ {d:"21 to 22 Dec 2026", t:"Search engine fixes", p:"Page titles, descriptions, sitemap and structured data (the machine-readable question-and-answer information Google and AI tools read) were checked and corrected.", tag:"SEO"},
+ {d:"21 Dec 2026", t:"Homepage redesign live", p:"Projects shown as Current, Upcoming and Sold out. New testimonials carousel, WhatsApp chat button and a header that adapts its colours as you scroll.", tag:"Website"},
+ {d:"19 Dec 2026", t:"New homepage and Whispers of Trees page live", p:"Five-video hero, new menu and the designed Whispers of Trees page, with Book a Site Visit enquiry forms. Enquiries go to the Tula inbox.", tag:"Website"},
+ {d:"18 Dec 2026", t:"Website moved to Tula's own hosting", p:"tulaprojects.com now runs on Tula's own hosting account, so Tula controls it directly.", tag:"Setup"},
+ {d:"16 Dec 2026", t:"Fresh working copy of the website built", p:"One shared header and footer for every page, plus a simple system for writing and publishing blog posts.", tag:"Setup"}
+];
+
+const NEXT = [
+ ["Write and queue posts 3 to 10","Approved titles go in as scheduled drafts","This week"],
+ ["Cover images for posts 4, 6 and 7","Three illustrations to be made and added","This week"],
+ ["Submit the new sitemap in Google Search Console","So Google finds each post quickly","After each post"],
+ ["Share each post as an Instagram and WhatsApp update","Same link, short caption, project page linked","Every 3 days"],
+ ["Add real results to this page","Impressions, clicks and enquiries from Google Search Console","Monthly"],
+ ["Plan month 2","Another 10 posts, chosen from what readers actually search","Mid-January"]
+];
+/* ============================================================ */
+
+document.getElementById('updated').textContent = UPDATED;
+const live = POSTS.filter(p=>p.status==='live').length, sched = POSTS.length-live;
+const kws = POSTS.flatMap(p=>p.kw);
+document.getElementById('kpis').innerHTML = [
+ [live,"posts live"],[sched,"posts scheduled"],[LOG.length,"updates logged"],["1 every 3 days","publishing rhythm"]
+].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+
+document.getElementById('posts').innerHTML = POSTS.map(p=>{
+ const kwHtml = p.kw.length ? p.kw.map(k=>`<div class="chip">${k[0]}<br><b>${k[1]}</b> searches a month · difficulty <b>${k[2]}</b></div>`).join('') : `<div class="chip">Supports the brand and question-style searches, no single phrase to measure</div>`;
+ const title = p.url ? `<a href="${p.url}" style="color:inherit;text-decoration-color:var(--gold)">${p.title}</a>` : p.title;
+ return `<article class="card post"><div class="row"><span class="pill ${p.status==='live'?'live':'sched'}">${p.status==='live'?'Live':'Scheduled'}</span><span class="meta">Post ${p.n} · ${p.date}</span><span class="out ${p.outlook}">${p.outlookText}</span></div>
+ <h3>${title}</h3>
+ <div class="cols"><div><h4>The question it answers</h4><p>${p.asks}</p></div><div><h4>What it is for</h4><p>${p.goal}</p></div><div><h4>How it helps Tula</h4><p>${p.help}</p></div></div>
+ <div class="kw">${kwHtml}</div></article>`}).join('');
+
+const seen=new Set(); const rows=kws.filter(k=>!seen.has(k[0])&&seen.add(k[0]));
+document.getElementById('kwtable').innerHTML = '<tr><th>Search phrase</th><th>Searches a month (India)</th><th>Difficulty (0 to 100)</th></tr>'+rows.map(k=>`<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td></tr>`).join('');
+
+document.getElementById('logList').innerHTML = LOG.map(l=>`<li><time>${l.d}</time><span class="tag">${l.tag}</span><h3>${l.t}</h3><p>${l.p}</p></li>`).join('');
+document.getElementById('nextTable').innerHTML = '<tr><th>Task</th><th>Detail</th><th>When</th></tr>'+NEXT.map(n=>`<tr><td><b>${n[0]}</b></td><td>${n[1]}</td><td>${n[2]}</td></tr>`).join('');
+</script>
+</body>
+</html>
